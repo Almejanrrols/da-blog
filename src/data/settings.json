@@ -1,5 +1,6 @@
 {
   "brandName": "Almejanrrols",
+  "favicon": "",
   "siteTitle": "Almejanrrols — Descargas de Software",
   "siteDescription": "Catálogo curado de programas gratuitos, de código abierto y utilidades esenciales.",
   "heroTitle": "Software esencial, limpio y listo para descargar",
@@ -21,3 +22,4 @@
       "url": "https://www.youtube.com/"
     }
   ]
+}
