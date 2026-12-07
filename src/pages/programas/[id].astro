@@ -42,7 +42,7 @@ const { data } = program;
       />
     )}
 
-    <div class="meta-table">
+    <div class="meta-table reveal">
       <div class="meta-item">
         <span>Versión</span>
         <strong>{data.version}</strong>
@@ -76,7 +76,7 @@ const { data } = program;
     </div>
 
     {data.downloads && data.downloads.length > 0 && (
-      <section class="downloads-box">
+      <section class="downloads-box reveal">
         <h2>Enlaces de descarga</h2>
         <div class="download-list">
           {data.downloads.map((item) => (
@@ -103,7 +103,7 @@ const { data } = program;
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Descargar &darr;
+                Descargar <span class="dl-arrow">&darr;</span>
               </a>
             </div>
           ))}
@@ -111,7 +111,7 @@ const { data } = program;
       </section>
     )}
 
-    <div class="prose">
+    <div class="prose reveal">
       <Content />
     </div>
   </article>
