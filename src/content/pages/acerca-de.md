@@ -1,14 +1,14 @@
 ---
-title: "Acerca de"
-description: "Información sobre este catálogo de descargas de software."
+title: Extra
+description: En esta página, puedes saber un poco más de mi y de la misma página.
 ---
+Esta página se creó el 7-12-2026 para reunir todo el catálogo de programas que he subido a YouTube.
 
-Bienvenido a **DA Blog**, un catálogo estático de programas seleccionados.
+Cada programa está documentado:
 
-Cada entrada incluye:
-
-- Descripción clara y características principales.
-- Versión actual, licencia y plataformas compatibles.
-- Enlaces directos a las descargas oficiales o repositorios verificados.
+- Cada programa tiene su propio video-tutorial de como instalarlo.
+- Cada programa ha sido verificado de que no tenga virus.
+- Los programas vienen en .7z o .zip, la contraseña siempre va a ser la misma (Almejanrrols-yt).
+- Los programas se intentan mantener sin marcas de aguas o restos de ser crackeados.
 
 Todo el contenido de este sitio se gestiona de forma estática mediante **Pages CMS** y se compila con **Astro**.
