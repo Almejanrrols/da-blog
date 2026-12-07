@@ -60,6 +60,9 @@ const entryTitleFont =
   <body>
     <div class="fx-progress" aria-hidden="true" transition:persist></div>
     <div class="fx-spot" aria-hidden="true" transition:persist></div>
+    <canvas class="fx-canvas" aria-hidden="true" transition:persist></canvas>
+    <div class="fx-cursor" aria-hidden="true" transition:persist></div>
+    <div class="fx-cursor-dot" aria-hidden="true" transition:persist></div>
     <header class="site-header" transition:persist>
       <div class="container header-inner">
         <a href="/" class="brand">{settings.brandName ?? 'Almejanrrols'}</a>
@@ -112,6 +115,8 @@ const entryTitleFont =
     <button type="button" class="fx-top" aria-label="Volver arriba" transition:persist>&uarr;</button>
 
     <script>
+      import '../scripts/fx-extra.ts';
+
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
@@ -183,7 +188,7 @@ const entryTitleFont =
         }
 
         // Reveal con stagger (incluye items de descarga y fichas)
-        document.querySelectorAll('.download-item, .meta-item').forEach((el, i) => {
+        document.querySelectorAll('.download-item, .meta-item, article.prose > *').forEach((el, i) => {
           el.classList.add('reveal');
           (el as HTMLElement).style.setProperty('--d', `${(i % 6) * 70}ms`);
         });
