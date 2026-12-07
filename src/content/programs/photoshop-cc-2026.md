@@ -1,0 +1,20 @@
+---
+title: Photoshop CC 2026
+description: Programa profesional de edición de fotos.
+version: "2026"
+category: Diseño y Multimedia
+platforms:
+  - Windows
+license: Gratuito
+fileSize: 5.60GB
+developer: Adobe
+cover: /uploads/image (6).webp
+pubDate: 2026-09-04
+updatedDate: 2026-09-04
+featured: false
+draft: false
+downloads:
+  - label: Instalador crackeado
+    url: https://bit.ly/4xumlt1
+    platform: Windows
+---
