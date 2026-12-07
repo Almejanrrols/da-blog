@@ -1,5 +1,5 @@
 ---
-title: Adobe Premiere Pro CC 2018
+title: Premiere Pro CC 2018
 description: Programa profesional de edición de video.
 version: "2018"
 category: Diseño y Multimedia
