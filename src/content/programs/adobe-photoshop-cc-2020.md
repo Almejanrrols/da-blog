@@ -1,0 +1,20 @@
+---
+title: Adobe Photoshop CC 2020
+description: Programa profesional de edición de imágenes.
+version: "2020"
+category: Diseño y Multimedia
+platforms:
+  - Windows
+license: Gratuito
+fileSize: 1.81GB
+developer: Adobe
+cover: /uploads/image (2).webp
+pubDate: 2026-07-08
+updatedDate: 2026-07-08
+featured: false
+draft: false
+downloads:
+  - label: Instalador original crackeado
+    url: https://bit.ly/4pxSrQ2
+    platform: Windows
+---
