@@ -15,6 +15,6 @@ featured: false
 draft: false
 downloads:
   - label: Instalador original + Parche
-    url: https://bit.ly/4fnyiu9
+    url: https://bit.ly/45oO5TL
     platform: Windows
 ---
