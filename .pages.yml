@@ -71,12 +71,12 @@ content:
       - name: officialUrl
         label: Sitio web oficial
         type: string
-      - name: icon
-        label: Icono / Logo
-        type: image
       - name: cover
-        label: Captura de pantalla / Portada
+        label: Imagen del programa (.webp)
         type: image
+        required: true
+        options:
+          extensions: [webp]
       - name: pubDate
         label: Fecha de publicación
         type: date

@@ -16,7 +16,7 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
 ---
 
 <BaseLayout>
-  <section class="hero">
+  <section class="page-intro">
     <h1>{settings.heroTitle}</h1>
     <p>{settings.heroSubtitle}</p>
   </section>
@@ -51,31 +51,30 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
           data-category={program.data.category}
           data-search={`${program.data.title} ${program.data.description} ${program.data.category}`.toLowerCase()}
         >
-          <div>
-            <div class="card-top">
-              {program.data.icon ? (
-                <img src={program.data.icon} alt={program.data.title} class="card-icon" />
-              ) : (
-                <div class="card-icon-placeholder" aria-hidden="true">
-                  {program.data.title.charAt(0).toUpperCase()}
-                </div>
-              )}
-              <div>
-                <div class="card-title-row">
-                  <h2>{program.data.title}</h2>
-                  <span class="badge badge-accent">v{program.data.version}</span>
-                </div>
-                <span class="badge">{program.data.category}</span>
+          {program.data.cover && (
+            <img
+              src={program.data.cover}
+              alt={program.data.title}
+              class="card-thumb"
+              loading="lazy"
+            />
+          )}
+
+          <div class="card-body">
+            <div>
+              <div class="card-kicker">
+                <span>{program.data.category}</span>
+                <span class="card-version">v{program.data.version}</span>
               </div>
+              <h2>{program.data.title}</h2>
+              <p class="card-desc">{program.data.description}</p>
             </div>
 
-            <p class="card-desc">{program.data.description}</p>
-          </div>
-
-          <div class="badges">
-            {program.data.featured && <span class="badge badge-featured">Destacado</span>}
-            <span class="badge">{program.data.license}</span>
-            {program.data.platforms?.map((plat) => <span class="badge">{plat}</span>)}
+            <div class="card-meta">
+              {program.data.featured && <span class="tag tag-featured">Destacado</span>}
+              <span class="tag">{program.data.license}</span>
+              {program.data.platforms?.map((plat) => <span class="tag">{plat}</span>)}
+            </div>
           </div>
         </a>
       ))

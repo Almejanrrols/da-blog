@@ -22,27 +22,22 @@ const { data } = program;
 >
   <a href="/" class="back-link">&larr; Volver al catálogo</a>
 
-  <article>
+  <article class="program-article">
     <header class="program-header">
-      {data.icon ? (
-        <img src={data.icon} alt={data.title} class="card-icon" />
-      ) : (
-        <div class="card-icon-placeholder" aria-hidden="true">
-          {data.title.charAt(0).toUpperCase()}
-        </div>
-      )}
-      <div>
-        <h1>{data.title}</h1>
-        <div class="badges">
-          <span class="badge badge-accent">v{data.version}</span>
-          <span class="badge">{data.category}</span>
-          <span class="badge">{data.license}</span>
-          {data.platforms?.map((plat) => <span class="badge">{plat}</span>)}
-        </div>
+      <h1>{data.title}</h1>
+      <p class="program-subtitle">{data.description}</p>
+      <div class="card-meta">
+        <span class="tag">{data.category}</span>
+        <span class="tag">{data.license}</span>
+        {data.platforms?.map((plat) => <span class="tag">{plat}</span>)}
       </div>
     </header>
 
-    <div class="meta-grid">
+    {data.cover && (
+      <img src={data.cover} alt={data.title} class="cover-image" />
+    )}
+
+    <div class="meta-table">
       <div class="meta-item">
         <span>Versión</span>
         <strong>{data.version}</strong>
@@ -75,10 +70,6 @@ const { data } = program;
       )}
     </div>
 
-    {data.cover && (
-      <img src={data.cover} alt={`Captura de ${data.title}`} class="cover-image" />
-    )}
-
     {data.downloads && data.downloads.length > 0 && (
       <section class="downloads-box">
         <h2>Enlaces de descarga</h2>
@@ -87,7 +78,7 @@ const { data } = program;
             <div class="download-item">
               <div class="download-info">
                 <strong>{item.label}</strong>
-                {item.platform && <span class="badge">{item.platform}</span>}
+                {item.platform && <span class="tag">{item.platform}</span>}
                 {item.checksum && (
                   <code class="checksum">SHA-256: {item.checksum}</code>
                 )}

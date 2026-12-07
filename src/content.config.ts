@@ -13,7 +13,6 @@ const programs = defineCollection({
     fileSize: z.string().optional(),
     developer: z.string().optional(),
     officialUrl: z.string().optional(),
-    icon: z.string().optional(),
     cover: z.string().optional(),
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
