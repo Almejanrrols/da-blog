@@ -1,6 +1,6 @@
 ---
 title: Adobe Premiere Pro CC 2018
-description: En esta entrada podrás descargar e instalar Premiere Pro 2018 gratis.
+description: Programa profesional de edición de video.
 version: "2018"
 category: Diseño y Multimedia
 platforms:
