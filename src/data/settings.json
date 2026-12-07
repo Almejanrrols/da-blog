@@ -1,25 +1,24 @@
 {
   "brandName": "Almejanrrols",
-  "favicon": "",
-  "siteTitle": "Almejanrrols — Descargas de Software",
-  "siteDescription": "Catálogo curado de programas gratuitos, de código abierto y utilidades esenciales.",
-  "heroTitle": "Software esencial, limpio y listo para descargar",
-  "heroSubtitle": "Reseñas claras, enlaces directos a versiones oficiales y sin instaladores ocultos.",
+  "siteTitle": "Almejanrrols",
+  "siteDescription": "Catálogo de programas gratis listos para instalar, sin virus.",
+  "heroTitle": "Software ya crackeado, sin virus. Gratis.",
+  "heroSubtitle": "Videotutoriales, programas gratis y todo a petición de la gente.",
   "navLinks": [
     {
       "label": "Programas",
       "url": "/"
     },
     {
-      "label": "Acerca de",
+      "label": "Extra",
       "url": "/acerca-de"
     }
   ],
-  "footerText": "Almejanrrols",
+  "footerText": "Todos los programas en este sitio se buscan ya crackeados y se verifican para ver si tienen virus o no.",
   "footerLinks": [
     {
       "label": "YouTube",
-      "url": "https://www.youtube.com/"
+      "url": "https://www.youtube.com/@Almejanrrols"
     }
   ]
 }
