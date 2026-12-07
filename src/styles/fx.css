@@ -1,0 +1,97 @@
+/* fx.css — capa de eye-candy sobre global.css (se importa DESPUÉS de global.css) */
+
+/* ---------- Barra de progreso de scroll ---------- */
+.fx-progress {
+  position: fixed; inset: 0 0 auto 0; height: 2px; z-index: 60;
+  transform: scaleX(0); transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--accent), #8b5cf6 60%, #38bdf8);
+  box-shadow: 0 0 12px rgba(41, 151, 255, 0.7);
+  pointer-events: none;
+}
+
+/* ---------- Foco de luz que sigue al cursor ---------- */
+.fx-spot {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(560px circle at var(--sx, 50%) var(--sy, 18%), rgba(41, 151, 255, 0.10), transparent 65%);
+}
+
+/* ---------- Nav: subrayado animado ---------- */
+.nav-item { position: relative; }
+.nav-item::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, var(--accent), #8b5cf6);
+  transform: scaleX(0); transform-origin: 0 50%;
+  transition: transform 0.35s var(--ease-apple);
+}
+.nav-item:hover::after, .nav-item.active::after { transform: scaleX(1); }
+
+/* ---------- Hero: título palabra por palabra ---------- */
+.page-intro h1.fx-split { background: none; }
+.fx-split .w {
+  display: inline-block; padding-bottom: 0.1em; margin-bottom: -0.1em;
+  background: linear-gradient(180deg, #ffffff 0%, #b4b4bb 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: fx-word 0.8s var(--ease-apple) backwards;
+  animation-delay: calc(var(--i, 0) * 70ms + 80ms);
+}
+@keyframes fx-word {
+  from { opacity: 0; transform: translateY(0.45em) scale(0.96); filter: blur(8px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+
+/* ---------- Tarjetas: tilt 3D ---------- */
+/* fadeInUp usaba fill-mode "both": congelaba el transform y anulaba el hover. Ahora solo "backwards". */
+.card {
+  animation-fill-mode: backwards;
+  transform-style: preserve-3d;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0px));
+}
+.card:hover {
+  --ty: -4px;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty));
+}
+.card:active {
+  --ty: -1px;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty)) scale(0.99);
+}
+.card-kicker, .card h2, .card-desc, .card-meta { transition: transform 0.25s var(--ease-apple); }
+.card:hover h2 { transform: translateZ(18px); }
+
+/* ---------- Pills: pop al activarse ---------- */
+.pill.active { animation: fx-pop 0.3s var(--ease-apple); }
+@keyframes fx-pop { 0% { transform: scale(0.92); } 60% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+/* ---------- Reveal con stagger ---------- */
+.reveal { transition-delay: var(--d, 0ms); }
+
+/* ---------- Botón de descarga: magnético + ripple ---------- */
+.btn-download { translate: var(--tx, 0) var(--ty2, 0); }
+.fx-ripple {
+  position: absolute; border-radius: 50%; pointer-events: none;
+  background: rgba(255, 255, 255, 0.4); transform: scale(0);
+  animation: fx-ripple 0.6s ease-out forwards;
+}
+@keyframes fx-ripple { to { transform: scale(1); opacity: 0; } }
+
+/* ---------- Volver arriba ---------- */
+.fx-top {
+  position: fixed; right: 20px; bottom: 20px; z-index: 55; width: 44px; height: 44px;
+  border: 1px solid var(--border-strong); border-radius: 50%; cursor: pointer;
+  color: var(--text); font-size: 18px; line-height: 1;
+  background: rgba(22, 22, 24, 0.75);
+  backdrop-filter: saturate(180%) blur(16px); -webkit-backdrop-filter: saturate(180%) blur(16px);
+  opacity: 0; transform: translateY(14px) scale(0.85); pointer-events: none;
+  transition: opacity 0.3s var(--ease-apple), transform 0.3s var(--ease-apple), border-color 0.2s, box-shadow 0.2s;
+}
+.fx-top.is-on { opacity: 1; transform: none; pointer-events: auto; }
+.fx-top:hover { border-color: var(--accent); box-shadow: 0 0 20px rgba(41, 151, 255, 0.35); transform: translateY(-3px); }
+.fx-top:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- Accesibilidad ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .fx-split .w, .pill.active, .fx-ripple { animation: none; }
+  .card { transform: none !important; }
+  .fx-progress, .fx-spot { display: none; }
+  .nav-item::after, .fx-top { transition: none; }
+}
+@media (hover: none) { .fx-spot { display: none; } }

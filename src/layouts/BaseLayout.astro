@@ -1,6 +1,7 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
+import '../styles/fx.css';
 import settings from '../data/settings.json';
 
 interface Props {
@@ -57,6 +58,8 @@ const entryTitleFont =
     <ClientRouter />
   </head>
   <body>
+    <div class="fx-progress" aria-hidden="true" transition:persist></div>
+    <div class="fx-spot" aria-hidden="true" transition:persist></div>
     <header class="site-header" transition:persist>
       <div class="container header-inner">
         <a href="/" class="brand">{settings.brandName ?? 'Almejanrrols'}</a>
@@ -106,30 +109,86 @@ const entryTitleFont =
       </div>
     </footer>
 
+    <button type="button" class="fx-top" aria-label="Volver arriba" transition:persist>&uarr;</button>
+
     <script>
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+      // ---- Globales: se registran UNA vez (header, footer y fx-* son persistentes) ----
+      let raf = 0;
+      const onScroll = () => {
+        if (raf) return;
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          const y = window.scrollY;
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          const bar = document.querySelector<HTMLElement>('.fx-progress');
+          if (bar) bar.style.transform = `scaleX(${max > 0 ? Math.min(y / max, 1) : 0})`;
+          document.querySelector('.fx-top')?.classList.toggle('is-on', y > 500);
+          document.querySelector('.site-header')?.classList.toggle('scrolled', y > 12);
+        });
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+
+      if (fine) {
+        window.addEventListener(
+          'pointermove',
+          (e) => {
+            const s = document.querySelector<HTMLElement>('.fx-spot');
+            if (!s) return;
+            s.style.setProperty('--sx', `${e.clientX}px`);
+            s.style.setProperty('--sy', `${e.clientY}px`);
+          },
+          { passive: true }
+        );
+      }
+
+      document.addEventListener('click', (e) => {
+        if ((e.target as Element).closest('.fx-top')) {
+          window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+        }
+      });
+
+      // ---- Por página ----
       document.addEventListener('astro:page-load', () => {
+        // Nav activa
         const path = window.location.pathname.replace(/\/+$/, '') || '/';
         document.querySelectorAll('.nav-item').forEach((el) => {
           const href = (el.getAttribute('href') || '').replace(/\/+$/, '') || '/';
           const isActive =
             href === '/' ? path === '/' || path.startsWith('/programas') : path === href;
           el.classList.toggle('active', isActive);
-          if (isActive) {
-            el.setAttribute('aria-current', 'page');
-          } else {
-            el.removeAttribute('aria-current');
-          }
+          if (isActive) el.setAttribute('aria-current', 'page');
+          else el.removeAttribute('aria-current');
         });
-
-        const header = document.querySelector('.site-header');
-        const onScroll = () => {
-          header?.classList.toggle('scrolled', window.scrollY > 12);
-        };
         onScroll();
-        window.addEventListener('scroll', onScroll, { passive: true });
 
+        // Hero: título palabra por palabra
+        const h1 = document.querySelector<HTMLElement>('.page-intro h1');
+        if (h1 && !reduce && !h1.classList.contains('fx-split')) {
+          const words = (h1.textContent ?? '').trim().split(/\s+/);
+          h1.setAttribute('aria-label', words.join(' '));
+          h1.textContent = '';
+          words.forEach((w, i) => {
+            const span = document.createElement('span');
+            span.className = 'w';
+            span.setAttribute('aria-hidden', 'true');
+            span.style.setProperty('--i', String(i));
+            span.textContent = w;
+            h1.append(span, ' ');
+          });
+          h1.classList.add('fx-split');
+        }
+
+        // Reveal con stagger (incluye items de descarga y fichas)
+        document.querySelectorAll('.download-item, .meta-item').forEach((el, i) => {
+          el.classList.add('reveal');
+          (el as HTMLElement).style.setProperty('--d', `${(i % 6) * 70}ms`);
+        });
         const reveals = document.querySelectorAll('.reveal');
-        if ('IntersectionObserver' in window && reveals.length > 0) {
+        if ('IntersectionObserver' in window && reveals.length > 0 && !reduce) {
           const io = new IntersectionObserver(
             (entries) => {
               entries.forEach((entry) => {
@@ -145,6 +204,50 @@ const entryTitleFont =
         } else {
           reveals.forEach((el) => el.classList.add('is-visible'));
         }
+
+        // Tilt 3D en tarjetas
+        if (fine && !reduce) {
+          document.querySelectorAll<HTMLElement>('.card').forEach((card) => {
+            card.addEventListener('pointermove', (e) => {
+              const r = card.getBoundingClientRect();
+              const x = (e.clientX - r.left) / r.width;
+              const y = (e.clientY - r.top) / r.height;
+              card.style.setProperty('--ry', `${((x - 0.5) * 9).toFixed(2)}deg`);
+              card.style.setProperty('--rx', `${((0.5 - y) * 9).toFixed(2)}deg`);
+            });
+            const reset = () => {
+              card.style.setProperty('--rx', '0deg');
+              card.style.setProperty('--ry', '0deg');
+            };
+            card.addEventListener('pointerleave', reset);
+            card.addEventListener('click', reset); // evita rotación congelada durante la transición de página
+          });
+        }
+
+        // Botones de descarga: magnético + ripple
+        document.querySelectorAll<HTMLElement>('.btn-download').forEach((b) => {
+          if (fine && !reduce) {
+            b.addEventListener('pointermove', (e) => {
+              const r = b.getBoundingClientRect();
+              b.style.setProperty('--tx', `${(e.clientX - r.left - r.width / 2) * 0.14}px`);
+              b.style.setProperty('--ty2', `${(e.clientY - r.top - r.height / 2) * 0.22}px`);
+            });
+            b.addEventListener('pointerleave', () => {
+              b.style.setProperty('--tx', '0px');
+              b.style.setProperty('--ty2', '0px');
+            });
+          }
+          b.addEventListener('pointerdown', (e) => {
+            if (reduce) return;
+            const r = b.getBoundingClientRect();
+            const size = Math.max(r.width, r.height) * 2;
+            const s = document.createElement('span');
+            s.className = 'fx-ripple';
+            s.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - r.left - size / 2}px;top:${e.clientY - r.top - size / 2}px`;
+            b.append(s);
+            s.addEventListener('animationend', () => s.remove());
+          });
+        });
       });
     </script>
   </body>
