@@ -31,9 +31,19 @@ Para generar la compilación estática en `dist/`:
 npm run build
 ```
 
-## Despliegue
+## Despliegue en Cloudflare Pages
 
-Al ser un sitio 100% estático (`output: 'static'`), puedes desplegarlo gratis en **Cloudflare Pages**, **Vercel**, **Netlify** o **GitHub Pages** usando:
+El proyecto está configurado para compilarse como sitio 100% estático (`output: 'static'`) y usar Node 20 (`.node-version`).
 
-- **Comando de compilación:** `npm run build`
-- **Directorio de salida:** `dist`
+1. Sube el repositorio a GitHub (`Almejanrrols/da-blog`).
+2. Entra al panel de [Cloudflare Dashboard](https://dash.cloudflare.com/) &rarr; **Workers & Pages** &rarr; **Create** &rarr; **Pages** &rarr; **Connect to Git**.
+3. Selecciona el repositorio **`Almejanrrols/da-blog`**.
+4. Configura los ajustes de compilación:
+   - **Framework preset:** `Astro`
+   - **Build command:** `npm run build`
+   - **Build output directory:** `dist`
+5. Haz clic en **Save and Deploy**.
+
+Tu sitio quedará publicado en `https://da-blog.pages.dev` (o el nombre que elijas) y **se actualizará automáticamente** cada vez que publiques o edites un programa desde **Pages CMS**.
+
+> Si conectas un dominio propio o usas otro subdominio `.pages.dev`, actualiza el campo `site` en `astro.config.mjs`.

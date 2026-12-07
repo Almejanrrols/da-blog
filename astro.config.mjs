@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://almejanrrols.github.io',
+  // Cambia esta URL si conectas un dominio personalizado en Cloudflare Pages
+  site: 'https://almejanrrols.pages.dev',
   output: 'static',
 });
