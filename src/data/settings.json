@@ -2,8 +2,7 @@
   "brandName": "Almejanrrols",
   "brandFontSize": 30,
   "navFontSize": 20,
-  "entryTitleFont": "Sistema (Apple SF Pro)",
-  "favicon": "",
+  "entryTitleFont": "Jersey 25",
   "siteTitle": "Almejanrrols",
   "siteDescription": "Catálogo de programas gratis listos para instalar, sin virus.",
   "heroTitle": "Software ya crackeado, sin virus. Gratis.",
@@ -11,11 +10,11 @@
   "navLinks": [
     {
       "label": "Programas",
-      "url": "/"
+      "url": "/programas"
     },
     {
       "label": "Extra",
-      "url": "/acerca-de"
+      "url": "/extra"
     }
   ],
   "footerText": "Todos los programas en este sitio se buscan ya crackeados y se verifican para ver si tienen virus o no.",
