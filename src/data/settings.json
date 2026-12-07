@@ -1,5 +1,24 @@
 {
-  "siteTitle": "Almejanrrols",
-  "siteDescription": "Programas crackeados y sin virus.",
-  "footerText": "Almejanrrols 2026 - Todos los programas se buscan ya crackeados y se verifica si tiene virus o no."
+  "brandName": "Almejanrrols",
+  "siteTitle": "Almejanrrols — Descargas de Software",
+  "siteDescription": "Catálogo curado de programas gratuitos, de código abierto y utilidades esenciales.",
+  "heroTitle": "Software esencial, limpio y listo para descargar",
+  "heroSubtitle": "Reseñas claras, enlaces directos a versiones oficiales y sin instaladores ocultos.",
+  "navLinks": [
+    {
+      "label": "Programas",
+      "url": "/"
+    },
+    {
+      "label": "Acerca de",
+      "url": "/acerca-de"
+    }
+  ],
+  "footerText": "Almejanrrols",
+  "footerLinks": [
+    {
+      "label": "YouTube",
+      "url": "https://www.youtube.com/"
+    }
+  ]
 }

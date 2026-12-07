@@ -1,0 +1,90 @@
+# Guía completa de administración (Pages CMS + Cloudflare Pages)
+
+Esta guía explica cómo administrar todo el contenido de tu sitio web sin tocar código, directamente desde **Pages CMS**.
+
+---
+
+## 1. Entrar al panel de administración
+
+1. Ve a [app.pagescms.org](https://app.pagescms.org/).
+2. Inicia sesión con tu cuenta de GitHub.
+3. Selecciona tu repositorio **`Almejanrrols/da-blog`**.
+
+> Cada vez que guardas un cambio en Pages CMS, se crea automáticamente un commit en GitHub y **Cloudflare Pages** reconstruye y actualiza tu web en ~1 minuto.
+
+---
+
+## 2. Cómo crear una entrada nueva de un programa
+
+1. En el menú lateral izquierdo de Pages CMS, haz clic en **Programas**.
+2. Pulsa el botón **Add an entry** (o **New**).
+3. Rellena los campos del formulario:
+   - **Nombre del programa**: El título (ej. `OBS Studio`). Este nombre también genera la URL: `/programas/obs-studio`.
+   - **Descripción corta**: Resumen breve de 1 o 2 líneas para la tarjeta del catálogo.
+   - **Versión**: Número de versión actual (ej. `31.0.0`).
+   - **Categoría**: Elige una de la lista (`Utilidades`, `Diseño y Multimedia`, `Desarrollo`, `Productividad`, `Seguridad`, `Internet`, `Juegos`).
+   - **Plataformas compatibles**: Selecciona una o varias (`Windows`, `macOS`, `Linux`, `Android`, `Web`).
+   - **Licencia**: `Gratuito`, `Código Abierto`, `Freemium` o `De pago`.
+   - **Tamaño del archivo**, **Desarrollador** y **Sitio web oficial**: Opcionales, aparecen en la tabla de ficha técnica.
+   - **Imagen del programa (.webp)**: Obligatorio. Haz clic para subir o elegir una imagen en formato `.webp` (se guardará en `public/uploads/` y aparecerá en la tarjeta del catálogo y en la ficha).
+   - **Fecha de publicación**: Fecha del post (sirve para ordenar del más reciente al más antiguo).
+   - **Destacado en portada**: Si lo activas, el programa aparece primero en el catálogo con la etiqueta `Destacado`.
+   - **Borrador (oculto)**: Si lo activas, el archivo se guarda en GitHub pero **no se publica** en la web hasta que lo desactives.
+4. **Enlaces de descarga**:
+   - Haz clic en **Add item** dentro de `Enlaces de descarga`.
+   - Rellena **Etiqueta** (ej. `Instalador Windows 64-bit`), **URL de descarga** (enlace directo o página oficial de descarga), **Plataforma** y opcionalmente el **SHA-256**.
+   - Puedes añadir tantos enlaces como necesites (Windows, macOS, Portable, Mirror, etc.).
+5. **Reseña e instrucciones**: Escribe el texto largo del post con formato (títulos, listas, negritas, bloques de código).
+6. Pulsa **Save** arriba a la derecha.
+
+---
+
+## 3. Cómo renombrar o crear una sección de la página (ej. «Acerca de»)
+
+Una sección tiene **dos partes**: el texto que aparece en el menú superior y la página en sí. Ambas se editan desde Pages CMS:
+
+### A) Renombrar el texto del menú superior
+1. En el menú lateral de Pages CMS, entra a **Configuración del sitio**.
+2. Baja hasta **Secciones del menú superior**.
+3. Busca el elemento `Acerca de (/acerca-de)` y cambia **Nombre visible** (por ejemplo, a `Sobre mí` o `Información`).
+4. Pulsa **Save**. El enlace del menú superior cambiará inmediatamente (con la fuente `Jersey 25`), manteniendo la URL `/acerca-de`.
+
+### B) Renombrar el título y contenido de la página
+1. En el menú lateral de Pages CMS, entra a **Páginas**.
+2. Abre **Acerca de**.
+3. Cambia el **Título** y el **Contenido** y pulsa **Save**.
+
+### C) Crear una sección nueva o cambiar la URL `/acerca-de`
+1. Ve a **Páginas** → **Add an entry**.
+2. Pon el **Título** (por ejemplo, `Preguntas frecuentes`). Al guardar, Pages CMS creará `src/content/pages/preguntas-frecuentes.md` y la página existirá en `/preguntas-frecuentes`.
+3. Luego ve a **Configuración del sitio** → **Secciones del menú superior** → **Add item**:
+   - **Nombre visible**: `FAQ`
+   - **Ruta**: `/preguntas-frecuentes`
+4. Pulsa **Save**.
+
+*(Si quieres eliminar `/acerca-de` y usar otra URL como `/info`, crea la nueva página, actualiza la ruta en `Secciones del menú superior` y borra la entrada antigua en `Páginas`.)*
+
+---
+
+## 4. Cómo editar la marca, portada y vínculos del footer (YouTube, etc.)
+
+Todo esto se controla desde **Configuración del sitio** en Pages CMS:
+
+- **Marca en cabecera (en mayúsculas)**: Por defecto `Almejanrrols` (se muestra en fuente `Anton` y siempre en mayúsculas).
+- **Título del sitio** y **Descripción del sitio (SEO)**: Título de la pestaña del navegador y descripción para buscadores.
+- **Título de la portada** y **Subtítulo de la portada**: El encabezado principal de la página de inicio.
+- **Texto del pie de página**: Texto pequeño a la izquierda del footer.
+- **Enlaces del pie de página**:
+  - Pulsa **Add item** para añadir cualquier enlace externo (por ejemplo `YouTube`, `GitHub`, `Discord`, `X`).
+  - Escribe el **Nombre** y la **URL** completa (ej. `https://www.youtube.com/@TuCanal`).
+  - Pulsa **Save**.
+
+---
+
+## 5. Fuente local `Jersey 25` (opcional)
+
+El sitio carga `Anton` y `Jersey 25` automáticamente desde Google Fonts. Si prefieres usar tu archivo `.ttf` local de `Documentos\fonts\jersey-25`:
+
+1. Copia tu archivo `.ttf` dentro de la carpeta `public/fonts/` de este repositorio.
+2. Renómbralo a **`Jersey25-Regular.ttf`** (ruta final: `public/fonts/Jersey25-Regular.ttf`).
+3. Haz commit y push a GitHub. El CSS ya está configurado para cargarlo automáticamente desde `/fonts/Jersey25-Regular.ttf`.

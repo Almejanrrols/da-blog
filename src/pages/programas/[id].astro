@@ -80,7 +80,16 @@ const { data } = program;
                 <strong>{item.label}</strong>
                 {item.platform && <span class="tag">{item.platform}</span>}
                 {item.checksum && (
-                  <code class="checksum">SHA-256: {item.checksum}</code>
+                  <div class="checksum-row">
+                    <code class="checksum">SHA-256: {item.checksum}</code>
+                    <button
+                      type="button"
+                      class="btn-copy"
+                      data-copy={item.checksum}
+                    >
+                      Copiar
+                    </button>
+                  </div>
                 )}
               </div>
               <a
@@ -102,3 +111,22 @@ const { data } = program;
     </div>
   </article>
 </BaseLayout>
+
+<script>
+  document.querySelectorAll('.btn-copy').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const value = (btn as HTMLElement).dataset.copy;
+      if (!value) return;
+      try {
+        await navigator.clipboard.writeText(value);
+        const original = btn.textContent;
+        btn.textContent = 'Copiado';
+        setTimeout(() => {
+          btn.textContent = original;
+        }, 1600);
+      } catch {
+        // Fallback silencioso si el navegador bloquea el portapapeles
+      }
+    });
+  });
+</script>

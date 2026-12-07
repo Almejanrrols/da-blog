@@ -148,12 +148,16 @@ content:
     type: file
     path: src/data/settings.json
     fields:
+      - name: brandName
+        label: Marca en cabecera (en mayúsculas)
+        type: string
+        required: true
       - name: siteTitle
-        label: Nombre del sitio
+        label: Título del sitio (pestaña del navegador)
         type: string
         required: true
       - name: siteDescription
-        label: Descripción del sitio
+        label: Descripción del sitio (SEO)
         type: text
         required: true
       - name: heroTitle
@@ -162,6 +166,38 @@ content:
       - name: heroSubtitle
         label: Subtítulo de la portada
         type: text
+      - name: navLinks
+        label: Secciones del menú superior
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: "{label} ({url})"
+        fields:
+          - name: label
+            label: Nombre visible
+            type: string
+            required: true
+          - name: url
+            label: Ruta (ej. / o /acerca-de)
+            type: string
+            required: true
       - name: footerText
         label: Texto del pie de página
         type: string
+      - name: footerLinks
+        label: Enlaces del pie de página (YouTube, redes, etc.)
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: "{label}"
+        fields:
+          - name: label
+            label: Nombre (ej. YouTube)
+            type: string
+            required: true
+          - name: url
+            label: Enlace (URL)
+            type: string
+            required: true

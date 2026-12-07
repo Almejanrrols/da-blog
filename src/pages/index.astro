@@ -42,22 +42,29 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
     />
   </section>
 
+  <div class="results-bar" id="results-count">
+    Mostrando {programs.length} de {programs.length} programas
+  </div>
+
   <section class="program-grid" id="program-grid">
     {
-      programs.map((program) => (
+      programs.map((program, index) => (
         <a
           href={`/programas/${program.id}`}
           class="card"
+          style={`animation-delay: ${Math.min(index * 45, 300)}ms`}
           data-category={program.data.category}
           data-search={`${program.data.title} ${program.data.description} ${program.data.category}`.toLowerCase()}
         >
           {program.data.cover && (
-            <img
-              src={program.data.cover}
-              alt={program.data.title}
-              class="card-thumb"
-              loading="lazy"
-            />
+            <div class="card-thumb-wrap">
+              <img
+                src={program.data.cover}
+                alt={program.data.title}
+                class="card-thumb"
+                loading="lazy"
+              />
+            </div>
           )}
 
           <div class="card-body">
@@ -80,24 +87,45 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
       ))
     }
   </section>
+
+  <div class="empty-state" id="empty-state" hidden>
+    <p>No hay programas que coincidan con tu búsqueda.</p>
+    <button class="pill active" type="button" id="reset-filters">
+      Ver todos los programas
+    </button>
+  </div>
 </BaseLayout>
 
 <script>
   const pills = document.querySelectorAll('#category-filters .pill');
   const searchInput = document.getElementById('search-input') as HTMLInputElement | null;
   const cards = document.querySelectorAll('#program-grid .card') as NodeListOf<HTMLElement>;
+  const resultsCount = document.getElementById('results-count');
+  const emptyState = document.getElementById('empty-state');
+  const resetBtn = document.getElementById('reset-filters');
 
   let activeCategory = 'all';
 
   function applyFilters() {
     const query = (searchInput?.value ?? '').trim().toLowerCase();
+    let visible = 0;
+
     cards.forEach((card) => {
       const cat = card.dataset.category ?? '';
       const text = card.dataset.search ?? '';
       const matchesCategory = activeCategory === 'all' || cat === activeCategory;
       const matchesSearch = !query || text.includes(query);
-      card.style.display = matchesCategory && matchesSearch ? 'flex' : 'none';
+      const show = matchesCategory && matchesSearch;
+      card.style.display = show ? 'flex' : 'none';
+      if (show) visible += 1;
     });
+
+    if (resultsCount) {
+      resultsCount.textContent = `Mostrando ${visible} de ${cards.length} programas`;
+    }
+    if (emptyState) {
+      emptyState.hidden = visible > 0;
+    }
   }
 
   pills.forEach((pill) => {
@@ -110,4 +138,13 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
   });
 
   searchInput?.addEventListener('input', applyFilters);
+
+  resetBtn?.addEventListener('click', () => {
+    activeCategory = 'all';
+    if (searchInput) searchInput.value = '';
+    pills.forEach((p) => {
+      p.classList.toggle('active', (p as HTMLElement).dataset.category === 'all');
+    });
+    applyFilters();
+  });
 </script>
