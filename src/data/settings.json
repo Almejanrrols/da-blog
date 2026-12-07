@@ -10,11 +10,11 @@
   "navLinks": [
     {
       "label": "Programas",
-      "url": "/programas"
+      "url": "/"
     },
     {
       "label": "Extra",
-      "url": "/extra"
+      "url": "/acerca-de"
     }
   ],
   "footerText": "Todos los programas en este sitio se buscan ya crackeados y se verifican para ver si tienen virus o no.",
