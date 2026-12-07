@@ -85,7 +85,7 @@ a:hover {
 .brand {
   font-family: 'Anton', sans-serif;
   text-transform: uppercase;
-  font-size: 1.32rem;
+  font-size: var(--brand-size, 22px);
   font-weight: 400;
   color: var(--text);
   letter-spacing: 0.045em;
@@ -106,29 +106,17 @@ a:hover {
 
 .nav-item {
   font-family: 'Jersey 25', sans-serif;
-  font-size: 1.28rem;
+  font-size: var(--nav-size, 20px);
   letter-spacing: 0.025em;
   color: var(--text-muted);
-  position: relative;
   padding: 0.2rem 0;
-  transition: color 0.18s var(--ease-apple);
+  transition: color 0.18s var(--ease-apple), transform 0.15s var(--ease-apple);
 }
 
 .nav-item:hover,
 .nav-item.active {
   color: var(--text);
   text-decoration: none;
-}
-
-.nav-item.active::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -2px;
-  height: 2px;
-  background: var(--accent);
-  border-radius: 2px;
 }
 
 /* Main */
@@ -142,6 +130,7 @@ main {
   margin-bottom: 2.25rem;
   padding-bottom: 1.75rem;
   border-bottom: 1px solid var(--border);
+  animation: fadeInUp 0.35s var(--ease-apple) both;
 }
 
 .page-intro h1 {
@@ -170,6 +159,7 @@ main {
   align-items: center;
   justify-content: space-between;
   margin-bottom: 1rem;
+  animation: fadeInUp 0.4s var(--ease-apple) 40ms both;
 }
 
 .filter-pills {
@@ -231,6 +221,7 @@ main {
   font-size: 0.82rem;
   color: var(--text-muted);
   margin-bottom: 1.25rem;
+  animation: fadeInUp 0.4s var(--ease-apple) 80ms both;
 }
 
 /* Grid */
@@ -378,6 +369,7 @@ main {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 2.25rem;
+  animation: fadeInUp 0.38s var(--ease-apple) both;
 }
 
 .program-header {
@@ -594,12 +586,17 @@ main {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card {
+  .card,
+  .page-intro,
+  .controls,
+  .results-bar,
+  .program-article {
     animation: none;
   }
   .card-thumb,
   .pill,
-  .btn-download {
+  .btn-download,
+  .nav-item {
     transition: none;
   }
 }

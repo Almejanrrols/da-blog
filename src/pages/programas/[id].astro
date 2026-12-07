@@ -24,7 +24,7 @@ const { data } = program;
 
   <article class="program-article">
     <header class="program-header">
-      <h1>{data.title}</h1>
+      <h1 transition:name={`program-title-${program.id}`}>{data.title}</h1>
       <p class="program-subtitle">{data.description}</p>
       <div class="card-meta">
         <span class="tag">{data.category}</span>
@@ -34,7 +34,12 @@ const { data } = program;
     </header>
 
     {data.cover && (
-      <img src={data.cover} alt={data.title} class="cover-image" />
+      <img
+        src={data.cover}
+        alt={data.title}
+        class="cover-image"
+        transition:name={`program-cover-${program.id}`}
+      />
     )}
 
     <div class="meta-table">
@@ -113,20 +118,22 @@ const { data } = program;
 </BaseLayout>
 
 <script>
-  document.querySelectorAll('.btn-copy').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const value = (btn as HTMLElement).dataset.copy;
-      if (!value) return;
-      try {
-        await navigator.clipboard.writeText(value);
-        const original = btn.textContent;
-        btn.textContent = 'Copiado';
-        setTimeout(() => {
-          btn.textContent = original;
-        }, 1600);
-      } catch {
-        // Fallback silencioso si el navegador bloquea el portapapeles
-      }
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll('.btn-copy').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const value = (btn as HTMLElement).dataset.copy;
+        if (!value) return;
+        try {
+          await navigator.clipboard.writeText(value);
+          const original = btn.textContent;
+          btn.textContent = 'Copiado';
+          setTimeout(() => {
+            btn.textContent = original;
+          }, 1600);
+        } catch {
+          // Fallback silencioso si el navegador bloquea el portapapeles
+        }
+      });
     });
   });
 </script>

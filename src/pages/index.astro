@@ -63,6 +63,7 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
                 alt={program.data.title}
                 class="card-thumb"
                 loading="lazy"
+                transition:name={`program-cover-${program.id}`}
               />
             </div>
           )}
@@ -73,7 +74,7 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
                 <span>{program.data.category}</span>
                 <span class="card-version">v{program.data.version}</span>
               </div>
-              <h2>{program.data.title}</h2>
+              <h2 transition:name={`program-title-${program.id}`}>{program.data.title}</h2>
               <p class="card-desc">{program.data.description}</p>
             </div>
 
@@ -97,54 +98,58 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
 </BaseLayout>
 
 <script>
-  const pills = document.querySelectorAll('#category-filters .pill');
-  const searchInput = document.getElementById('search-input') as HTMLInputElement | null;
-  const cards = document.querySelectorAll('#program-grid .card') as NodeListOf<HTMLElement>;
-  const resultsCount = document.getElementById('results-count');
-  const emptyState = document.getElementById('empty-state');
-  const resetBtn = document.getElementById('reset-filters');
+  document.addEventListener('astro:page-load', () => {
+    const pills = document.querySelectorAll('#category-filters .pill');
+    const searchInput = document.getElementById('search-input') as HTMLInputElement | null;
+    const cards = document.querySelectorAll('#program-grid .card') as NodeListOf<HTMLElement>;
+    const resultsCount = document.getElementById('results-count');
+    const emptyState = document.getElementById('empty-state');
+    const resetBtn = document.getElementById('reset-filters');
 
-  let activeCategory = 'all';
+    if (!cards.length) return;
 
-  function applyFilters() {
-    const query = (searchInput?.value ?? '').trim().toLowerCase();
-    let visible = 0;
+    let activeCategory = 'all';
 
-    cards.forEach((card) => {
-      const cat = card.dataset.category ?? '';
-      const text = card.dataset.search ?? '';
-      const matchesCategory = activeCategory === 'all' || cat === activeCategory;
-      const matchesSearch = !query || text.includes(query);
-      const show = matchesCategory && matchesSearch;
-      card.style.display = show ? 'flex' : 'none';
-      if (show) visible += 1;
+    function applyFilters() {
+      const query = (searchInput?.value ?? '').trim().toLowerCase();
+      let visible = 0;
+
+      cards.forEach((card) => {
+        const cat = card.dataset.category ?? '';
+        const text = card.dataset.search ?? '';
+        const matchesCategory = activeCategory === 'all' || cat === activeCategory;
+        const matchesSearch = !query || text.includes(query);
+        const show = matchesCategory && matchesSearch;
+        card.style.display = show ? 'flex' : 'none';
+        if (show) visible += 1;
+      });
+
+      if (resultsCount) {
+        resultsCount.textContent = `Mostrando ${visible} de ${cards.length} programas`;
+      }
+      if (emptyState) {
+        emptyState.hidden = visible > 0;
+      }
+    }
+
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        pills.forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+        activeCategory = (pill as HTMLElement).dataset.category ?? 'all';
+        applyFilters();
+      });
     });
 
-    if (resultsCount) {
-      resultsCount.textContent = `Mostrando ${visible} de ${cards.length} programas`;
-    }
-    if (emptyState) {
-      emptyState.hidden = visible > 0;
-    }
-  }
+    searchInput?.addEventListener('input', applyFilters);
 
-  pills.forEach((pill) => {
-    pill.addEventListener('click', () => {
-      pills.forEach((p) => p.classList.remove('active'));
-      pill.classList.add('active');
-      activeCategory = (pill as HTMLElement).dataset.category ?? 'all';
+    resetBtn?.addEventListener('click', () => {
+      activeCategory = 'all';
+      if (searchInput) searchInput.value = '';
+      pills.forEach((p) => {
+        p.classList.toggle('active', (p as HTMLElement).dataset.category === 'all');
+      });
       applyFilters();
     });
-  });
-
-  searchInput?.addEventListener('input', applyFilters);
-
-  resetBtn?.addEventListener('click', () => {
-    activeCategory = 'all';
-    if (searchInput) searchInput.value = '';
-    pills.forEach((p) => {
-      p.classList.toggle('active', (p as HTMLElement).dataset.category === 'all');
-    });
-    applyFilters();
   });
 </script>
