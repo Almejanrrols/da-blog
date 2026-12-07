@@ -1,5 +1,5 @@
 ---
-title: Adobe Photoshop CC 2020
+title: Photoshop CC 2020
 description: Programa profesional de edición de imágenes.
 version: "2020"
 category: Diseño y Multimedia
