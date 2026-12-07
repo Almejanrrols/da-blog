@@ -21,10 +21,27 @@ const navLinks = settings.navLinks ?? [
 const footerLinks = settings.footerLinks ?? [];
 const brandSize = Number(settings.brandFontSize) || 22;
 const navSize = Number(settings.navFontSize) || 20;
+
+const fontMap: Record<string, string> = {
+  'Sistema (Apple SF Pro)':
+    "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif",
+  Anton: "'Anton', sans-serif",
+  'Jersey 25': "'Jersey 25', sans-serif",
+  'Space Grotesk': "'Space Grotesk', sans-serif",
+  Outfit: "'Outfit', sans-serif",
+  'JetBrains Mono': "'JetBrains Mono', monospace",
+};
+
+const entryTitleFont =
+  fontMap[settings.entryTitleFont ?? 'Sistema (Apple SF Pro)'] ??
+  fontMap['Sistema (Apple SF Pro)'];
 ---
 
 <!doctype html>
-<html lang="es" style={`--brand-size: ${brandSize}px; --nav-size: ${navSize}px;`}>
+<html
+  lang="es"
+  style={`--brand-size: ${brandSize}px; --nav-size: ${navSize}px; --entry-title-font: ${entryTitleFont};`}
+>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -34,7 +51,7 @@ const navSize = Number(settings.navFontSize) || 20;
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Anton&family=Jersey+25&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Jersey+25&family=JetBrains+Mono:wght@500;700&family=Outfit:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
     <ClientRouter />

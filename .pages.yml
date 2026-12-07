@@ -160,6 +160,18 @@ content:
         label: Tamaño del texto de las secciones (px)
         type: number
         default: 20
+      - name: entryTitleFont
+        label: Tipografía de los títulos de las entradas
+        type: select
+        default: "Sistema (Apple SF Pro)"
+        options:
+          values:
+            - "Sistema (Apple SF Pro)"
+            - "Anton"
+            - "Jersey 25"
+            - "Space Grotesk"
+            - "Outfit"
+            - "JetBrains Mono"
       - name: favicon
         label: Favicon (icono de la pestaña)
         type: image

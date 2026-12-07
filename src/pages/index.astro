@@ -151,5 +151,13 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
       });
       applyFilters();
     });
+
+    cards.forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      });
+    });
   });
 </script>
