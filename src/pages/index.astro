@@ -1,0 +1,114 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import settings from '../data/settings.json';
+
+const allPrograms = await getCollection('programs', ({ data }) => !data.draft);
+
+const programs = allPrograms.sort((a, b) => {
+  if (a.data.featured !== b.data.featured) {
+    return a.data.featured ? -1 : 1;
+  }
+  return b.data.pubDate.valueOf() - a.data.pubDate.valueOf();
+});
+
+const categories = Array.from(new Set(programs.map((p) => p.data.category))).sort();
+---
+
+<BaseLayout>
+  <section class="hero">
+    <h1>{settings.heroTitle}</h1>
+    <p>{settings.heroSubtitle}</p>
+  </section>
+
+  <section class="controls" aria-label="Filtros">
+    <div class="filter-pills" id="category-filters">
+      <button class="pill active" type="button" data-category="all">Todos</button>
+      {
+        categories.map((cat) => (
+          <button class="pill" type="button" data-category={cat}>
+            {cat}
+          </button>
+        ))
+      }
+    </div>
+
+    <input
+      type="search"
+      id="search-input"
+      class="search-input"
+      placeholder="Buscar programa..."
+      aria-label="Buscar programa"
+    />
+  </section>
+
+  <section class="program-grid" id="program-grid">
+    {
+      programs.map((program) => (
+        <a
+          href={`/programas/${program.id}`}
+          class="card"
+          data-category={program.data.category}
+          data-search={`${program.data.title} ${program.data.description} ${program.data.category}`.toLowerCase()}
+        >
+          <div>
+            <div class="card-top">
+              {program.data.icon ? (
+                <img src={program.data.icon} alt={program.data.title} class="card-icon" />
+              ) : (
+                <div class="card-icon-placeholder" aria-hidden="true">
+                  {program.data.title.charAt(0).toUpperCase()}
+                </div>
+              )}
+              <div>
+                <div class="card-title-row">
+                  <h2>{program.data.title}</h2>
+                  <span class="badge badge-accent">v{program.data.version}</span>
+                </div>
+                <span class="badge">{program.data.category}</span>
+              </div>
+            </div>
+
+            <p class="card-desc">{program.data.description}</p>
+          </div>
+
+          <div class="badges">
+            {program.data.featured && <span class="badge badge-featured">Destacado</span>}
+            <span class="badge">{program.data.license}</span>
+            {program.data.platforms?.map((plat) => <span class="badge">{plat}</span>)}
+          </div>
+        </a>
+      ))
+    }
+  </section>
+</BaseLayout>
+
+<script>
+  const pills = document.querySelectorAll('#category-filters .pill');
+  const searchInput = document.getElementById('search-input') as HTMLInputElement | null;
+  const cards = document.querySelectorAll('#program-grid .card') as NodeListOf<HTMLElement>;
+
+  let activeCategory = 'all';
+
+  function applyFilters() {
+    const query = (searchInput?.value ?? '').trim().toLowerCase();
+    cards.forEach((card) => {
+      const cat = card.dataset.category ?? '';
+      const text = card.dataset.search ?? '';
+      const matchesCategory = activeCategory === 'all' || cat === activeCategory;
+      const matchesSearch = !query || text.includes(query);
+      card.style.display = matchesCategory && matchesSearch ? 'flex' : 'none';
+    });
+  }
+
+  pills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      pills.forEach((p) => p.classList.remove('active'));
+      pill.classList.add('active');
+      activeCategory = (pill as HTMLElement).dataset.category ?? 'all';
+      applyFilters();
+    });
+  });
+
+  searchInput?.addEventListener('input', applyFilters);
+</script>

@@ -1,0 +1,113 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import settings from '../../data/settings.json';
+
+export async function getStaticPaths() {
+  const programs = await getCollection('programs', ({ data }) => !data.draft);
+  return programs.map((program) => ({
+    params: { id: program.id },
+    props: { program },
+  }));
+}
+
+const { program } = Astro.props;
+const { Content } = await render(program);
+const { data } = program;
+---
+
+<BaseLayout
+  title={`${data.title} v${data.version} — ${settings.siteTitle}`}
+  description={data.description}
+>
+  <a href="/" class="back-link">&larr; Volver al catálogo</a>
+
+  <article>
+    <header class="program-header">
+      {data.icon ? (
+        <img src={data.icon} alt={data.title} class="card-icon" />
+      ) : (
+        <div class="card-icon-placeholder" aria-hidden="true">
+          {data.title.charAt(0).toUpperCase()}
+        </div>
+      )}
+      <div>
+        <h1>{data.title}</h1>
+        <div class="badges">
+          <span class="badge badge-accent">v{data.version}</span>
+          <span class="badge">{data.category}</span>
+          <span class="badge">{data.license}</span>
+          {data.platforms?.map((plat) => <span class="badge">{plat}</span>)}
+        </div>
+      </div>
+    </header>
+
+    <div class="meta-grid">
+      <div class="meta-item">
+        <span>Versión</span>
+        <strong>{data.version}</strong>
+      </div>
+      {data.fileSize && (
+        <div class="meta-item">
+          <span>Tamaño</span>
+          <strong>{data.fileSize}</strong>
+        </div>
+      )}
+      {data.developer && (
+        <div class="meta-item">
+          <span>Desarrollador</span>
+          <strong>{data.developer}</strong>
+        </div>
+      )}
+      <div class="meta-item">
+        <span>Publicado</span>
+        <strong>{data.pubDate.toLocaleDateString('es-ES')}</strong>
+      </div>
+      {data.officialUrl && (
+        <div class="meta-item">
+          <span>Sitio oficial</span>
+          <strong>
+            <a href={data.officialUrl} target="_blank" rel="noopener noreferrer">
+              Visitar web &nearr;
+            </a>
+          </strong>
+        </div>
+      )}
+    </div>
+
+    {data.cover && (
+      <img src={data.cover} alt={`Captura de ${data.title}`} class="cover-image" />
+    )}
+
+    {data.downloads && data.downloads.length > 0 && (
+      <section class="downloads-box">
+        <h2>Enlaces de descarga</h2>
+        <div class="download-list">
+          {data.downloads.map((item) => (
+            <div class="download-item">
+              <div class="download-info">
+                <strong>{item.label}</strong>
+                {item.platform && <span class="badge">{item.platform}</span>}
+                {item.checksum && (
+                  <code class="checksum">SHA-256: {item.checksum}</code>
+                )}
+              </div>
+              <a
+                href={item.url}
+                class="btn-download"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Descargar &darr;
+              </a>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

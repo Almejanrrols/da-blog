@@ -1,0 +1,167 @@
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: programs
+    label: Programas
+    type: collection
+    path: src/content/programs
+    filename: "{primary}.md"
+    view:
+      fields: [title, version, category, pubDate, draft]
+      primary: title
+      sort: [pubDate, title]
+      default:
+        sort: pubDate
+        order: desc
+    fields:
+      - name: title
+        label: Nombre del programa
+        type: string
+        required: true
+      - name: description
+        label: Descripción corta
+        type: text
+        required: true
+      - name: version
+        label: Versión
+        type: string
+        required: true
+      - name: category
+        label: Categoría
+        type: select
+        required: true
+        options:
+          values:
+            - Utilidades
+            - Diseño y Multimedia
+            - Desarrollo
+            - Productividad
+            - Seguridad
+            - Internet
+            - Juegos
+      - name: platforms
+        label: Plataformas compatibles
+        type: select
+        options:
+          multiple: true
+          values:
+            - Windows
+            - macOS
+            - Linux
+            - Android
+            - Web
+      - name: license
+        label: Licencia
+        type: select
+        default: Gratuito
+        options:
+          values:
+            - Gratuito
+            - Código Abierto
+            - Freemium
+            - De pago
+      - name: fileSize
+        label: Tamaño del archivo
+        type: string
+      - name: developer
+        label: Desarrollador
+        type: string
+      - name: officialUrl
+        label: Sitio web oficial
+        type: string
+      - name: icon
+        label: Icono / Logo
+        type: image
+      - name: cover
+        label: Captura de pantalla / Portada
+        type: image
+      - name: pubDate
+        label: Fecha de publicación
+        type: date
+        required: true
+      - name: updatedDate
+        label: Última actualización
+        type: date
+      - name: featured
+        label: Destacado en portada
+        type: boolean
+        default: false
+      - name: draft
+        label: Borrador (oculto)
+        type: boolean
+        default: false
+      - name: downloads
+        label: Enlaces de descarga
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: "{label} ({platform})"
+        fields:
+          - name: label
+            label: Etiqueta (ej. Instalador Windows 64-bit)
+            type: string
+            required: true
+          - name: url
+            label: URL de descarga
+            type: string
+            required: true
+          - name: platform
+            label: Plataforma
+            type: select
+            options:
+              values:
+                - Windows
+                - macOS
+                - Linux
+                - Android
+                - Portable
+                - Otro
+          - name: checksum
+            label: SHA-256 (opcional)
+            type: string
+      - name: body
+        label: Reseña e instrucciones
+        type: rich-text
+
+  - name: pages
+    label: Páginas
+    type: collection
+    path: src/content/pages
+    filename: "{primary}.md"
+    fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: description
+        label: Descripción
+        type: text
+      - name: body
+        label: Contenido
+        type: rich-text
+
+  - name: settings
+    label: Configuración del sitio
+    type: file
+    path: src/data/settings.json
+    fields:
+      - name: siteTitle
+        label: Nombre del sitio
+        type: string
+        required: true
+      - name: siteDescription
+        label: Descripción del sitio
+        type: text
+        required: true
+      - name: heroTitle
+        label: Título de la portada
+        type: string
+      - name: heroSubtitle
+        label: Subtítulo de la portada
+        type: text
+      - name: footerText
+        label: Texto del pie de página
+        type: string
