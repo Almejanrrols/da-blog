@@ -16,11 +16,12 @@ const {
 } = Astro.props;
 
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
-const navLinks = settings.navLinks ? [
-  { label: 'Programas', url: '/' },
-  { label: 'Acerca de', url: '/acerca-de' },
+const navLinks = settings.navLinks ?? [
+  { label: 'Inicio', url: '/' },
+  { label: 'Programas', url: '/programas' },
+  { label: 'Extra', url: '/acerca-de' },
 ];
-const footerLinks = settings.footerLinks ? [];
+const footerLinks = settings.footerLinks ?? [];
 const brandSize = Number(settings.brandFontSize) || 22;
 const navSize = Number(settings.navFontSize) || 20;
 
