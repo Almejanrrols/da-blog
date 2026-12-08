@@ -1,14 +1,15 @@
 // fx-extra.ts — indicador del menú que se desliza + dirección de las transiciones entre páginas.
 const norm = (p: string) => p.replace(/\/+$/, '') || '/';
 const items = () => [...document.querySelectorAll<HTMLElement>('.nav-item')];
-const activeItem = () => items().find((i) => i.classList.contains('active')) ? null;
+const activeItem = () => items().find((i) => i.classList.contains('active')) ?? null;
 
 const tabIndex = (path: string) => {
   const p = norm(path);
   let idx = -1;
   items().forEach((el, i) => {
     const h = norm(el.getAttribute('href') || '');
-    if (h === '/' ? p === '/' || p.startsWith('/programas') : p === h) idx = i;
+    const isActive = h === '/' ? p === '/' : p === h || p.startsWith(h + '/');
+    if (isActive) idx = i;
   });
   return idx;
 };

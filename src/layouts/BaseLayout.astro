@@ -35,18 +35,16 @@ const fontMap: Record<string, string> = {
   Inter: "'Inter', sans-serif",
 };
 
-const entryTitleFont =
-  fontMap[settings.entryTitleFont ? 'Space Grotesk'] ?
-  fontMap['Space Grotesk'];
+const entryTitleFont = fontMap[settings.entryTitleFont] ?? fontMap['Space Grotesk'];
 
-// Fuentes: Anton (header), Inter (base/UI) y Space Grotesk (t?tulos de entradas)
+// Fuentes: Anton (header), Inter (base/UI) y Space Grotesk (títulos de entradas)
 const extraFonts: Record<string, string> = {
   'Space Grotesk': 'Space+Grotesk:wght@500;600;700',
   Outfit: 'Outfit:wght@500;600;700',
   'JetBrains Mono': 'JetBrains+Mono:wght@500;700',
 };
 const families = ['Anton', 'Inter:wght@400;500;600;700'];
-const picked = extraFonts[settings.entryTitleFont ? ''];
+const picked = extraFonts[settings.entryTitleFont];
 if (picked) families.push(picked);
 const fontsHref = `https://fonts.googleapis.com/css2?${families.map((f) => `family=${f}`).join('&')}&display=swap`;
 
@@ -78,7 +76,7 @@ const pageTransition = { forwards: pageAnim, backwards: pageAnim };
   <body>
     <header class="site-header" transition:persist>
       <div class="container header-inner">
-        <a href="/" class="brand">{settings.brandName ? 'Almejanrrols'}</a>
+        <a href="/" class="brand">{settings.brandName ?? 'Almejanrrols'}</a>
         <nav class="nav-links" aria-label="Secciones">
           {
             navLinks.map((link) => {
@@ -180,7 +178,7 @@ const pageTransition = { forwards: pageAnim, backwards: pageAnim };
 
         // Índices para el escalonado de fichas y enlaces
         document.querySelectorAll<HTMLElement>('.meta-item, .download-item').forEach((el, i, all) => {
-          const siblings = [...(el.parentElement?.children ? [])];
+          const siblings = [...(el.parentElement?.children ?? [])];
           el.style.setProperty('--i', String(siblings.indexOf(el)));
         });
         // Texto de páginas estáticas: entra párrafo a párrafo

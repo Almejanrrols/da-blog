@@ -48,7 +48,7 @@ Una sección tiene **dos partes**: el texto que aparece en el menú superior y l
 1. En el menú lateral de Pages CMS, entra a **Configuración del sitio**.
 2. Baja hasta **Secciones del menú superior**.
 3. Busca el elemento `Acerca de (/acerca-de)` y cambia **Nombre visible** (por ejemplo, a `Sobre mí` o `Información`).
-4. Pulsa **Save**. El enlace del menú superior cambiará inmediatamente (con la fuente `Jersey 25`), manteniendo la URL `/acerca-de`.
+4. Pulsa **Save**. El enlace del menú superior cambiará inmediatamente, manteniendo la URL `/acerca-de`.
 
 ### B) Renombrar el título y contenido de la página
 1. En el menú lateral de Pages CMS, entra a **Páginas**.
@@ -82,10 +82,12 @@ Todo esto se controla desde **Configuración del sitio** en Pages CMS:
 
 ---
 
-## 5. Fuente local `Jersey 25` (opcional)
+## 5. Tipografías del sitio
 
-El sitio carga `Anton` y `Jersey 25` automáticamente desde Google Fonts. Si prefieres usar tu archivo `.ttf` local de `Documentos\fonts\jersey-25`:
+El sitio carga automáticamente desde Google Fonts:
 
-1. Copia tu archivo `.ttf` dentro de la carpeta `public/fonts/` de este repositorio.
-2. Renómbralo a **`Jersey25-Regular.ttf`** (ruta final: `public/fonts/Jersey25-Regular.ttf`).
-3. Haz commit y push a GitHub. El CSS ya está configurado para cargarlo automáticamente desde `/fonts/Jersey25-Regular.ttf`.
+- **Anton**: solo para la marca de la cabecera.
+- **Inter**: para la interfaz, el texto y la navegación (incluye varios pesos).
+- **Space Grotesk**: para los títulos de las entradas (se puede cambiar en **Configuración del sitio** → **Tipografía de los títulos de las entradas**).
+
+No hace falta subir archivos de fuente al repositorio: las fuentes se cargan por CSS desde Google Fonts.

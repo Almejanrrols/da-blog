@@ -168,12 +168,11 @@ content:
       - name: entryTitleFont
         label: Tipografía de los títulos de las entradas
         type: select
-        default: "Sistema (Apple SF Pro)"
+        default: "Space Grotesk"
         options:
           values:
             - "Sistema (Apple SF Pro)"
             - "Anton"
-            - "Jersey 25"
             - "Space Grotesk"
             - "Outfit"
             - "JetBrains Mono"
