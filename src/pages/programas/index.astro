@@ -16,10 +16,11 @@ const programs = allPrograms.sort((a, b) => {
 const categories = Array.from(new Set(programs.map((p) => p.data.category))).sort();
 ---
 
-<BaseLayout title={`Programas ? ${settings.siteTitle}`} description="Cat?logo de programas disponibles para descargar.">
+<BaseLayout title={`Programas — ${settings.siteTitle}`} description="Catálogo de programas disponibles para descargar.">
   <section class="page-intro">
+    <p class="eyebrow">Catálogo</p>
     <h1>Programas</h1>
-    <p>Explora el cat?logo completo. Busca por nombre o filtra por categor?a.</p>
+    <p>Explora el catálogo completo. Busca por nombre o filtra por categoría.</p>
   </section>
 
   <section class="controls" aria-label="Filtros">
@@ -37,12 +38,12 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
     <div class="search-wrap">
       <Icon name="search" />
       <input
-      type="search"
-      id="search-input"
-      class="search-input"
-      placeholder="Buscar programa..."
-      aria-label="Buscar programa"
-    />
+        type="search"
+        id="search-input"
+        class="search-input"
+        placeholder="Buscar programa"
+        aria-label="Buscar programa"
+      />
     </div>
   </section>
 
@@ -78,10 +79,7 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
           <div class="card-body">
             <div>
               <div class="card-kicker">
-                <span class="kicker-cat">
-                  {/multimedia/i.test(program.data.category) && <Icon name="multimedia" class="ico-multimedia" />}
-                  {program.data.category}
-                </span>
+                <span class="kicker-cat">{program.data.category}</span>
                 <span class="card-version">v{program.data.version}</span>
               </div>
               <h2 transition:name={`program-title-${program.id}`}>{program.data.title}</h2>
@@ -89,16 +87,10 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
             </div>
 
             <div class="card-meta">
-              {program.data.featured && <span class="tag tag-featured"><Icon name="star" class="ico-star" />Destacado</span>}
-              <span class:list={['tag', { 'tag-free': program.data.license === 'Gratuito' }]}>
-                {program.data.license === 'Gratuito' && <Icon name="free" class="ico-free" />}
-                {program.data.license}
-              </span>
+              {program.data.featured && <span class="tag tag-featured">Destacado</span>}
+              <span class="tag">{program.data.license}</span>
               {program.data.platforms?.map((plat) => (
-                <span class:list={['tag', { 'tag-win': plat === 'Windows' }]}>
-                  {plat === 'Windows' && <Icon name="brand-windows" class="ico-win" />}
-                  {plat}
-                </span>
+                <span class="tag">{plat}</span>
               ))}
             </div>
           </div>
@@ -109,7 +101,7 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
 
   <div class="empty-state" id="empty-state" hidden>
     <Icon name="search" class="ico-xl" />
-    <p>No hay programas que coincidan con tu b?squeda.</p>
+    <p>No hay programas que coincidan con tu búsqueda.</p>
     <button class="pill active" type="button" id="reset-filters">
       Ver todos los programas
     </button>
@@ -130,12 +122,12 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
     let activeCategory = 'all';
 
     function applyFilters() {
-      const query = (searchInput?.value ? '').trim().toLowerCase();
+      const query = (searchInput?.value ?? '').trim().toLowerCase();
       let visible = 0;
 
       cards.forEach((card) => {
-        const cat = card.dataset.category ? '';
-        const text = card.dataset.search ? '';
+        const cat = card.dataset.category ?? '';
+        const text = card.dataset.search ?? '';
         const matchesCategory = activeCategory === 'all' || cat === activeCategory;
         const matchesSearch = !query || text.includes(query);
         const show = matchesCategory && matchesSearch;
@@ -155,7 +147,7 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
       pill.addEventListener('click', () => {
         pills.forEach((p) => p.classList.remove('active'));
         pill.classList.add('active');
-        activeCategory = (pill as HTMLElement).dataset.category ? 'all';
+        activeCategory = (pill as HTMLElement).dataset.category ?? 'all';
         applyFilters();
       });
     });

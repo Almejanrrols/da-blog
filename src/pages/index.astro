@@ -13,26 +13,26 @@ const programs = allPrograms.sort((a, b) => {
 const latest = programs.slice(0, 4);
 
 const latestDate = programs.reduce<Date | null>((acc, p) => {
-  const d = p.data.updatedDate ? p.data.pubDate;
+  const d = p.data.updatedDate ?? p.data.pubDate;
   if (!d) return acc;
   if (!acc || d.valueOf() > acc.valueOf()) return d;
   return acc;
 }, null);
 
 const fmt = (d: Date) => {
-  const dd = String(d.getDate()).padStart(2, '0');
-  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  const dd = d.getDate();
+  const mm = d.getMonth() + 1;
   const yyyy = d.getFullYear();
   return `${dd}-${mm}-${yyyy}`;
 };
 
-const lastUpdated = latestDate ? fmt(latestDate) : '?';
+const lastUpdated = latestDate ? fmt(latestDate) : '—';
 const categories = Array.from(new Set(programs.map((p) => p.data.category))).sort();
 ---
 
 <BaseLayout>
   <section class="home-hero">
-    <p class="home-eyebrow">Cat?logo verificado</p>
+    <p class="home-eyebrow">Catálogo verificado</p>
     <h1>{settings.heroTitle}</h1>
     <p class="home-subtitle">{settings.heroSubtitle}</p>
     <div class="home-actions">
@@ -47,21 +47,21 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
     </div>
     <div class="home-stat">
       <span class="home-stat-num">{categories.length}</span>
-      <span class="home-stat-label">Categor?as</span>
+      <span class="home-stat-label">Categorías</span>
     </div>
     <div class="home-stat">
       <span class="home-stat-num">{lastUpdated}</span>
-      <span class="home-stat-label">?ltima actualizaci?n</span>
+      <span class="home-stat-label">Última actualización</span>
     </div>
   </section>
 
   <section class="home-section" aria-labelledby="recientes-title">
     <div class="home-section-head">
       <div>
-        <p class="home-section-kicker">Lo m?s reciente</p>
+        <p class="home-section-kicker">Lo más reciente</p>
         <h2 id="recientes-title" class="home-section-title">Agregados recientemente</h2>
       </div>
-      <a href="/programas" class="home-section-link">Explorar cat?logo</a>
+      <a href="/programas" class="home-section-link">Explorar catálogo</a>
     </div>
 
     <div class="program-grid home-recent-grid">

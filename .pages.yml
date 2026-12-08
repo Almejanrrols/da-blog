@@ -21,21 +21,21 @@ content:
         type: string
         required: true
       - name: description
-        label: Descripci?n corta
+        label: Descripción corta
         type: text
         required: true
       - name: version
-        label: Versi?n
+        label: Versión
         type: string
         required: true
       - name: category
-        label: Categor?a
+        label: Categoría
         type: select
         required: true
         options:
           values:
             - Utilidades
-            - Dise?o y Multimedia
+            - Diseño y Multimedia
             - Desarrollo
             - Productividad
             - Seguridad
@@ -59,11 +59,11 @@ content:
         options:
           values:
             - Gratuito
-            - C?digo Abierto
+            - Código Abierto
             - Freemium
             - De pago
       - name: fileSize
-        label: Tama?o del archivo
+        label: Tamaño del archivo
         type: string
       - name: developer
         label: Desarrollador
@@ -81,13 +81,13 @@ content:
         label: Video de YouTube (URL)
         type: string
         required: true
-        description: "Pega la URL del video de YouTube (ej. https://www.youtube.com/watch?v=...). Se mostrar? embebido y el usuario deber? darle play manualmente."
+        description: "Pega la URL del video de YouTube (ej. https://www.youtube.com/watch?v=...). Se mostrará embebido y el usuario deberá darle play manualmente."
       - name: pubDate
-        label: Fecha de publicaci?n
+        label: Fecha de publicación
         type: date
         required: true
       - name: updatedDate
-        label: ?ltima actualizaci?n
+        label: Última actualización
         type: date
       - name: featured
         label: Destacado en portada
@@ -128,45 +128,45 @@ content:
             label: SHA-256 (opcional)
             type: string
       - name: body
-        label: Rese?a e instrucciones
+        label: Reseña e instrucciones
         type: rich-text
 
   - name: pages
-    label: P?ginas
+    label: Páginas
     type: collection
     path: src/content/pages
     filename: "{primary}.md"
     fields:
       - name: title
-        label: T?tulo
+        label: Título
         type: string
         required: true
       - name: description
-        label: Descripci?n
+        label: Descripción
         type: text
       - name: body
         label: Contenido
         type: rich-text
 
   - name: settings
-    label: Configuraci?n del sitio
+    label: Configuración del sitio
     type: file
     path: src/data/settings.json
     fields:
       - name: brandName
-        label: Marca en cabecera (en may?sculas)
+        label: Marca en cabecera (en mayúsculas)
         type: string
         required: true
       - name: brandFontSize
-        label: Tama?o del texto de cabecera (px)
+        label: Tamaño del texto de cabecera (px)
         type: number
         default: 22
       - name: navFontSize
-        label: Tama?o del texto de las secciones (px)
+        label: Tamaño del texto de las secciones (px)
         type: number
         default: 20
       - name: entryTitleFont
-        label: Tipograf?a de los t?tulos de las entradas
+        label: Tipografía de los títulos de las entradas
         type: select
         default: "Sistema (Apple SF Pro)"
         options:
@@ -178,26 +178,26 @@ content:
             - "Outfit"
             - "JetBrains Mono"
       - name: favicon
-        label: Favicon (icono de la pesta?a)
+        label: Favicon (icono de la pestaña)
         type: image
         options:
           extensions: [ico, png, svg, webp]
       - name: siteTitle
-        label: T?tulo del sitio (pesta?a del navegador)
+        label: Título del sitio (pestaña del navegador)
         type: string
         required: true
       - name: siteDescription
-        label: Descripci?n del sitio (SEO)
+        label: Descripción del sitio (SEO)
         type: text
         required: true
       - name: heroTitle
-        label: T?tulo de la portada
+        label: Título de la portada
         type: string
       - name: heroSubtitle
-        label: Subt?tulo de la portada
+        label: Subtítulo de la portada
         type: text
       - name: navLinks
-        label: Secciones del men? superior
+        label: Secciones del menú superior
         type: object
         list:
           collapsible:
@@ -213,10 +213,10 @@ content:
             type: string
             required: true
       - name: footerText
-        label: Texto del pie de p?gina
+        label: Texto del pie de página
         type: string
       - name: footerLinks
-        label: Enlaces del pie de p?gina (YouTube, redes, etc.)
+        label: Enlaces del pie de página (YouTube, redes, etc.)
         type: object
         list:
           collapsible:
