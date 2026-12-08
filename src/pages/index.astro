@@ -7,58 +7,124 @@ import Icon from '../components/Icon.astro';
 const allPrograms = await getCollection('programs', ({ data }) => !data.draft);
 
 const programs = allPrograms.sort((a, b) => {
-  if (a.data.featured !== b.data.featured) {
-    return a.data.featured ? -1 : 1;
-  }
+  if (a.data.featured !== b.data.featured) return a.data.featured ? -1 : 1;
   return b.data.pubDate.valueOf() - a.data.pubDate.valueOf();
 });
 
+const featured = programs.filter((p) => p.data.featured).slice(0, 3);
+const latest = programs.slice(0, 6);
 const categories = Array.from(new Set(programs.map((p) => p.data.category))).sort();
+const latestDate = programs[0]?.data.pubDate;
+const latestDateLabel = latestDate
+  ? latestDate.toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' })
+  : '?';
 ---
 
 <BaseLayout>
-  <section class="page-intro">
+  <section class="home-hero">
+    <p class="home-eyebrow">Cat?logo verificado</p>
     <h1>{settings.heroTitle}</h1>
-    <p>{settings.heroSubtitle}</p>
-  </section>
-
-  <section class="controls" aria-label="Filtros">
-    <div class="filter-pills" id="category-filters">
-      <button class="pill active" type="button" data-category="all">Todos</button>
-      {
-        categories.map((cat) => (
-          <button class="pill" type="button" data-category={cat}>
-            {cat}
-          </button>
-        ))
-      }
+    <p class="home-subtitle">{settings.heroSubtitle}</p>
+    <div class="home-actions">
+      <a href="/programas" class="btn-download home-cta">
+        <span>Ver programas</span>
+        <Icon name="download" class="dl-arrow home-cta-arrow" />
+      </a>
+      <a href="/acerca-de" class="home-link-secondary">C?mo funciona</a>
     </div>
 
-    <div class="search-wrap">
-      <Icon name="search" />
-      <input
-      type="search"
-      id="search-input"
-      class="search-input"
-      placeholder="Buscar programa..."
-      aria-label="Buscar programa"
-    />
+    <div class="home-stats" aria-label="Resumen del cat?logo">
+      <div class="home-stat">
+        <span class="home-stat-num">{programs.length}</span>
+        <span class="home-stat-label">Programas</span>
+      </div>
+      <div class="home-stat">
+        <span class="home-stat-num">{categories.length}</span>
+        <span class="home-stat-label">Categor?as</span>
+      </div>
+      <div class="home-stat">
+        <span class="home-stat-num">{featured.length}</span>
+        <span class="home-stat-label">Destacados</span>
+      </div>
+      <div class="home-stat">
+        <span class="home-stat-num home-stat-num--date">{latestDateLabel}</span>
+        <span class="home-stat-label">?ltima actualizaci?n</span>
+      </div>
     </div>
   </section>
 
-  <div class="results-bar" id="results-count">
-    Mostrando {programs.length} de {programs.length} programas
-  </div>
+  {featured.length > 0 && (
+    <section class="home-section" aria-labelledby="destacados-title">
+      <div class="home-section-head">
+        <div>
+          <p class="home-section-kicker">Selecci?n</p>
+          <h2 id="destacados-title" class="home-section-title">Destacados</h2>
+        </div>
+        <a href="/programas" class="home-section-link">Ver todo</a>
+      </div>
 
-  <section class="program-grid" id="program-grid">
-    {
-      programs.map((program, index) => (
+      <div class="featured-grid">
+        {featured.map((program) => (
+          <a href={`/programas/${program.id}`} class="featured-card">
+            {program.data.cover && (
+              <div class="featured-media">
+                <img
+                  src={program.data.cover}
+                  alt={program.data.title}
+                  class="featured-cover"
+                  loading="eager"
+                  decoding="async"
+                  width="960"
+                  height="540"
+                  transition:name={`program-cover-${program.id}`}
+                />
+              </div>
+            )}
+            <div class="featured-body">
+              <div class="card-kicker">
+                <span class="kicker-cat">
+                  {/multimedia/i.test(program.data.category) && <Icon name="multimedia" class="ico-multimedia" />}
+                  {program.data.category}
+                </span>
+                <span class="card-version">v{program.data.version}</span>
+              </div>
+              <h3 class="featured-title" transition:name={`program-title-${program.id}`}>{program.data.title}</h3>
+              <p class="featured-desc">{program.data.description}</p>
+              <div class="card-meta">
+                <span class="tag tag-featured"><Icon name="star" class="ico-star" />Destacado</span>
+                <span class:list={['tag', { 'tag-free': program.data.license === 'Gratuito' }]}>
+                  {program.data.license === 'Gratuito' && <Icon name="free" class="ico-free" />}
+                  {program.data.license}
+                </span>
+                {program.data.platforms?.slice(0, 2).map((plat) => (
+                  <span class:list={['tag', { 'tag-win': plat === 'Windows' }]}>
+                    {plat === 'Windows' && <Icon name="brand-windows" class="ico-win" />}
+                    {plat}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="home-section" aria-labelledby="recientes-title">
+    <div class="home-section-head">
+      <div>
+        <p class="home-section-kicker">Cat?logo</p>
+        <h2 id="recientes-title" class="home-section-title">Agregados recientemente</h2>
+      </div>
+      <a href="/programas" class="home-section-link">Explorar cat?logo</a>
+    </div>
+
+    <div class="program-grid home-recent-grid">
+      {latest.map((program, index) => (
         <a
           href={`/programas/${program.id}`}
           class="card"
-          style={`animation-delay: ${Math.min(index * 45, 300)}ms`}
-          data-category={program.data.category}
-          data-search={`${program.data.title} ${program.data.description} ${program.data.category}`.toLowerCase()}
+          style={`animation-delay: ${Math.min(index * 45, 240)}ms`}
         >
           {program.data.cover && (
             <div class="card-thumb-wrap">
@@ -66,7 +132,7 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
                 src={program.data.cover}
                 alt={program.data.title}
                 class="card-thumb"
-                loading={index < 3 ? 'eager' : 'lazy'}
+                loading={index < 2 ? 'eager' : 'lazy'}
                 decoding="async"
                 width="640"
                 height="360"
@@ -74,7 +140,6 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
               />
             </div>
           )}
-
           <div class="card-body">
             <div>
               <div class="card-kicker">
@@ -87,14 +152,13 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
               <h2 transition:name={`program-title-${program.id}`}>{program.data.title}</h2>
               <p class="card-desc">{program.data.description}</p>
             </div>
-
             <div class="card-meta">
-              {program.data.featured && <span class="tag tag-featured">Destacado</span>}
+              {program.data.featured && <span class="tag tag-featured"><Icon name="star" class="ico-star" />Destacado</span>}
               <span class:list={['tag', { 'tag-free': program.data.license === 'Gratuito' }]}>
                 {program.data.license === 'Gratuito' && <Icon name="free" class="ico-free" />}
                 {program.data.license}
               </span>
-              {program.data.platforms?.map((plat) => (
+              {program.data.platforms?.slice(0, 2).map((plat) => (
                 <span class:list={['tag', { 'tag-win': plat === 'Windows' }]}>
                   {plat === 'Windows' && <Icon name="brand-windows" class="ico-win" />}
                   {plat}
@@ -103,80 +167,26 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
             </div>
           </div>
         </a>
-      ))
-    }
+      ))}
+    </div>
+
+    <div class="home-more">
+      <a href="/programas" class="pill active home-more-pill">Ver todos los programas</a>
+    </div>
   </section>
 
-  <div class="empty-state" id="empty-state" hidden>
-    <Icon name="search" class="ico-xl" />
-    <p>No hay programas que coincidan con tu búsqueda.</p>
-    <button class="pill active" type="button" id="reset-filters">
-      Ver todos los programas
-    </button>
-  </div>
+  <section class="home-trust" aria-label="Notas">
+    <div class="home-trust-item">
+      <strong>Sin vueltas</strong>
+      <span>Enlaces directos y datos claros de cada programa.</span>
+    </div>
+    <div class="home-trust-item">
+      <strong>Verificados</strong>
+      <span>Se revisa que los programas funcionen y no traigan virus.</span>
+    </div>
+    <div class="home-trust-item">
+      <strong>Con videotutorial</strong>
+      <span>Cada entrada incluye un video de YouTube para guiarte.</span>
+    </div>
+  </section>
 </BaseLayout>
-
-<script>
-  document.addEventListener('astro:page-load', () => {
-    const pills = document.querySelectorAll('#category-filters .pill');
-    const searchInput = document.getElementById('search-input') as HTMLInputElement | null;
-    const cards = document.querySelectorAll('#program-grid .card') as NodeListOf<HTMLElement>;
-    const resultsCount = document.getElementById('results-count');
-    const emptyState = document.getElementById('empty-state');
-    const resetBtn = document.getElementById('reset-filters');
-
-    if (!cards.length) return;
-
-    let activeCategory = 'all';
-
-    function applyFilters() {
-      const query = (searchInput?.value ?? '').trim().toLowerCase();
-      let visible = 0;
-
-      cards.forEach((card) => {
-        const cat = card.dataset.category ?? '';
-        const text = card.dataset.search ?? '';
-        const matchesCategory = activeCategory === 'all' || cat === activeCategory;
-        const matchesSearch = !query || text.includes(query);
-        const show = matchesCategory && matchesSearch;
-        card.style.display = show ? 'flex' : 'none';
-        if (show) visible += 1;
-      });
-
-      if (resultsCount) {
-        resultsCount.textContent = `Mostrando ${visible} de ${cards.length} programas`;
-      }
-      if (emptyState) {
-        emptyState.hidden = visible > 0;
-      }
-    }
-
-    pills.forEach((pill) => {
-      pill.addEventListener('click', () => {
-        pills.forEach((p) => p.classList.remove('active'));
-        pill.classList.add('active');
-        activeCategory = (pill as HTMLElement).dataset.category ?? 'all';
-        applyFilters();
-      });
-    });
-
-    searchInput?.addEventListener('input', applyFilters);
-
-    resetBtn?.addEventListener('click', () => {
-      activeCategory = 'all';
-      if (searchInput) searchInput.value = '';
-      pills.forEach((p) => {
-        p.classList.toggle('active', (p as HTMLElement).dataset.category === 'all');
-      });
-      applyFilters();
-    });
-
-    cards.forEach((card) => {
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
-      });
-    });
-  });
-</script>

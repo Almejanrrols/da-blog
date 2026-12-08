@@ -10,8 +10,12 @@
   "heroSubtitle": "Videotutoriales, programas gratis y todo a petición de la gente.",
   "navLinks": [
     {
-      "label": "Programas",
+      "label": "Inicio",
       "url": "/"
+    },
+    {
+      "label": "Programas",
+      "url": "/programas"
     },
     {
       "label": "Extra",

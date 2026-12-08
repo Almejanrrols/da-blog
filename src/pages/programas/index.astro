@@ -1,0 +1,182 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import settings from '../../data/settings.json';
+import Icon from '../../components/Icon.astro';
+
+const allPrograms = await getCollection('programs', ({ data }) => !data.draft);
+
+const programs = allPrograms.sort((a, b) => {
+  if (a.data.featured !== b.data.featured) {
+    return a.data.featured ? -1 : 1;
+  }
+  return b.data.pubDate.valueOf() - a.data.pubDate.valueOf();
+});
+
+const categories = Array.from(new Set(programs.map((p) => p.data.category))).sort();
+---
+
+<BaseLayout title={`Programas ? ${settings.siteTitle}`} description="Cat?logo de programas disponibles para descargar.">
+  <section class="page-intro">
+    <h1>Programas</h1>
+    <p>Explora el cat?logo completo. Busca por nombre o filtra por categor?a.</p>
+  </section>
+
+  <section class="controls" aria-label="Filtros">
+    <div class="filter-pills" id="category-filters">
+      <button class="pill active" type="button" data-category="all">Todos</button>
+      {
+        categories.map((cat) => (
+          <button class="pill" type="button" data-category={cat}>
+            {cat}
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="search-wrap">
+      <Icon name="search" />
+      <input
+      type="search"
+      id="search-input"
+      class="search-input"
+      placeholder="Buscar programa..."
+      aria-label="Buscar programa"
+    />
+    </div>
+  </section>
+
+  <div class="results-bar" id="results-count">
+    Mostrando {programs.length} de {programs.length} programas
+  </div>
+
+  <section class="program-grid" id="program-grid">
+    {
+      programs.map((program, index) => (
+        <a
+          href={`/programas/${program.id}`}
+          class="card"
+          style={`animation-delay: ${Math.min(index * 45, 300)}ms`}
+          data-category={program.data.category}
+          data-search={`${program.data.title} ${program.data.description} ${program.data.category}`.toLowerCase()}
+        >
+          {program.data.cover && (
+            <div class="card-thumb-wrap">
+              <img
+                src={program.data.cover}
+                alt={program.data.title}
+                class="card-thumb"
+                loading={index < 3 ? 'eager' : 'lazy'}
+                decoding="async"
+                width="640"
+                height="360"
+                transition:name={`program-cover-${program.id}`}
+              />
+            </div>
+          )}
+
+          <div class="card-body">
+            <div>
+              <div class="card-kicker">
+                <span class="kicker-cat">
+                  {/multimedia/i.test(program.data.category) && <Icon name="multimedia" class="ico-multimedia" />}
+                  {program.data.category}
+                </span>
+                <span class="card-version">v{program.data.version}</span>
+              </div>
+              <h2 transition:name={`program-title-${program.id}`}>{program.data.title}</h2>
+              <p class="card-desc">{program.data.description}</p>
+            </div>
+
+            <div class="card-meta">
+              {program.data.featured && <span class="tag tag-featured"><Icon name="star" class="ico-star" />Destacado</span>}
+              <span class:list={['tag', { 'tag-free': program.data.license === 'Gratuito' }]}>
+                {program.data.license === 'Gratuito' && <Icon name="free" class="ico-free" />}
+                {program.data.license}
+              </span>
+              {program.data.platforms?.map((plat) => (
+                <span class:list={['tag', { 'tag-win': plat === 'Windows' }]}>
+                  {plat === 'Windows' && <Icon name="brand-windows" class="ico-win" />}
+                  {plat}
+                </span>
+              ))}
+            </div>
+          </div>
+        </a>
+      ))
+    }
+  </section>
+
+  <div class="empty-state" id="empty-state" hidden>
+    <Icon name="search" class="ico-xl" />
+    <p>No hay programas que coincidan con tu b?squeda.</p>
+    <button class="pill active" type="button" id="reset-filters">
+      Ver todos los programas
+    </button>
+  </div>
+</BaseLayout>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const pills = document.querySelectorAll('#category-filters .pill');
+    const searchInput = document.getElementById('search-input') as HTMLInputElement | null;
+    const cards = document.querySelectorAll('#program-grid .card') as NodeListOf<HTMLElement>;
+    const resultsCount = document.getElementById('results-count');
+    const emptyState = document.getElementById('empty-state');
+    const resetBtn = document.getElementById('reset-filters');
+
+    if (!cards.length) return;
+
+    let activeCategory = 'all';
+
+    function applyFilters() {
+      const query = (searchInput?.value ?? '').trim().toLowerCase();
+      let visible = 0;
+
+      cards.forEach((card) => {
+        const cat = card.dataset.category ?? '';
+        const text = card.dataset.search ?? '';
+        const matchesCategory = activeCategory === 'all' || cat === activeCategory;
+        const matchesSearch = !query || text.includes(query);
+        const show = matchesCategory && matchesSearch;
+        card.style.display = show ? 'flex' : 'none';
+        if (show) visible += 1;
+      });
+
+      if (resultsCount) {
+        resultsCount.textContent = `Mostrando ${visible} de ${cards.length} programas`;
+      }
+      if (emptyState) {
+        emptyState.hidden = visible > 0;
+      }
+    }
+
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        pills.forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+        activeCategory = (pill as HTMLElement).dataset.category ?? 'all';
+        applyFilters();
+      });
+    });
+
+    searchInput?.addEventListener('input', applyFilters);
+
+    resetBtn?.addEventListener('click', () => {
+      activeCategory = 'all';
+      if (searchInput) searchInput.value = '';
+      pills.forEach((p) => {
+        p.classList.toggle('active', (p as HTMLElement).dataset.category === 'all');
+      });
+      applyFilters();
+    });
+
+    cards.forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      });
+    });
+  });
+</script>

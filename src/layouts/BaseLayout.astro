@@ -32,19 +32,20 @@ const fontMap: Record<string, string> = {
   'Space Grotesk': "'Space Grotesk', sans-serif",
   Outfit: "'Outfit', sans-serif",
   'JetBrains Mono': "'JetBrains Mono', monospace",
+  Inter: "'Inter', sans-serif",
 };
 
 const entryTitleFont =
-  fontMap[settings.entryTitleFont ?? 'Sistema (Apple SF Pro)'] ??
-  fontMap['Sistema (Apple SF Pro)'];
+  fontMap[settings.entryTitleFont ?? 'Space Grotesk'] ??
+  fontMap['Space Grotesk'];
 
-// Solo se cargan las fuentes que el sitio usa de verdad
+// Fuentes: Anton (header), Jersey 25 (nav/p?ginas), Inter (base) + la de t?tulos de entradas
 const extraFonts: Record<string, string> = {
   'Space Grotesk': 'Space+Grotesk:wght@500;600;700',
   Outfit: 'Outfit:wght@500;600;700',
   'JetBrains Mono': 'JetBrains+Mono:wght@500;700',
 };
-const families = ['Anton', 'Jersey+25'];
+const families = ['Anton', 'Jersey+25', 'Inter:wght@400;500;600;700'];
 const picked = extraFonts[settings.entryTitleFont ?? ''];
 if (picked) families.push(picked);
 const fontsHref = `https://fonts.googleapis.com/css2?${families.map((f) => `family=${f}`).join('&')}&display=swap`;
@@ -84,8 +85,8 @@ const pageTransition = { forwards: pageAnim, backwards: pageAnim };
               const normalized = link.url.replace(/\/+$/, '') || '/';
               const isActive =
                 normalized === '/'
-                  ? currentPath === '/' || currentPath.startsWith('/programas')
-                  : currentPath === normalized;
+                  ? currentPath === '/'
+                  : currentPath === normalized || currentPath.startsWith(normalized + '/');
               return (
                 <a
                   href={link.url}
@@ -170,8 +171,7 @@ const pageTransition = { forwards: pageAnim, backwards: pageAnim };
         const path = window.location.pathname.replace(/\/+$/, '') || '/';
         document.querySelectorAll('.nav-item').forEach((el) => {
           const href = (el.getAttribute('href') || '').replace(/\/+$/, '') || '/';
-          const isActive =
-            href === '/' ? path === '/' || path.startsWith('/programas') : path === href;
+          const isActive = href === '/' ? path === '/' : path === href || path.startsWith(href + '/');
           el.classList.toggle('active', isActive);
           if (isActive) el.setAttribute('aria-current', 'page');
           else el.removeAttribute('aria-current');

@@ -17,12 +17,12 @@ const { Content } = await render(page);
 ---
 
 <BaseLayout
-  title={`${page.data.title} — ${settings.siteTitle}`}
+  title={`${page.data.title} ? ${settings.siteTitle}`}
   description={page.data.description ?? settings.siteDescription}
 >
-  <a href="/" class="back-link"><Icon name="back" class="ico-back" /><span>Atrás</span></a>
-  <article class="prose">
-    <h1>{page.data.title}</h1>
+  <a href="/" class="back-link"><Icon name="back" class="ico-back" /><span>Atr?s</span></a>
+  <article class="prose page-prose">
+    <h1 class="page-title">{page.data.title}</h1>
     <Content />
   </article>
 </BaseLayout>

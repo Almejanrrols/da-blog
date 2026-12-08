@@ -1,4 +1,4 @@
-﻿---
+---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import settings from '../../data/settings.json';
@@ -32,9 +32,9 @@ function getYouTubeEmbedUrl(url: string): string | null {
         id = u.pathname.split('/')[2] ?? '';
       }
     }
-    // IDs de YouTube: letras, números, guiones y guiones bajos (11 chars normalmente)
+    // IDs de YouTube: letras, n?meros, guiones y guiones bajos (11 chars normalmente)
     if (!id || !/^[A-Za-z0-9_-]{6,}$/.test(id)) return null;
-    // youtube-nocookie + sin autoplay (no se añade autoplay=1) => el usuario debe hacer click para reproducir
+    // youtube-nocookie + sin autoplay (no se a?ade autoplay=1) => el usuario debe hacer click para reproducir
     const params = new URLSearchParams({
       rel: '0',
       modestbranding: '1',
@@ -50,10 +50,10 @@ const videoEmbedUrl = getYouTubeEmbedUrl(data.videoUrl);
 ---
 
 <BaseLayout
-  title={`${data.title} v${data.version} — ${settings.siteTitle}`}
+  title={`${data.title} v${data.version} ? ${settings.siteTitle}`}
   description={data.description}
 >
-  <a href="/" class="back-link"><Icon name="back" class="ico-back" /><span>Atrás</span></a>
+  <a href="/programas" class="back-link"><Icon name="back" class="ico-back" /><span>Atr?s</span></a>
 
   <article class="program-article">
     <header class="program-header">
@@ -77,22 +77,90 @@ const videoEmbedUrl = getYouTubeEmbedUrl(data.videoUrl);
       </div>
     </header>
 
-    {data.cover && (
-      <div class="cover-wrap" style={`--cover:url(${data.cover})`}>
-        <img
-          src={data.cover}
-          alt={data.title}
-          class="cover-image"
-          loading="eager"
-          decoding="async"
-          fetchpriority="high"
-          transition:name={`program-cover-${program.id}`}
-        />
-      </div>
+    <section class:list={['media-info', 'reveal', { 'media-info--no-cover': !data.cover }]}>
+      {data.cover && (
+        <div class="cover-wrap" style={`--cover:url(${data.cover})`}>
+          <img
+            src={data.cover}
+            alt={data.title}
+            class="cover-image"
+            loading="eager"
+            decoding="async"
+            fetchpriority="high"
+            transition:name={`program-cover-${program.id}`}
+          />
+        </div>
+      )}
+
+      <aside class="meta-panel" aria-label="Datos del programa">
+        <h2 class="meta-panel-title">Datos</h2>
+        <div class="meta-table meta-table-vertical">
+          <div class="meta-item">
+            <span>Versi?n</span>
+            <strong>{data.version}</strong>
+          </div>
+          {data.fileSize && (
+            <div class="meta-item">
+              <span>Tama?o</span>
+              <div class="meta-val">
+                <Icon name="size" class="ico-big ico-size" />
+                <strong>{data.fileSize}</strong>
+              </div>
+            </div>
+          )}
+          {data.developer && (
+            <div class="meta-item">
+              <span>Desarrollador</span>
+              <div class="meta-val">
+                <Icon name="developer" class="ico-big ico-dev" />
+                <strong>{data.developer}</strong>
+              </div>
+            </div>
+          )}
+          <div class="meta-item">
+            <span>Publicado</span>
+            <div class="meta-val">
+              <Icon name="published" class="ico-big ico-pub" />
+              <strong>{data.pubDate.toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' })}</strong>
+            </div>
+          )}
+          {data.officialUrl && (
+            <div class="meta-item">
+              <span>Sitio oficial</span>
+              <strong>
+                <a href={data.officialUrl} target="_blank" rel="noopener noreferrer">
+                  Visitar web &nearr;
+                </a>
+              </strong>
+            </div>
+          )}
+        </div>
+      </aside>
+    </section>
+
+    {videoEmbedUrl && (
+      <section class="video-box reveal" aria-label="Video del programa">
+        <h2>Video</h2>
+        <div class="video-embed">
+          <iframe
+            src={videoEmbedUrl}
+            title={`Video de ${data.title}`}
+            loading="lazy"
+            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <p class="video-note">Reproduce el video manualmente (no se inicia solo).</p>
+      </section>
     )}
 
+    <div class="prose reveal">
+      <Content />
+    </div>
+
     {data.downloads && data.downloads.length > 0 && (
-      <section class="downloads-box reveal">
+      <section class="downloads-box downloads-box--end reveal">
         <h2>Enlaces de descarga</h2>
         <div class="download-list">
           {data.downloads.map((item) => (
@@ -131,69 +199,6 @@ const videoEmbedUrl = getYouTubeEmbedUrl(data.videoUrl);
         </div>
       </section>
     )}
-
-    {videoEmbedUrl && (
-      <section class="video-box reveal" aria-label="Video del programa">
-        <h2>Video</h2>
-        <div class="video-embed">
-          <iframe
-            src={videoEmbedUrl}
-            title={`Video de ${data.title}`}
-            loading="lazy"
-            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen
-          ></iframe>
-        </div>
-        <p class="video-note">Reproduce el video manualmente (no se inicia solo).</p>
-      </section>
-    )}
-
-    <div class="meta-table reveal">
-      <div class="meta-item">
-        <span>Versión</span>
-        <strong>{data.version}</strong>
-      </div>
-      {data.fileSize && (
-        <div class="meta-item">
-          <span>Tamaño</span>
-          <div class="meta-val">
-            <Icon name="size" class="ico-big ico-size" />
-            <strong>{data.fileSize}</strong>
-          </div>
-        </div>
-      )}
-      {data.developer && (
-        <div class="meta-item">
-          <span>Desarrollador</span>
-          <div class="meta-val">
-            <Icon name="developer" class="ico-big ico-dev" />
-            <strong>{data.developer}</strong>
-          </div>
-        </div>
-      )}
-      <div class="meta-item">
-        <span>Publicado</span>
-        <div class="meta-val">
-          <Icon name="published" class="ico-big ico-pub" />
-          <strong>{data.pubDate.toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' })}</strong>
-        </div>
-      </div>
-      {data.officialUrl && (
-        <div class="meta-item">
-          <span>Sitio oficial</span>
-          <strong>
-            <a href={data.officialUrl} target="_blank" rel="noopener noreferrer">
-              Visitar web &nearr;
-            </a>
-          </strong>
-        </div>
-      )}
-    </div>
-
-    <div class="prose reveal">
-      <Content />
-    </div>
   </article>
 </BaseLayout>
 
