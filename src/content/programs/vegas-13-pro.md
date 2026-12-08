@@ -9,7 +9,7 @@ license: Gratuito
 fileSize: 260.88MB
 developer: Sony
 cover: /uploads/image (4).webp
-videoUrl: https://www.youtube.com/watch?v=vsiUkKMPk98
+videoUrl: https://www.youtube.com/watch?v=I8dDJ6qHKGU
 pubDate: 2026-07-25
 updatedDate: 2026-07-25
 featured: false
