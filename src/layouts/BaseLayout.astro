@@ -2,7 +2,6 @@
 import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
 import '../styles/fx.css';
-import '../scripts/fx-extra.ts';
 import Icon from '../components/Icon.astro';
 import settings from '../data/settings.json';
 
@@ -134,6 +133,8 @@ const pageTransition = { forwards: pageAnim, backwards: pageAnim };
     </button>
 
     <script>
+      import '../scripts/fx-extra.ts';
+
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const C = 144.5; // circunferencia del anillo (2π·23)
 
