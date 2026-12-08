@@ -1,0 +1,10 @@
+---
+// Icono desde /public/icons/<name>.svg, pintado con máscara CSS: hereda color (currentColor) y se puede animar.
+interface Props {
+  name: string;
+  class?: string;
+}
+const { name, class: cls = '' } = Astro.props;
+---
+
+<span class:list={['ico', cls]} style={`--icon:url(/icons/${name}.svg)`} aria-hidden="true"></span>

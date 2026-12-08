@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import settings from '../data/settings.json';
+import Icon from '../components/Icon.astro';
 
 const allPrograms = await getCollection('programs', ({ data }) => !data.draft);
 
@@ -33,13 +34,16 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
       }
     </div>
 
-    <input
+    <div class="search-wrap">
+      <Icon name="search" />
+      <input
       type="search"
       id="search-input"
       class="search-input"
       placeholder="Buscar programa..."
       aria-label="Buscar programa"
     />
+    </div>
   </section>
 
   <div class="results-bar" id="results-count">
@@ -71,7 +75,10 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
           <div class="card-body">
             <div>
               <div class="card-kicker">
-                <span>{program.data.category}</span>
+                <span class="kicker-cat">
+                  {/multimedia/i.test(program.data.category) && <Icon name="multimedia" class="ico-multimedia" />}
+                  {program.data.category}
+                </span>
                 <span class="card-version">v{program.data.version}</span>
               </div>
               <h2 transition:name={`program-title-${program.id}`}>{program.data.title}</h2>
@@ -80,8 +87,16 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
 
             <div class="card-meta">
               {program.data.featured && <span class="tag tag-featured">Destacado</span>}
-              <span class="tag">{program.data.license}</span>
-              {program.data.platforms?.map((plat) => <span class="tag">{plat}</span>)}
+              <span class:list={['tag', { 'tag-free': program.data.license === 'Gratuito' }]}>
+                {program.data.license === 'Gratuito' && <Icon name="free" class="ico-free" />}
+                {program.data.license}
+              </span>
+              {program.data.platforms?.map((plat) => (
+                <span class:list={['tag', { 'tag-win': plat === 'Windows' }]}>
+                  {plat === 'Windows' && <Icon name="brand-windows" class="ico-win" />}
+                  {plat}
+                </span>
+              ))}
             </div>
           </div>
         </a>
@@ -90,6 +105,7 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
   </section>
 
   <div class="empty-state" id="empty-state" hidden>
+    <Icon name="search" class="ico-xl" />
     <p>No hay programas que coincidan con tu búsqueda.</p>
     <button class="pill active" type="button" id="reset-filters">
       Ver todos los programas

@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import settings from '../../data/settings.json';
+import Icon from '../../components/Icon.astro';
 
 export async function getStaticPaths() {
   const programs = await getCollection('programs', ({ data }) => !data.draft);
@@ -20,16 +21,27 @@ const { data } = program;
   title={`${data.title} v${data.version} — ${settings.siteTitle}`}
   description={data.description}
 >
-  <a href="/" class="back-link">&larr; Volver al catálogo</a>
+  <a href="/" class="back-link"><Icon name="back" /> Volver al catálogo</a>
 
   <article class="program-article">
     <header class="program-header">
       <h1 transition:name={`program-title-${program.id}`}>{data.title}</h1>
       <p class="program-subtitle">{data.description}</p>
       <div class="card-meta">
-        <span class="tag">{data.category}</span>
-        <span class="tag">{data.license}</span>
-        {data.platforms?.map((plat) => <span class="tag">{plat}</span>)}
+        <span class="tag">
+          {/multimedia/i.test(data.category) && <Icon name="multimedia" class="ico-multimedia" />}
+          {data.category}
+        </span>
+        <span class:list={['tag', { 'tag-free': data.license === 'Gratuito' }]}>
+          {data.license === 'Gratuito' && <Icon name="free" class="ico-free" />}
+          {data.license}
+        </span>
+        {data.platforms?.map((plat) => (
+          <span class:list={['tag', { 'tag-win': plat === 'Windows' }]}>
+            {plat === 'Windows' && <Icon name="brand-windows" class="ico-win" />}
+            {plat}
+          </span>
+        ))}
       </div>
     </header>
 
@@ -49,18 +61,18 @@ const { data } = program;
       </div>
       {data.fileSize && (
         <div class="meta-item">
-          <span>Tamaño</span>
+          <span><Icon name="size" class="ico-size" /> Tamaño</span>
           <strong>{data.fileSize}</strong>
         </div>
       )}
       {data.developer && (
         <div class="meta-item">
-          <span>Desarrollador</span>
+          <span><Icon name="developer" class="ico-dev" /> Desarrollador</span>
           <strong>{data.developer}</strong>
         </div>
       )}
       <div class="meta-item">
-        <span>Publicado</span>
+        <span><Icon name="published" class="ico-pub" /> Publicado</span>
         <strong>{data.pubDate.toLocaleDateString('es-ES')}</strong>
       </div>
       {data.officialUrl && (
@@ -83,7 +95,12 @@ const { data } = program;
             <div class="download-item">
               <div class="download-info">
                 <strong>{item.label}</strong>
-                {item.platform && <span class="tag">{item.platform}</span>}
+                {item.platform && (
+                  <span class:list={['tag', { 'tag-win': item.platform === 'Windows' }]}>
+                    {item.platform === 'Windows' && <Icon name="brand-windows" class="ico-win" />}
+                    {item.platform}
+                  </span>
+                )}
                 {item.checksum && (
                   <div class="checksum-row">
                     <code class="checksum">SHA-256: {item.checksum}</code>
@@ -103,7 +120,7 @@ const { data } = program;
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Descargar <span class="dl-arrow">&darr;</span>
+                Descargar <Icon name="download" class="dl-arrow" />
               </a>
             </div>
           ))}

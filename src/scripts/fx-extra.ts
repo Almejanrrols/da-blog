@@ -162,3 +162,75 @@ document.addEventListener('astro:page-load', () => {
 
 constellation();
 cursor();
+
+/* =====================  EXTRA 2  ===================== */
+
+/* Ripple delegado (botones, pills, copiar, volver arriba) */
+document.addEventListener('pointerdown', (e) => {
+  if (reduce) return;
+  const b = (e.target as Element).closest<HTMLElement>('.btn-download, .pill, .btn-copy, .fx-top');
+  if (!b) return;
+  const r = b.getBoundingClientRect();
+  const size = Math.max(r.width, r.height) * 2;
+  const s = document.createElement('span');
+  s.className = 'fx-ripple';
+  s.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - r.left - size / 2}px;top:${e.clientY - r.top - size / 2}px`;
+  b.append(s);
+  s.addEventListener('animationend', () => s.remove());
+});
+
+/* Magnético delegado */
+let mag: HTMLElement | null = null;
+const unmag = () => {
+  if (!mag) return;
+  mag.style.setProperty('--tx', '0px'); mag.style.setProperty('--ty2', '0px'); mag = null;
+};
+if (fine && !reduce) {
+  document.addEventListener('pointermove', (e) => {
+    const b = (e.target as Element).closest<HTMLElement>('.btn-download, .fx-top');
+    if (b !== mag) unmag();
+    if (!b) return;
+    mag = b;
+    const r = b.getBoundingClientRect();
+    b.style.setProperty('--tx', `${(e.clientX - r.left - r.width / 2) * 0.14}px`);
+    b.style.setProperty('--ty2', `${(e.clientY - r.top - r.height / 2) * 0.22}px`);
+  });
+}
+
+/* Onda expansiva en cada clic */
+document.addEventListener('pointerdown', (e) => {
+  if (reduce) return;
+  const w = document.createElement('i');
+  w.className = 'fx-wave';
+  w.style.left = e.clientX + 'px'; w.style.top = e.clientY + 'px';
+  w.animate(
+    [{ transform: 'translate(-50%,-50%) scale(0)', opacity: 0.6 }, { transform: 'translate(-50%,-50%) scale(1)', opacity: 0 }],
+    { duration: 650, easing: 'cubic-bezier(.2,.8,.2,1)' }
+  ).onfinish = () => w.remove();
+  document.body.append(w);
+});
+
+/* Estela de chispas tras el cursor */
+if (fine && !reduce) {
+  let last = 0;
+  addEventListener('pointermove', (e) => {
+    const n = performance.now();
+    if (n - last < 45) return;
+    last = n;
+    const d = document.createElement('i');
+    d.className = 'fx-trail';
+    d.style.left = e.clientX + 'px'; d.style.top = e.clientY + 'px';
+    d.animate(
+      [
+        { transform: 'translate(-50%,-50%) scale(1)', opacity: 0.7 },
+        { transform: `translate(calc(-50% + ${(Math.random() - 0.5) * 24}px), calc(-50% + ${Math.random() * 22 + 8}px)) scale(0)`, opacity: 0 },
+      ],
+      { duration: 700, easing: 'ease-out' }
+    ).onfinish = () => d.remove();
+    document.body.append(d);
+  }, { passive: true });
+}
+
+/* Barra de carga durante la navegación */
+document.addEventListener('astro:before-preparation', () => document.documentElement.classList.add('fx-nav'));
+document.addEventListener('astro:page-load', () => document.documentElement.classList.remove('fx-nav'));

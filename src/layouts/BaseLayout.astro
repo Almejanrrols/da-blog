@@ -3,6 +3,7 @@ import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
 import '../styles/fx.css';
 import settings from '../data/settings.json';
+import Icon from '../components/Icon.astro';
 
 interface Props {
   title?: string;
@@ -59,6 +60,8 @@ const entryTitleFont =
   </head>
   <body>
     <div class="fx-progress" aria-hidden="true" transition:persist></div>
+    <div class="fx-loader" aria-hidden="true" transition:persist></div>
+    <div class="fx-orbs" aria-hidden="true" transition:persist><i></i><i></i><i></i></div>
     <div class="fx-spot" aria-hidden="true" transition:persist></div>
     <canvas class="fx-canvas" aria-hidden="true" transition:persist></canvas>
     <div class="fx-cursor" aria-hidden="true" transition:persist></div>
@@ -112,7 +115,7 @@ const entryTitleFont =
       </div>
     </footer>
 
-    <button type="button" class="fx-top" aria-label="Volver arriba" transition:persist>&uarr;</button>
+    <button type="button" class="fx-top" aria-label="Volver arriba" transition:persist><Icon name="up" /></button>
 
     <script>
       import '../scripts/fx-extra.ts';
@@ -128,6 +131,7 @@ const entryTitleFont =
           raf = 0;
           const y = window.scrollY;
           const max = document.documentElement.scrollHeight - window.innerHeight;
+          document.documentElement.style.setProperty('--sc', String(y));
           const bar = document.querySelector<HTMLElement>('.fx-progress');
           if (bar) bar.style.transform = `scaleX(${max > 0 ? Math.min(y / max, 1) : 0})`;
           document.querySelector('.fx-top')?.classList.toggle('is-on', y > 500);
@@ -219,40 +223,19 @@ const entryTitleFont =
               const y = (e.clientY - r.top) / r.height;
               card.style.setProperty('--ry', `${((x - 0.5) * 9).toFixed(2)}deg`);
               card.style.setProperty('--rx', `${((0.5 - y) * 9).toFixed(2)}deg`);
+              card.style.setProperty('--px', ((x - 0.5) * 2).toFixed(2));
+              card.style.setProperty('--py', ((y - 0.5) * 2).toFixed(2));
             });
             const reset = () => {
               card.style.setProperty('--rx', '0deg');
               card.style.setProperty('--ry', '0deg');
+              card.style.setProperty('--px', '0');
+              card.style.setProperty('--py', '0');
             };
             card.addEventListener('pointerleave', reset);
             card.addEventListener('click', reset); // evita rotación congelada durante la transición de página
           });
         }
-
-        // Botones de descarga: magnético + ripple
-        document.querySelectorAll<HTMLElement>('.btn-download').forEach((b) => {
-          if (fine && !reduce) {
-            b.addEventListener('pointermove', (e) => {
-              const r = b.getBoundingClientRect();
-              b.style.setProperty('--tx', `${(e.clientX - r.left - r.width / 2) * 0.14}px`);
-              b.style.setProperty('--ty2', `${(e.clientY - r.top - r.height / 2) * 0.22}px`);
-            });
-            b.addEventListener('pointerleave', () => {
-              b.style.setProperty('--tx', '0px');
-              b.style.setProperty('--ty2', '0px');
-            });
-          }
-          b.addEventListener('pointerdown', (e) => {
-            if (reduce) return;
-            const r = b.getBoundingClientRect();
-            const size = Math.max(r.width, r.height) * 2;
-            const s = document.createElement('span');
-            s.className = 'fx-ripple';
-            s.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - r.left - size / 2}px;top:${e.clientY - r.top - size / 2}px`;
-            b.append(s);
-            s.addEventListener('animationend', () => s.remove());
-          });
-        });
       });
     </script>
   </body>

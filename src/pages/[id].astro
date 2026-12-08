@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import settings from '../data/settings.json';
+import Icon from '../components/Icon.astro';
 
 export async function getStaticPaths() {
   const pages = await getCollection('pages');
@@ -19,7 +20,7 @@ const { Content } = await render(page);
   title={`${page.data.title} — ${settings.siteTitle}`}
   description={page.data.description ?? settings.siteDescription}
 >
-  <a href="/" class="back-link">&larr; Volver al catálogo</a>
+  <a href="/" class="back-link"><Icon name="back" /> Volver al catálogo</a>
   <article class="prose">
     <h1>{page.data.title}</h1>
     <Content />
