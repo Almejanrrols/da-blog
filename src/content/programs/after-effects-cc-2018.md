@@ -9,7 +9,7 @@ license: Gratuito
 fileSize: 1.89GB
 developer: Adobe
 cover: /uploads/image (3).webp
-videoUrl: https://www.youtube.com/watch?v=ysz5S6PUM-U
+videoUrl: https://www.youtube.com/watch?v=vYP3ETd2LBI
 pubDate: 2026-08-20
 updatedDate: 2026-08-20
 featured: false
