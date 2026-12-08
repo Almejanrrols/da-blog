@@ -12,3 +12,7 @@ Cada programa está documentado:
 - Los programas se intentan mantener sin marcas de aguas o restos de ser crackeados.
 
 Todo el contenido de este sitio se gestiona de forma estática mediante **Pages CMS** y se compila con **Astro**.
+
+Los iconos usados en esta página han sido proporcionados por **Tabler Icons**.
+
+Esta página está alojada en **Cloudflare Pages**, con su repositorio en **GitHub**.
