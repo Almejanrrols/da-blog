@@ -1,4 +1,4 @@
----
+﻿---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import settings from '../../data/settings.json';
@@ -15,6 +15,38 @@ export async function getStaticPaths() {
 const { program } = Astro.props;
 const { Content } = await render(program);
 const { data } = program;
+
+function getYouTubeEmbedUrl(url: string): string | null {
+  try {
+    const u = new URL(url);
+    const host = u.hostname.replace(/^www\./, '');
+    let id = '';
+    if (host === 'youtu.be') {
+      id = u.pathname.split('/').filter(Boolean)[0] ?? '';
+    } else if (host === 'youtube.com' || host === 'm.youtube.com' || host === 'youtube-nocookie.com') {
+      if (u.pathname === '/watch') {
+        id = u.searchParams.get('v') ?? '';
+      } else if (u.pathname.startsWith('/embed/')) {
+        id = u.pathname.split('/')[2] ?? '';
+      } else if (u.pathname.startsWith('/shorts/')) {
+        id = u.pathname.split('/')[2] ?? '';
+      }
+    }
+    // IDs de YouTube: letras, números, guiones y guiones bajos (11 chars normalmente)
+    if (!id || !/^[A-Za-z0-9_-]{6,}$/.test(id)) return null;
+    // youtube-nocookie + sin autoplay (no se añade autoplay=1) => el usuario debe hacer click para reproducir
+    const params = new URLSearchParams({
+      rel: '0',
+      modestbranding: '1',
+      color: 'white',
+    });
+    return `https://www.youtube-nocookie.com/embed/${id}?${params.toString()}`;
+  } catch {
+    return null;
+  }
+}
+
+const videoEmbedUrl = getYouTubeEmbedUrl(data.videoUrl);
 ---
 
 <BaseLayout
@@ -59,6 +91,64 @@ const { data } = program;
       </div>
     )}
 
+    {data.downloads && data.downloads.length > 0 && (
+      <section class="downloads-box reveal">
+        <h2>Enlaces de descarga</h2>
+        <div class="download-list">
+          {data.downloads.map((item) => (
+            <div class="download-item">
+              <div class="download-info">
+                <strong>{item.label}</strong>
+                {item.platform && (
+                  <span class:list={['tag', { 'tag-win': item.platform === 'Windows' }]}>
+                    {item.platform === 'Windows' && <Icon name="brand-windows" class="ico-win" />}
+                    {item.platform}
+                  </span>
+                )}
+                {item.checksum && (
+                  <div class="checksum-row">
+                    <code class="checksum">SHA-256: {item.checksum}</code>
+                    <button
+                      type="button"
+                      class="btn-copy"
+                      data-copy={item.checksum}
+                    >
+                      Copiar
+                    </button>
+                  </div>
+                )}
+              </div>
+              <a
+                href={item.url}
+                class="btn-download"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Descargar <Icon name="download" class="dl-arrow" />
+              </a>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {videoEmbedUrl && (
+      <section class="video-box reveal" aria-label="Video del programa">
+        <h2>Video</h2>
+        <div class="video-embed">
+          <iframe
+            src={videoEmbedUrl}
+            title={`Video de ${data.title}`}
+            loading="lazy"
+            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <p class="video-note">Reproduce el video manualmente (no se inicia solo).</p>
+      </section>
+    )}
+
     <div class="meta-table reveal">
       <div class="meta-item">
         <span>Versión</span>
@@ -100,47 +190,6 @@ const { data } = program;
         </div>
       )}
     </div>
-
-    {data.downloads && data.downloads.length > 0 && (
-      <section class="downloads-box reveal">
-        <h2>Enlaces de descarga</h2>
-        <div class="download-list">
-          {data.downloads.map((item) => (
-            <div class="download-item">
-              <div class="download-info">
-                <strong>{item.label}</strong>
-                {item.platform && (
-                  <span class:list={['tag', { 'tag-win': item.platform === 'Windows' }]}>
-                    {item.platform === 'Windows' && <Icon name="brand-windows" class="ico-win" />}
-                    {item.platform}
-                  </span>
-                )}
-                {item.checksum && (
-                  <div class="checksum-row">
-                    <code class="checksum">SHA-256: {item.checksum}</code>
-                    <button
-                      type="button"
-                      class="btn-copy"
-                      data-copy={item.checksum}
-                    >
-                      Copiar
-                    </button>
-                  </div>
-                )}
-              </div>
-              <a
-                href={item.url}
-                class="btn-download"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Descargar <Icon name="download" class="dl-arrow" />
-              </a>
-            </div>
-          ))}
-        </div>
-      </section>
-    )}
 
     <div class="prose reveal">
       <Content />

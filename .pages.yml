@@ -77,6 +77,11 @@ content:
         required: true
         options:
           extensions: [webp]
+      - name: videoUrl
+        label: Video de YouTube (URL)
+        type: string
+        required: true
+        description: "Pega la URL del video de YouTube (ej. https://www.youtube.com/watch?v=...). Se mostrar? embebido y el usuario deber? darle play manualmente."
       - name: pubDate
         label: Fecha de publicación
         type: date
