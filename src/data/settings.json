@@ -1,13 +1,13 @@
 {
   "brandName": "Almejanrrols",
   "brandFontSize": 30,
-  "navFontSize": 20,
+  "navFontSize": 16,
   "entryTitleFont": "Space Grotesk",
   "favicon": "/uploads/favicon.ico",
   "siteTitle": "Almejanrrols",
   "siteDescription": "Catálogo de programas gratis listos para instalar, sin virus.",
-  "heroTitle": "Software ya crackeado, sin virus. Gratis.",
-  "heroSubtitle": "Videotutoriales, programas gratis y todo a petición de la gente.",
+  "heroTitle": "Software listo para instalar.",
+  "heroSubtitle": "Programas verificados, descargas directas y un videotutorial en cada entrada.",
   "navLinks": [
     {
       "label": "Inicio",

@@ -2,7 +2,6 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import settings from '../data/settings.json';
-import Icon from '../components/Icon.astro';
 
 const allPrograms = await getCollection('programs', ({ data }) => !data.draft);
 
@@ -11,13 +10,24 @@ const programs = allPrograms.sort((a, b) => {
   return b.data.pubDate.valueOf() - a.data.pubDate.valueOf();
 });
 
-const featured = programs.filter((p) => p.data.featured).slice(0, 3);
-const latest = programs.slice(0, 6);
+const latest = programs.slice(0, 4);
+
+const latestDate = programs.reduce<Date | null>((acc, p) => {
+  const d = p.data.updatedDate ? p.data.pubDate;
+  if (!d) return acc;
+  if (!acc || d.valueOf() > acc.valueOf()) return d;
+  return acc;
+}, null);
+
+const fmt = (d: Date) => {
+  const dd = String(d.getDate()).padStart(2, '0');
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  const yyyy = d.getFullYear();
+  return `${dd}-${mm}-${yyyy}`;
+};
+
+const lastUpdated = latestDate ? fmt(latestDate) : '?';
 const categories = Array.from(new Set(programs.map((p) => p.data.category))).sort();
-const latestDate = programs[0]?.data.pubDate;
-const latestDateLabel = latestDate
-  ? latestDate.toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' })
-  : '?';
 ---
 
 <BaseLayout>
@@ -26,94 +36,29 @@ const latestDateLabel = latestDate
     <h1>{settings.heroTitle}</h1>
     <p class="home-subtitle">{settings.heroSubtitle}</p>
     <div class="home-actions">
-      <a href="/programas" class="btn-download home-cta">
-        <span>Ver programas</span>
-        <Icon name="download" class="dl-arrow home-cta-arrow" />
-      </a>
-      <a href="/acerca-de" class="home-link-secondary">C?mo funciona</a>
-    </div>
-
-    <div class="home-stats" aria-label="Resumen del cat?logo">
-      <div class="home-stat">
-        <span class="home-stat-num">{programs.length}</span>
-        <span class="home-stat-label">Programas</span>
-      </div>
-      <div class="home-stat">
-        <span class="home-stat-num">{categories.length}</span>
-        <span class="home-stat-label">Categor?as</span>
-      </div>
-      <div class="home-stat">
-        <span class="home-stat-num">{featured.length}</span>
-        <span class="home-stat-label">Destacados</span>
-      </div>
-      <div class="home-stat">
-        <span class="home-stat-num home-stat-num--date">{latestDateLabel}</span>
-        <span class="home-stat-label">?ltima actualizaci?n</span>
-      </div>
+      <a href="/programas" class="btn-primary">Ver programas</a>
     </div>
   </section>
 
-  {featured.length > 0 && (
-    <section class="home-section" aria-labelledby="destacados-title">
-      <div class="home-section-head">
-        <div>
-          <p class="home-section-kicker">Selecci?n</p>
-          <h2 id="destacados-title" class="home-section-title">Destacados</h2>
-        </div>
-        <a href="/programas" class="home-section-link">Ver todo</a>
-      </div>
-
-      <div class="featured-grid">
-        {featured.map((program) => (
-          <a href={`/programas/${program.id}`} class="featured-card">
-            {program.data.cover && (
-              <div class="featured-media">
-                <img
-                  src={program.data.cover}
-                  alt={program.data.title}
-                  class="featured-cover"
-                  loading="eager"
-                  decoding="async"
-                  width="960"
-                  height="540"
-                  transition:name={`program-cover-${program.id}`}
-                />
-              </div>
-            )}
-            <div class="featured-body">
-              <div class="card-kicker">
-                <span class="kicker-cat">
-                  {/multimedia/i.test(program.data.category) && <Icon name="multimedia" class="ico-multimedia" />}
-                  {program.data.category}
-                </span>
-                <span class="card-version">v{program.data.version}</span>
-              </div>
-              <h3 class="featured-title" transition:name={`program-title-${program.id}`}>{program.data.title}</h3>
-              <p class="featured-desc">{program.data.description}</p>
-              <div class="card-meta">
-                <span class="tag tag-featured"><Icon name="star" class="ico-star" />Destacado</span>
-                <span class:list={['tag', { 'tag-free': program.data.license === 'Gratuito' }]}>
-                  {program.data.license === 'Gratuito' && <Icon name="free" class="ico-free" />}
-                  {program.data.license}
-                </span>
-                {program.data.platforms?.slice(0, 2).map((plat) => (
-                  <span class:list={['tag', { 'tag-win': plat === 'Windows' }]}>
-                    {plat === 'Windows' && <Icon name="brand-windows" class="ico-win" />}
-                    {plat}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </a>
-        ))}
-      </div>
-    </section>
-  )}
+  <section class="home-stats" aria-label="Resumen">
+    <div class="home-stat">
+      <span class="home-stat-num">{programs.length}</span>
+      <span class="home-stat-label">Programas</span>
+    </div>
+    <div class="home-stat">
+      <span class="home-stat-num">{categories.length}</span>
+      <span class="home-stat-label">Categor?as</span>
+    </div>
+    <div class="home-stat">
+      <span class="home-stat-num">{lastUpdated}</span>
+      <span class="home-stat-label">?ltima actualizaci?n</span>
+    </div>
+  </section>
 
   <section class="home-section" aria-labelledby="recientes-title">
     <div class="home-section-head">
       <div>
-        <p class="home-section-kicker">Cat?logo</p>
+        <p class="home-section-kicker">Lo m?s reciente</p>
         <h2 id="recientes-title" class="home-section-title">Agregados recientemente</h2>
       </div>
       <a href="/programas" class="home-section-link">Explorar cat?logo</a>
@@ -143,26 +88,17 @@ const latestDateLabel = latestDate
           <div class="card-body">
             <div>
               <div class="card-kicker">
-                <span class="kicker-cat">
-                  {/multimedia/i.test(program.data.category) && <Icon name="multimedia" class="ico-multimedia" />}
-                  {program.data.category}
-                </span>
+                <span class="kicker-cat">{program.data.category}</span>
                 <span class="card-version">v{program.data.version}</span>
               </div>
               <h2 transition:name={`program-title-${program.id}`}>{program.data.title}</h2>
               <p class="card-desc">{program.data.description}</p>
             </div>
             <div class="card-meta">
-              {program.data.featured && <span class="tag tag-featured"><Icon name="star" class="ico-star" />Destacado</span>}
-              <span class:list={['tag', { 'tag-free': program.data.license === 'Gratuito' }]}>
-                {program.data.license === 'Gratuito' && <Icon name="free" class="ico-free" />}
-                {program.data.license}
-              </span>
+              {program.data.featured && <span class="tag tag-featured">Destacado</span>}
+              <span class="tag">{program.data.license}</span>
               {program.data.platforms?.slice(0, 2).map((plat) => (
-                <span class:list={['tag', { 'tag-win': plat === 'Windows' }]}>
-                  {plat === 'Windows' && <Icon name="brand-windows" class="ico-win" />}
-                  {plat}
-                </span>
+                <span class="tag">{plat}</span>
               ))}
             </div>
           </div>
@@ -171,7 +107,7 @@ const latestDateLabel = latestDate
     </div>
 
     <div class="home-more">
-      <a href="/programas" class="pill active home-more-pill">Ver todos los programas</a>
+      <a href="/programas" class="btn-secondary">Ver todos los programas</a>
     </div>
   </section>
 

@@ -21,21 +21,21 @@ content:
         type: string
         required: true
       - name: description
-        label: Descripción corta
+        label: Descripci?n corta
         type: text
         required: true
       - name: version
-        label: Versión
+        label: Versi?n
         type: string
         required: true
       - name: category
-        label: Categoría
+        label: Categor?a
         type: select
         required: true
         options:
           values:
             - Utilidades
-            - Diseño y Multimedia
+            - Dise?o y Multimedia
             - Desarrollo
             - Productividad
             - Seguridad
@@ -59,11 +59,11 @@ content:
         options:
           values:
             - Gratuito
-            - Código Abierto
+            - C?digo Abierto
             - Freemium
             - De pago
       - name: fileSize
-        label: Tamaño del archivo
+        label: Tama?o del archivo
         type: string
       - name: developer
         label: Desarrollador
@@ -83,11 +83,11 @@ content:
         required: true
         description: "Pega la URL del video de YouTube (ej. https://www.youtube.com/watch?v=...). Se mostrar? embebido y el usuario deber? darle play manualmente."
       - name: pubDate
-        label: Fecha de publicación
+        label: Fecha de publicaci?n
         type: date
         required: true
       - name: updatedDate
-        label: Última actualización
+        label: ?ltima actualizaci?n
         type: date
       - name: featured
         label: Destacado en portada
@@ -128,45 +128,45 @@ content:
             label: SHA-256 (opcional)
             type: string
       - name: body
-        label: Reseña e instrucciones
+        label: Rese?a e instrucciones
         type: rich-text
 
   - name: pages
-    label: Páginas
+    label: P?ginas
     type: collection
     path: src/content/pages
     filename: "{primary}.md"
     fields:
       - name: title
-        label: Título
+        label: T?tulo
         type: string
         required: true
       - name: description
-        label: Descripción
+        label: Descripci?n
         type: text
       - name: body
         label: Contenido
         type: rich-text
 
   - name: settings
-    label: Configuración del sitio
+    label: Configuraci?n del sitio
     type: file
     path: src/data/settings.json
     fields:
       - name: brandName
-        label: Marca en cabecera (en mayúsculas)
+        label: Marca en cabecera (en may?sculas)
         type: string
         required: true
       - name: brandFontSize
-        label: Tamaño del texto de cabecera (px)
+        label: Tama?o del texto de cabecera (px)
         type: number
         default: 22
       - name: navFontSize
-        label: Tamaño del texto de las secciones (px)
+        label: Tama?o del texto de las secciones (px)
         type: number
         default: 20
       - name: entryTitleFont
-        label: Tipografía de los títulos de las entradas
+        label: Tipograf?a de los t?tulos de las entradas
         type: select
         default: "Sistema (Apple SF Pro)"
         options:
@@ -178,26 +178,26 @@ content:
             - "Outfit"
             - "JetBrains Mono"
       - name: favicon
-        label: Favicon (icono de la pestaña)
+        label: Favicon (icono de la pesta?a)
         type: image
         options:
           extensions: [ico, png, svg, webp]
       - name: siteTitle
-        label: Título del sitio (pestaña del navegador)
+        label: T?tulo del sitio (pesta?a del navegador)
         type: string
         required: true
       - name: siteDescription
-        label: Descripción del sitio (SEO)
+        label: Descripci?n del sitio (SEO)
         type: text
         required: true
       - name: heroTitle
-        label: Título de la portada
+        label: T?tulo de la portada
         type: string
       - name: heroSubtitle
-        label: Subtítulo de la portada
+        label: Subt?tulo de la portada
         type: text
       - name: navLinks
-        label: Secciones del menú superior
+        label: Secciones del men? superior
         type: object
         list:
           collapsible:
@@ -213,10 +213,10 @@ content:
             type: string
             required: true
       - name: footerText
-        label: Texto del pie de página
+        label: Texto del pie de p?gina
         type: string
       - name: footerLinks
-        label: Enlaces del pie de página (YouTube, redes, etc.)
+        label: Enlaces del pie de p?gina (YouTube, redes, etc.)
         type: object
         list:
           collapsible:

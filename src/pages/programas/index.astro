@@ -130,12 +130,12 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
     let activeCategory = 'all';
 
     function applyFilters() {
-      const query = (searchInput?.value ?? '').trim().toLowerCase();
+      const query = (searchInput?.value ? '').trim().toLowerCase();
       let visible = 0;
 
       cards.forEach((card) => {
-        const cat = card.dataset.category ?? '';
-        const text = card.dataset.search ?? '';
+        const cat = card.dataset.category ? '';
+        const text = card.dataset.search ? '';
         const matchesCategory = activeCategory === 'all' || cat === activeCategory;
         const matchesSearch = !query || text.includes(query);
         const show = matchesCategory && matchesSearch;
@@ -155,7 +155,7 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
       pill.addEventListener('click', () => {
         pills.forEach((p) => p.classList.remove('active'));
         pill.classList.add('active');
-        activeCategory = (pill as HTMLElement).dataset.category ?? 'all';
+        activeCategory = (pill as HTMLElement).dataset.category ? 'all';
         applyFilters();
       });
     });

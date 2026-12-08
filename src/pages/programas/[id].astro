@@ -32,9 +32,7 @@ function getYouTubeEmbedUrl(url: string): string | null {
         id = u.pathname.split('/')[2] ?? '';
       }
     }
-    // IDs de YouTube: letras, n?meros, guiones y guiones bajos (11 chars normalmente)
     if (!id || !/^[A-Za-z0-9_-]{6,}$/.test(id)) return null;
-    // youtube-nocookie + sin autoplay (no se a?ade autoplay=1) => el usuario debe hacer click para reproducir
     const params = new URLSearchParams({
       rel: '0',
       modestbranding: '1',
@@ -47,37 +45,29 @@ function getYouTubeEmbedUrl(url: string): string | null {
 }
 
 const videoEmbedUrl = getYouTubeEmbedUrl(data.videoUrl);
+const pubDateLabel = data.pubDate.toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
 ---
 
 <BaseLayout
-  title={`${data.title} v${data.version} ? ${settings.siteTitle}`}
+  title={`${data.title} v${data.version} — ${settings.siteTitle}`}
   description={data.description}
 >
-  <a href="/programas" class="back-link"><Icon name="back" class="ico-back" /><span>Atr?s</span></a>
+  <a href="/programas" class="back-link"><Icon name="back" class="ico-back" /><span>Atrás</span></a>
 
   <article class="program-article">
     <header class="program-header">
+      <p class="program-category">{data.category}</p>
       <h1 transition:name={`program-title-${program.id}`}>{data.title}</h1>
       <p class="program-subtitle">{data.description}</p>
       <div class="card-meta">
-        <span class="tag">
-          {/multimedia/i.test(data.category) && <Icon name="multimedia" class="ico-multimedia" />}
-          {data.category}
-        </span>
-        <span class:list={['tag', { 'tag-free': data.license === 'Gratuito' }]}>
-          {data.license === 'Gratuito' && <Icon name="free" class="ico-free" />}
-          {data.license}
-        </span>
+        <span class="tag">{data.license}</span>
         {data.platforms?.map((plat) => (
-          <span class:list={['tag', { 'tag-win': plat === 'Windows' }]}>
-            {plat === 'Windows' && <Icon name="brand-windows" class="ico-win" />}
-            {plat}
-          </span>
+          <span class="tag">{plat}</span>
         ))}
       </div>
     </header>
 
-    <section class:list={['media-info', 'reveal', { 'media-info--no-cover': !data.cover }]}>
+    <section class:list={['media-info', { 'media-info--no-cover': !data.cover }]}>
       {data.cover && (
         <div class="cover-wrap" style={`--cover:url(${data.cover})`}>
           <img
@@ -93,54 +83,46 @@ const videoEmbedUrl = getYouTubeEmbedUrl(data.videoUrl);
       )}
 
       <aside class="meta-panel" aria-label="Datos del programa">
-        <h2 class="meta-panel-title">Datos</h2>
-        <div class="meta-table meta-table-vertical">
-          <div class="meta-item">
-            <span>Versi?n</span>
-            <strong>{data.version}</strong>
+        <p class="meta-panel-title">Información</p>
+        <dl class="meta-list">
+          <div class="meta-row">
+            <dt>Versión</dt>
+            <dd>{data.version}</dd>
           </div>
           {data.fileSize && (
-            <div class="meta-item">
-              <span>Tama?o</span>
-              <div class="meta-val">
-                <Icon name="size" class="ico-big ico-size" />
-                <strong>{data.fileSize}</strong>
-              </div>
+            <div class="meta-row">
+              <dt>Tamaño</dt>
+              <dd>{data.fileSize}</dd>
             </div>
           )}
           {data.developer && (
-            <div class="meta-item">
-              <span>Desarrollador</span>
-              <div class="meta-val">
-                <Icon name="developer" class="ico-big ico-dev" />
-                <strong>{data.developer}</strong>
-              </div>
+            <div class="meta-row">
+              <dt>Desarrollador</dt>
+              <dd>{data.developer}</dd>
             </div>
           )}
-          <div class="meta-item">
-            <span>Publicado</span>
-            <div class="meta-val">
-              <Icon name="published" class="ico-big ico-pub" />
-              <strong>{data.pubDate.toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' })}</strong>
-            </div>
-          )}
+          <div class="meta-row">
+            <dt>Publicado</dt>
+            <dd>{pubDateLabel}</dd>
+          </div>
           {data.officialUrl && (
-            <div class="meta-item">
-              <span>Sitio oficial</span>
-              <strong>
-                <a href={data.officialUrl} target="_blank" rel="noopener noreferrer">
-                  Visitar web &nearr;
-                </a>
-              </strong>
+            <div class="meta-row">
+              <dt>Sitio oficial</dt>
+              <dd>
+                <a href={data.officialUrl} target="_blank" rel="noopener noreferrer">Visitar web</a>
+              </dd>
             </div>
           )}
-        </div>
+        </dl>
       </aside>
     </section>
 
     {videoEmbedUrl && (
-      <section class="video-box reveal" aria-label="Video del programa">
-        <h2>Video</h2>
+      <section class="video-box" aria-label="Video del programa">
+        <div class="section-head">
+          <h2>Video</h2>
+          <p class="section-note">Reproducción manual.</p>
+        </div>
         <div class="video-embed">
           <iframe
             src={videoEmbedUrl}
@@ -151,40 +133,28 @@ const videoEmbedUrl = getYouTubeEmbedUrl(data.videoUrl);
             allowfullscreen
           ></iframe>
         </div>
-        <p class="video-note">Reproduce el video manualmente (no se inicia solo).</p>
       </section>
     )}
 
-    <div class="prose reveal">
+    <div class="prose">
       <Content />
     </div>
 
     {data.downloads && data.downloads.length > 0 && (
-      <section class="downloads-box downloads-box--end reveal">
-        <h2>Enlaces de descarga</h2>
+      <section class="downloads-box downloads-box--end" aria-label="Descargas">
+        <div class="section-head">
+          <h2>Descargas</h2>
+          <p class="section-note">Enlaces verificados.</p>
+        </div>
         <div class="download-list">
           {data.downloads.map((item) => (
             <div class="download-item">
               <div class="download-info">
                 <strong>{item.label}</strong>
-                {item.platform && (
-                  <span class:list={['tag', { 'tag-win': item.platform === 'Windows' }]}>
-                    {item.platform === 'Windows' && <Icon name="brand-windows" class="ico-win" />}
-                    {item.platform}
-                  </span>
-                )}
-                {item.checksum && (
-                  <div class="checksum-row">
-                    <code class="checksum">SHA-256: {item.checksum}</code>
-                    <button
-                      type="button"
-                      class="btn-copy"
-                      data-copy={item.checksum}
-                    >
-                      Copiar
-                    </button>
-                  </div>
-                )}
+                <div class="download-meta">
+                  {item.platform && <span class="download-platform">{item.platform}</span>}
+                  {item.checksum && <code class="checksum">SHA-256: {item.checksum}</code>}
+                </div>
               </div>
               <a
                 href={item.url}
@@ -192,7 +162,8 @@ const videoEmbedUrl = getYouTubeEmbedUrl(data.videoUrl);
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Descargar <Icon name="download" class="dl-arrow" />
+                <span>Descargar</span>
+                <Icon name="download" class="dl-arrow" />
               </a>
             </div>
           ))}
@@ -201,24 +172,3 @@ const videoEmbedUrl = getYouTubeEmbedUrl(data.videoUrl);
     )}
   </article>
 </BaseLayout>
-
-<script>
-  document.addEventListener('astro:page-load', () => {
-    document.querySelectorAll('.btn-copy').forEach((btn) => {
-      btn.addEventListener('click', async () => {
-        const value = (btn as HTMLElement).dataset.copy;
-        if (!value) return;
-        try {
-          await navigator.clipboard.writeText(value);
-          const original = btn.textContent;
-          btn.textContent = 'Copiado';
-          setTimeout(() => {
-            btn.textContent = original;
-          }, 1600);
-        } catch {
-          // Fallback silencioso si el navegador bloquea el portapapeles
-        }
-      });
-    });
-  });
-</script>
