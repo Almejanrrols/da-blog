@@ -47,7 +47,7 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
     </div>
   </section>
 
-  <div class="results-bar" id="results-count">
+  <div class="results-bar" id="results-count" aria-live="polite">
     Mostrando {programs.length} de {programs.length} programas
   </div>
 
@@ -82,7 +82,7 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
                 <span class="kicker-cat">{program.data.category}</span>
                 <span class="card-version">v{program.data.version}</span>
               </div>
-              <h2 transition:name={`program-title-${program.id}`}>{program.data.title}</h2>
+              <h3 transition:name={`program-title-${program.id}`}>{program.data.title}</h3>
               <p class="card-desc">{program.data.description}</p>
             </div>
 
@@ -161,14 +161,6 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
         p.classList.toggle('active', (p as HTMLElement).dataset.category === 'all');
       });
       applyFilters();
-    });
-
-    cards.forEach((card) => {
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
-      });
     });
   });
 </script>

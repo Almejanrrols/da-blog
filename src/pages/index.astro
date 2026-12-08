@@ -11,6 +11,8 @@ const programs = allPrograms.sort((a, b) => {
 });
 
 const latest = programs.slice(0, 4);
+const spotlight = latest[0];
+const recent = latest.slice(1);
 
 const latestDate = programs.reduce<Date | null>((acc, p) => {
   const d = p.data.updatedDate ?? p.data.pubDate;
@@ -19,12 +21,8 @@ const latestDate = programs.reduce<Date | null>((acc, p) => {
   return acc;
 }, null);
 
-const fmt = (d: Date) => {
-  const dd = d.getDate();
-  const mm = d.getMonth() + 1;
-  const yyyy = d.getFullYear();
-  return `${dd}-${mm}-${yyyy}`;
-};
+const fmt = (d: Date) =>
+  d.toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
 
 const lastUpdated = latestDate ? fmt(latestDate) : '—';
 const categories = Array.from(new Set(programs.map((p) => p.data.category))).sort();
@@ -37,6 +35,7 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
     <p class="home-subtitle">{settings.heroSubtitle}</p>
     <div class="home-actions">
       <a href="/programas" class="btn-primary">Ver programas</a>
+      <a href="/acerca-de" class="link-arrow">Cómo funciona <span aria-hidden="true">→</span></a>
     </div>
   </section>
 
@@ -50,8 +49,8 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
       <span class="home-stat-label">Categorías</span>
     </div>
     <div class="home-stat">
-      <span class="home-stat-num">{lastUpdated}</span>
-      <span class="home-stat-label">Última actualización</span>
+      <span class="home-stat-num home-stat-num--date">{lastUpdated}</span>
+      <span class="home-stat-label">Actualizado</span>
     </div>
   </section>
 
@@ -61,53 +60,80 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
         <p class="home-section-kicker">Lo más reciente</p>
         <h2 id="recientes-title" class="home-section-title">Agregados recientemente</h2>
       </div>
-      <a href="/programas" class="home-section-link">Explorar catálogo</a>
+      <a href="/programas" class="home-section-link">Ver todo el catálogo</a>
     </div>
 
-    <div class="program-grid home-recent-grid">
-      {latest.map((program, index) => (
-        <a
-          href={`/programas/${program.id}`}
-          class="card"
-          style={`animation-delay: ${Math.min(index * 45, 240)}ms`}
-        >
-          {program.data.cover && (
-            <div class="card-thumb-wrap">
+    {
+      spotlight && (
+        <a href={`/programas/${spotlight.id}`} class="spotlight">
+          {spotlight.data.cover && (
+            <div class="spotlight-media">
               <img
-                src={program.data.cover}
-                alt={program.data.title}
-                class="card-thumb"
-                loading={index < 2 ? 'eager' : 'lazy'}
+                src={spotlight.data.cover}
+                alt={spotlight.data.title}
+                loading="eager"
                 decoding="async"
-                width="640"
-                height="360"
-                transition:name={`program-cover-${program.id}`}
+                width="1280"
+                height="720"
+                transition:name={`program-cover-${spotlight.id}`}
               />
             </div>
           )}
-          <div class="card-body">
-            <div>
+          <div class="spotlight-body">
+            <p class="spotlight-kicker">
+              <span>{spotlight.data.category}</span>
+              <span>v{spotlight.data.version}</span>
+            </p>
+            <h3 class="spotlight-title" transition:name={`program-title-${spotlight.id}`}>
+              {spotlight.data.title}
+            </h3>
+            <p class="spotlight-desc">{spotlight.data.description}</p>
+            <span class="spotlight-cta">Ver programa <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      )
+    }
+
+    <div class="program-grid home-recent-grid">
+      {
+        recent.map((program, index) => (
+          <a
+            href={`/programas/${program.id}`}
+            class="card"
+            style={`animation-delay: ${Math.min(index * 45, 240)}ms`}
+          >
+            {program.data.cover && (
+              <div class="card-thumb-wrap">
+                <img
+                  src={program.data.cover}
+                  alt={program.data.title}
+                  class="card-thumb"
+                  loading={index < 2 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  width="640"
+                  height="360"
+                  transition:name={`program-cover-${program.id}`}
+                />
+              </div>
+            )}
+            <div class="card-body">
               <div class="card-kicker">
                 <span class="kicker-cat">{program.data.category}</span>
                 <span class="card-version">v{program.data.version}</span>
               </div>
-              <h2 transition:name={`program-title-${program.id}`}>{program.data.title}</h2>
+              <h3 transition:name={`program-title-${program.id}`}>{program.data.title}</h3>
               <p class="card-desc">{program.data.description}</p>
+              <div class="card-meta">
+                {program.data.featured && <span class="tag tag-featured">Destacado</span>}
+                <span class="tag">{program.data.license}</span>
+                {program.data.platforms?.slice(0, 2).map((plat) => (
+                  <span class="tag">{plat}</span>
+                ))}
+              </div>
             </div>
-            <div class="card-meta">
-              {program.data.featured && <span class="tag tag-featured">Destacado</span>}
-              <span class="tag">{program.data.license}</span>
-              {program.data.platforms?.slice(0, 2).map((plat) => (
-                <span class="tag">{plat}</span>
-              ))}
-            </div>
-          </div>
-        </a>
-      ))}
-    </div>
-
-    <div class="home-more">
-      <a href="/programas" class="btn-secondary">Ver todos los programas</a>
+          </a>
+        ))
+      }
     </div>
   </section>
 

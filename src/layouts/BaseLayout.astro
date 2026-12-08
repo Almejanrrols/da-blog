@@ -22,12 +22,13 @@ const navLinks = settings.navLinks ?? [
   { label: 'Extra', url: '/acerca-de' },
 ];
 const footerLinks = settings.footerLinks ?? [];
-const brandSize = Number(settings.brandFontSize) || 22;
-const navSize = Number(settings.navFontSize) || 20;
+const brandSize = Number(settings.brandFontSize) || 18;
+const navSize = Number(settings.navFontSize) || 14;
 
+// La tipografía del sistema (SF Pro en Apple, Segoe UI en Windows) es la base.
+// Si se elige otra fuente desde el CMS, se carga solo esa familia.
 const fontMap: Record<string, string> = {
-  'Sistema (Apple SF Pro)':
-    "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif",
+  'Sistema (Apple SF Pro)': 'var(--font-sans)',
   Anton: "'Anton', sans-serif",
   'Space Grotesk': "'Space Grotesk', sans-serif",
   Outfit: "'Outfit', sans-serif",
@@ -35,23 +36,30 @@ const fontMap: Record<string, string> = {
   Inter: "'Inter', sans-serif",
 };
 
-const entryTitleFont = fontMap[settings.entryTitleFont] ?? fontMap['Space Grotesk'];
+const entryTitleFont =
+  fontMap[settings.entryTitleFont] ?? fontMap['Sistema (Apple SF Pro)'];
 
-// Fuentes: Anton (header), Inter (base/UI) y Space Grotesk (títulos de entradas)
 const extraFonts: Record<string, string> = {
-  'Space Grotesk': 'Space+Grotesk:wght@500;600;700',
-  Outfit: 'Outfit:wght@500;600;700',
-  'JetBrains Mono': 'JetBrains+Mono:wght@500;700',
+  Anton: 'Anton',
+  'Space Grotesk': 'Space+Grotesk:wght@500;600',
+  Outfit: 'Outfit:wght@500;600',
+  'JetBrains Mono': 'JetBrains+Mono:wght@500',
+  Inter: 'Inter:wght@400;500;600',
 };
-const families = ['Anton', 'Inter:wght@400;500;600;700'];
-const picked = extraFonts[settings.entryTitleFont];
-if (picked) families.push(picked);
-const fontsHref = `https://fonts.googleapis.com/css2?${families.map((f) => `family=${f}`).join('&')}&display=swap`;
+const pickedFont = extraFonts[settings.entryTitleFont];
+const fontsHref = pickedFont
+  ? `https://fonts.googleapis.com/css2?family=${pickedFont}&display=swap`
+  : null;
 
-// Transición de página: las variables --fx-* las fija fx-extra.ts según el destino
+// Transición de página sobria: fundido breve y un desplazamiento mínimo.
 const pageAnim = {
-  old: { name: 'fx-page-out', duration: '0.3s', easing: 'cubic-bezier(.4,0,1,1)', fillMode: 'forwards' },
-  new: { name: 'fx-page-in', duration: '0.6s', easing: 'cubic-bezier(.16,1,.3,1)', fillMode: 'backwards' },
+  old: { name: 'fx-page-out', duration: '0.16s', easing: 'ease-out', fillMode: 'both' },
+  new: {
+    name: 'fx-page-in',
+    duration: '0.32s',
+    easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)',
+    fillMode: 'both',
+  },
 };
 const pageTransition = { forwards: pageAnim, backwards: pageAnim };
 ---
@@ -65,12 +73,19 @@ const pageTransition = { forwards: pageAnim, backwards: pageAnim };
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#000000" />
     <title>{title}</title>
     <link rel="icon" href={settings.favicon || '/favicon.ico'} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href={fontsHref} media="print" onload="this.media='all'" />
-    <noscript><link rel="stylesheet" href={fontsHref} /></noscript>
+    {
+      fontsHref && (
+        <>
+          <link rel="preconnect" href="https://fonts.googleapis.com" />
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+          <link rel="stylesheet" href={fontsHref} media="print" onload="this.media='all'" />
+          <noscript><link rel="stylesheet" href={fontsHref} /></noscript>
+        </>
+      )
+    }
     <ClientRouter />
   </head>
   <body>
@@ -133,91 +148,6 @@ const pageTransition = { forwards: pageAnim, backwards: pageAnim };
 
     <script>
       import '../scripts/fx-extra.ts';
-
-      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const C = 144.5; // circunferencia del anillo (2π·23)
-
-      // ---- Globales: una sola vez (header, footer y botón son persistentes) ----
-      let raf = 0;
-      const onScroll = () => {
-        if (raf) return;
-        raf = requestAnimationFrame(() => {
-          raf = 0;
-          const y = window.scrollY;
-          const max = document.documentElement.scrollHeight - window.innerHeight;
-          const ring = document.querySelector<SVGCircleElement>('.fx-ring .bar');
-          if (ring) ring.style.strokeDashoffset = String(C * (1 - (max > 0 ? Math.min(y / max, 1) : 0)));
-          document.querySelector('.fx-top')?.classList.toggle('is-on', y > 480);
-          document.querySelector('.site-header')?.classList.toggle('scrolled', y > 12);
-        });
-      };
-      window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', onScroll);
-
-      document.addEventListener('click', (e) => {
-        const btn = (e.target as Element).closest<HTMLElement>('.fx-top');
-        if (!btn) return;
-        btn.classList.remove('is-go');
-        void btn.offsetWidth;
-        btn.classList.add('is-go');
-        setTimeout(() => btn.classList.remove('is-go'), 650);
-        window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
-      });
-
-      // ---- Por página ----
-      document.addEventListener('astro:page-load', () => {
-        const path = window.location.pathname.replace(/\/+$/, '') || '/';
-        document.querySelectorAll('.nav-item').forEach((el) => {
-          const href = (el.getAttribute('href') || '').replace(/\/+$/, '') || '/';
-          const isActive = href === '/' ? path === '/' : path === href || path.startsWith(href + '/');
-          el.classList.toggle('active', isActive);
-          if (isActive) el.setAttribute('aria-current', 'page');
-          else el.removeAttribute('aria-current');
-        });
-        onScroll();
-
-        // Índices para el escalonado de fichas y enlaces
-        document.querySelectorAll<HTMLElement>('.meta-item, .download-item').forEach((el, i, all) => {
-          const siblings = [...(el.parentElement?.children ?? [])];
-          el.style.setProperty('--i', String(siblings.indexOf(el)));
-        });
-        // Texto de páginas estáticas: entra párrafo a párrafo
-        document.querySelectorAll<HTMLElement>('article.prose > *').forEach((el, i) => {
-          el.classList.add('reveal');
-          el.style.setProperty('--d', `${Math.min(i, 8) * 70}ms`);
-        });
-        // En una entrada, los bloques entran en cadena tras la apertura
-        document.querySelectorAll<HTMLElement>('.program-article .reveal').forEach((el, i) => {
-          el.style.setProperty('--d', `${240 + i * 120}ms`);
-        });
-
-        const reveals = document.querySelectorAll('.reveal');
-        if ('IntersectionObserver' in window && reveals.length > 0 && !reduce) {
-          const io = new IntersectionObserver(
-            (entries) => {
-              entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                  entry.target.classList.add('is-visible');
-                  io.unobserve(entry.target);
-                }
-              });
-            },
-            { threshold: 0.08 }
-          );
-          reveals.forEach((el) => io.observe(el));
-        } else {
-          reveals.forEach((el) => el.classList.add('is-visible'));
-        }
-
-        // Imágenes que aún no cargaron: aparecen con fundido
-        document.querySelectorAll<HTMLImageElement>('.card-thumb, .cover-image').forEach((img) => {
-          if (img.complete) return;
-          img.classList.add('fx-wait');
-          const done = () => img.classList.remove('fx-wait');
-          img.addEventListener('load', done, { once: true });
-          img.addEventListener('error', done, { once: true });
-        });
-      });
     </script>
   </body>
 </html>

@@ -1,74 +1,112 @@
-// fx-extra.ts — indicador del menú que se desliza + dirección de las transiciones entre páginas.
+// fx-extra.ts — estado de la interfaz: pestaña activa, progreso de lectura,
+// volver arriba y aparición de bloques. Sin dependencias.
 const norm = (p: string) => p.replace(/\/+$/, '') || '/';
-const items = () => [...document.querySelectorAll<HTMLElement>('.nav-item')];
-const activeItem = () => items().find((i) => i.classList.contains('active')) ?? null;
+const C = 144.5; // circunferencia del anillo (2π·23)
+const prefersReduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const tabIndex = (path: string) => {
-  const p = norm(path);
-  let idx = -1;
-  items().forEach((el, i) => {
-    const h = norm(el.getAttribute('href') || '');
-    const isActive = h === '/' ? p === '/' : p === h || p.startsWith(h + '/');
-    if (isActive) idx = i;
+/* ---------- Pestaña activa del menú ---------- */
+function setActiveNav() {
+  const path = norm(location.pathname);
+  document.querySelectorAll<HTMLElement>('.nav-item').forEach((el) => {
+    const href = norm(el.getAttribute('href') || '');
+    const active = href === '/' ? path === '/' : path === href || path.startsWith(href + '/');
+    el.classList.toggle('active', active);
+    if (active) el.setAttribute('aria-current', 'page');
+    else el.removeAttribute('aria-current');
   });
-  return idx;
+}
+
+/* ---------- Progreso de lectura + cabecera + botón ---------- */
+function updateScroll() {
+  const y = window.scrollY;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  const ring = document.querySelector<SVGCircleElement>('.fx-ring .bar');
+  if (ring) {
+    ring.style.strokeDashoffset = String(C * (1 - (max > 0 ? Math.min(y / max, 1) : 0)));
+  }
+  document.querySelector('.fx-top')?.classList.toggle('is-on', y > 560);
+  document.querySelector('.site-header')?.classList.toggle('scrolled', y > 8);
+}
+
+let raf = 0;
+const onScroll = () => {
+  if (raf) return;
+  raf = requestAnimationFrame(() => {
+    raf = 0;
+    updateScroll();
+  });
 };
 
-/* ---------- Indicador deslizante del menú ---------- */
-let ind: HTMLElement | null = null;
-function ensure() {
-  const nav = document.querySelector<HTMLElement>('.nav-links');
-  if (!nav) return null;
-  ind = nav.querySelector<HTMLElement>('.nav-ind');
-  if (!ind) {
-    ind = document.createElement('i');
-    ind.className = 'nav-ind no-anim';
-    nav.append(ind);
-    nav.addEventListener('pointerover', (e) => {
-      const a = (e.target as Element).closest<HTMLElement>('.nav-item');
-      if (a) place(a);
-    });
-    nav.addEventListener('pointerleave', () => place(activeItem()));
-  }
-  return ind;
-}
-function place(el: HTMLElement | null) {
-  const i = ensure();
-  if (!i) return;
-  if (!el) { i.classList.remove('ready'); return; }
-  i.style.width = el.offsetWidth + 'px';
-  i.style.transform = `translateX(${el.offsetLeft}px)`;
-  i.classList.add('ready');
-}
+window.addEventListener('scroll', onScroll, { passive: true });
+window.addEventListener('resize', onScroll);
 
-document.addEventListener('astro:page-load', () => {
-  // espera a que el script del layout marque la pestaña activa
-  requestAnimationFrame(() => {
-    place(activeItem());
-    requestAnimationFrame(() => ind?.classList.remove('no-anim'));
+document.addEventListener('click', (event) => {
+  const btn = (event.target as Element).closest<HTMLElement>('.fx-top');
+  if (!btn) return;
+  window.scrollTo({ top: 0, behavior: prefersReduced() ? 'auto' : 'smooth' });
+});
+
+/* ---------- Aparición de bloques ---------- */
+function setupReveals() {
+  document.querySelectorAll<HTMLElement>('.download-item').forEach((el, i) => {
+    el.style.setProperty('--i', String(i));
   });
+
+  const prose = document.querySelector<HTMLElement>('article.prose');
+  if (prose) {
+    [...prose.children].forEach((child, i) => {
+      const el = child as HTMLElement;
+      if (el.classList.contains('reveal')) return;
+      el.classList.add('reveal');
+      el.style.setProperty('--d', `${Math.min(i, 8) * 70}ms`);
+    });
+  }
+
+  const reveals = document.querySelectorAll<HTMLElement>('.reveal:not(.is-visible)');
+  if (!reveals.length) return;
+
+  if (!('IntersectionObserver' in window) || prefersReduced()) {
+    reveals.forEach((el) => el.classList.add('is-visible'));
+    return;
+  }
+
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.08 }
+  );
+  reveals.forEach((el) => io.observe(el));
+}
+
+/* ---------- Imágenes: fundido cuando terminan de cargar ---------- */
+function setupImages() {
+  document
+    .querySelectorAll<HTMLImageElement>('.card-thumb, .spotlight-media img, .cover-image')
+    .forEach((img) => {
+      if (img.complete) {
+        img.classList.remove('fx-wait');
+        return;
+      }
+      img.classList.add('fx-wait');
+      const done = () => img.classList.remove('fx-wait');
+      img.addEventListener('load', done, { once: true });
+      img.addEventListener('error', done, { once: true });
+    });
+}
+
+/* ---------- Cada página nueva ---------- */
+document.addEventListener('astro:page-load', () => {
+  setActiveNav();
+  updateScroll();
+  setupReveals();
+  setupImages();
 });
-document.fonts?.ready.then(() => place(activeItem()));
-addEventListener('resize', () => place(activeItem()));
 
-/* ---------- Dirección de la transición según a dónde vas ---------- */
-document.addEventListener('astro:before-preparation', (e: any) => {
-  const to: URL = e.to, from: URL = e.from;
-  const s = document.documentElement.style;
-  const ti = tabIndex(to.pathname), fi = tabIndex(from.pathname);
-  const toEntry = to.pathname.startsWith('/programas/');
-  const fromEntry = from.pathname.startsWith('/programas/');
-  const set = (ox: string, oy: string, os: string, nx: string, ny: string, ns: string) => {
-    s.setProperty('--fx-ox', ox); s.setProperty('--fx-oy', oy); s.setProperty('--fx-os', os);
-    s.setProperty('--fx-nx', nx); s.setProperty('--fx-ny', ny); s.setProperty('--fx-ns', ns);
-  };
-
-  if (toEntry && !fromEntry) set('0px', '-10px', '0.97', '0px', '34px', '1');          // abrir entrada: lo viejo se aleja, lo nuevo sube
-  else if (ti !== fi && ti >= 0 && fi >= 0) {                                           // cambio de pestaña: desliza en la dirección del menú
-    const d = ti > fi ? 1 : -1;
-    set(`${-d * 80}px`, '0px', '1', `${d * 80}px`, '0px', '1');
-  } else if (fromEntry && !toEntry) set('0px', '24px', '1.02', '0px', '0px', '0.97');  // volver: la entrada cae, el catálogo se acerca
-  else set('0px', '-8px', '1', '0px', '16px', '1');
-
-  if (ti >= 0) place(items()[ti]); // el indicador ya viaja mientras carga la página
-});
+/* Estado inicial (el script se ejecuta una sola vez) */
+setActiveNav();
+updateScroll();

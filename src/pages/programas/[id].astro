@@ -52,7 +52,7 @@ const pubDateLabel = data.pubDate.toLocaleDateString('es-ES', { day: 'numeric', 
   title={`${data.title} v${data.version} — ${settings.siteTitle}`}
   description={data.description}
 >
-  <a href="/programas" class="back-link"><Icon name="back" class="ico-back" /><span>Atrás</span></a>
+  <a href="/programas" class="back-link"><Icon name="back" class="ico-back" /><span>Programas</span></a>
 
   <article class="program-article">
     <header class="program-header">
@@ -69,7 +69,7 @@ const pubDateLabel = data.pubDate.toLocaleDateString('es-ES', { day: 'numeric', 
 
     <section class:list={['media-info', { 'media-info--no-cover': !data.cover }]}>
       {data.cover && (
-        <div class="cover-wrap" style={`--cover:url(${data.cover})`}>
+        <div class="cover-wrap">
           <img
             src={data.cover}
             alt={data.title}
@@ -77,6 +77,8 @@ const pubDateLabel = data.pubDate.toLocaleDateString('es-ES', { day: 'numeric', 
             loading="eager"
             decoding="async"
             fetchpriority="high"
+            width="1280"
+            height="720"
             transition:name={`program-cover-${program.id}`}
           />
         </div>
@@ -117,34 +119,11 @@ const pubDateLabel = data.pubDate.toLocaleDateString('es-ES', { day: 'numeric', 
       </aside>
     </section>
 
-    {videoEmbedUrl && (
-      <section class="video-box" aria-label="Video del programa">
-        <div class="section-head">
-          <h2>Video</h2>
-          <p class="section-note">Reproducción manual.</p>
-        </div>
-        <div class="video-embed">
-          <iframe
-            src={videoEmbedUrl}
-            title={`Video de ${data.title}`}
-            loading="lazy"
-            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen
-          ></iframe>
-        </div>
-      </section>
-    )}
-
-    <div class="prose">
-      <Content />
-    </div>
-
     {data.downloads && data.downloads.length > 0 && (
-      <section class="downloads-box downloads-box--end" aria-label="Descargas">
+      <section class="downloads-box" aria-label="Descargas">
         <div class="section-head">
           <h2>Descargas</h2>
-          <p class="section-note">Enlaces verificados.</p>
+          <p class="section-note">Enlaces verificados</p>
         </div>
         <div class="download-list">
           {data.downloads.map((item) => (
@@ -170,5 +149,28 @@ const pubDateLabel = data.pubDate.toLocaleDateString('es-ES', { day: 'numeric', 
         </div>
       </section>
     )}
+
+    {videoEmbedUrl && (
+      <section class="video-box" aria-label="Video del programa">
+        <div class="section-head">
+          <h2>Video</h2>
+          <p class="section-note">Reproducción manual</p>
+        </div>
+        <div class="video-embed">
+          <iframe
+            src={videoEmbedUrl}
+            title={`Video de ${data.title}`}
+            loading="lazy"
+            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </section>
+    )}
+
+    <div class="prose">
+      <Content />
+    </div>
   </article>
 </BaseLayout>

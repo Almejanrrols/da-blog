@@ -27,7 +27,7 @@ Esta guía explica cómo administrar todo el contenido de tu sitio web sin tocar
    - **Licencia**: `Gratuito`, `Código Abierto`, `Freemium` o `De pago`.
    - **Tamaño del archivo**, **Desarrollador** y **Sitio web oficial**: Opcionales, aparecen en la tabla de ficha técnica.
    - **Imagen del programa (.webp)**: Obligatorio. Haz clic para subir o elegir una imagen en formato `.webp` (se guardará en `public/uploads/` y aparecerá en la tarjeta del catálogo y en la ficha).
-   - **Video de YouTube**: Obligatorio. Pega la URL normal del video (`youtube.com/watch?v=…` o `youtu.be/…`, también acepta `&t=90s` para empezar en un segundo concreto). Se muestra embebido entre la ficha técnica y los enlaces de descarga y **no se reproduce hasta que el visitante pulsa play**.
+   - **Video de YouTube**: Obligatorio. Pega la URL normal del video (`youtube.com/watch?v=…` o `youtu.be/…`, también acepta `&t=90s` para empezar en un segundo concreto). Se muestra embebido debajo de los enlaces de descarga y **no se reproduce hasta que el visitante pulsa play**.
    - **Fecha de publicación**: Fecha del post (sirve para ordenar del más reciente al más antiguo).
    - **Destacado en portada**: Si lo activas, el programa aparece primero en el catálogo con la etiqueta `Destacado`.
    - **Borrador (oculto)**: Si lo activas, el archivo se guarda en GitHub pero **no se publica** en la web hasta que lo desactives.
@@ -71,7 +71,8 @@ Una sección tiene **dos partes**: el texto que aparece en el menú superior y l
 
 Todo esto se controla desde **Configuración del sitio** en Pages CMS:
 
-- **Marca en cabecera (en mayúsculas)**: Por defecto `Almejanrrols` (se muestra en fuente `Anton` y siempre en mayúsculas).
+- **Marca en cabecera**: Por defecto `Almejanrrols` (texto de la cabecera, en la tipografía del sistema).
+- **Tamaño del texto de cabecera** y **Tamaño del texto de las secciones**: Ajustan el tamaño en píxeles de la marca y del menú.
 - **Título del sitio** y **Descripción del sitio (SEO)**: Título de la pestaña del navegador y descripción para buscadores.
 - **Título de la portada** y **Subtítulo de la portada**: El encabezado principal de la página de inicio.
 - **Texto del pie de página**: Texto pequeño a la izquierda del footer.
@@ -84,10 +85,6 @@ Todo esto se controla desde **Configuración del sitio** en Pages CMS:
 
 ## 5. Tipografías del sitio
 
-El sitio carga automáticamente desde Google Fonts:
+El sitio usa por defecto la **tipografía del sistema** (SF Pro en Apple, Segoe UI en Windows), que ya incluye un ajuste óptico y una legibilidad excelentes. No descarga ninguna fuente externa, por lo que carga más rápido.
 
-- **Anton**: solo para la marca de la cabecera.
-- **Inter**: para la interfaz, el texto y la navegación (incluye varios pesos).
-- **Space Grotesk**: para los títulos de las entradas (se puede cambiar en **Configuración del sitio** → **Tipografía de los títulos de las entradas**).
-
-No hace falta subir archivos de fuente al repositorio: las fuentes se cargan por CSS desde Google Fonts.
+Si quieres un toque distinto, puedes cambiar en **Configuración del sitio** → **Tipografía de los títulos de las entradas** a `Anton`, `Space Grotesk`, `Outfit` o `JetBrains Mono`. En ese caso, la fuente se carga automáticamente desde Google Fonts. El resto de la interfaz (menú, textos, botones) mantiene siempre la fuente del sistema.
