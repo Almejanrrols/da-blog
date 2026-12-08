@@ -12,7 +12,7 @@ cover: /uploads/image (1).webp
 videoUrl: https://www.youtube.com/watch?v=4VKmvorO340
 pubDate: 2026-01-08
 updatedDate: 2026-12-07
-featured: false
+featured: true
 draft: false
 downloads:
   - label: Portable
