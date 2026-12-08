@@ -27,6 +27,7 @@ Esta guía explica cómo administrar todo el contenido de tu sitio web sin tocar
    - **Licencia**: `Gratuito`, `Código Abierto`, `Freemium` o `De pago`.
    - **Tamaño del archivo**, **Desarrollador** y **Sitio web oficial**: Opcionales, aparecen en la tabla de ficha técnica.
    - **Imagen del programa (.webp)**: Obligatorio. Haz clic para subir o elegir una imagen en formato `.webp` (se guardará en `public/uploads/` y aparecerá en la tarjeta del catálogo y en la ficha).
+   - **Video de YouTube**: Obligatorio. Pega la URL normal del video (`youtube.com/watch?v=…` o `youtu.be/…`, también acepta `&t=90s` para empezar en un segundo concreto). Se muestra embebido entre la ficha técnica y los enlaces de descarga y **no se reproduce hasta que el visitante pulsa play**.
    - **Fecha de publicación**: Fecha del post (sirve para ordenar del más reciente al más antiguo).
    - **Destacado en portada**: Si lo activas, el programa aparece primero en el catálogo con la etiqueta `Destacado`.
    - **Borrador (oculto)**: Si lo activas, el archivo se guarda en GitHub pero **no se publica** en la web hasta que lo desactives.

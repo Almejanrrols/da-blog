@@ -14,6 +14,8 @@ const programs = defineCollection({
     developer: z.string().optional(),
     officialUrl: z.string().optional(),
     cover: z.string().optional(),
+    // Obligatorio en Pages CMS; opcional aquí para que las entradas antiguas sin video no rompan el build
+    videoUrl: z.string().optional(),
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
     featured: z.boolean().optional().default(false),
