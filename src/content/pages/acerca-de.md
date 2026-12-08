@@ -16,3 +16,5 @@ Todo el contenido de este sitio se gestiona de forma estática mediante **Pages 
 Los iconos usados en esta página han sido proporcionados por **Tabler Icons**.
 
 Esta página está alojada en **Cloudflare Pages**, con su repositorio en **GitHub**.
+
+Todas las fuentes de letras usadas en esta página se cargan desde **Google Fonts**, entre ellas están: **Anton**, **Inter** y **Space Grotesk**.
