@@ -168,9 +168,10 @@ content:
       - name: entryTitleFont
         label: Tipografía de los títulos de las entradas
         type: select
-        default: "Sistema (Apple SF Pro)"
+        default: "Inter"
         options:
           values:
+            - "Inter"
             - "Sistema (Apple SF Pro)"
             - "Anton"
             - "Space Grotesk"

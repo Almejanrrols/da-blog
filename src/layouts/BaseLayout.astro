@@ -25,26 +25,29 @@ const footerLinks = settings.footerLinks ?? [];
 const brandSize = Number(settings.brandFontSize) || 18;
 const navSize = Number(settings.navFontSize) || 14;
 
-// La tipografía del sistema (SF Pro en Apple, Segoe UI en Windows) es la base.
-// Si se elige otra fuente desde el CMS, se carga solo esa familia.
+// Inter es la tipografía base de todo el sitio y se carga desde Google Fonts.
+// La tipografía de los títulos de las entradas se puede cambiar desde el CMS.
+const interHref =
+  'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap';
+
 const fontMap: Record<string, string> = {
-  'Sistema (Apple SF Pro)': 'var(--font-sans)',
+  'Sistema (Apple SF Pro)':
+    "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', system-ui, sans-serif",
+  Inter: "'Inter', sans-serif",
   Anton: "'Anton', sans-serif",
   'Space Grotesk': "'Space Grotesk', sans-serif",
   Outfit: "'Outfit', sans-serif",
   'JetBrains Mono': "'JetBrains Mono', monospace",
-  Inter: "'Inter', sans-serif",
 };
 
 const entryTitleFont =
-  fontMap[settings.entryTitleFont] ?? fontMap['Sistema (Apple SF Pro)'];
+  fontMap[settings.entryTitleFont] ?? fontMap['Inter'];
 
 const extraFonts: Record<string, string> = {
   Anton: 'Anton',
   'Space Grotesk': 'Space+Grotesk:wght@500;600',
   Outfit: 'Outfit:wght@500;600',
   'JetBrains Mono': 'JetBrains+Mono:wght@500',
-  Inter: 'Inter:wght@400;500;600',
 };
 const pickedFont = extraFonts[settings.entryTitleFont];
 const fontsHref = pickedFont
@@ -57,7 +60,7 @@ const pageAnim = {
   new: {
     name: 'fx-page-in',
     duration: '0.32s',
-    easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)',
+    easing: 'cubic-bezier(0.23, 1, 0.32, 1)',
     fillMode: 'both',
   },
 };
@@ -76,11 +79,12 @@ const pageTransition = { forwards: pageAnim, backwards: pageAnim };
     <meta name="theme-color" content="#000000" />
     <title>{title}</title>
     <link rel="icon" href={settings.favicon || '/favicon.ico'} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href={interHref} />
     {
       fontsHref && (
         <>
-          <link rel="preconnect" href="https://fonts.googleapis.com" />
-          <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
           <link rel="stylesheet" href={fontsHref} media="print" onload="this.media='all'" />
           <noscript><link rel="stylesheet" href={fontsHref} /></noscript>
         </>

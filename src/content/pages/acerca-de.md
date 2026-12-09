@@ -17,4 +17,4 @@ Los iconos usados en esta página han sido proporcionados por **Tabler Icons**.
 
 Esta página está alojada en **Cloudflare Pages**, con su repositorio en **GitHub**.
 
-Todas las fuentes de letras usadas en esta página se cargan desde **Google Fonts**, entre ellas están: **Anton**, **Inter** y **Space Grotesk**.
+La tipografía principal del sitio es **Inter**, cargada desde **Google Fonts**. Los títulos de las entradas pueden usar alternativas como **Anton**, **Space Grotesk**, **Outfit** o **JetBrains Mono**.

@@ -48,7 +48,7 @@ document.addEventListener('click', (event) => {
 
 /* ---------- Aparición de bloques ---------- */
 function setupReveals() {
-  const prose = document.querySelector<HTMLElement>('article.prose');
+  const prose = document.querySelector<HTMLElement>('.prose');
   if (prose) {
     [...prose.children].forEach((child, i) => {
       const el = child as HTMLElement;
@@ -57,6 +57,17 @@ function setupReveals() {
       el.style.setProperty('--d', `${Math.min(i, 8) * 70}ms`);
     });
   }
+
+  // Cabeceras de sección y notas de confianza de la portada: aparecen al
+  // entrar en pantalla, con un pequeño escalonado entre elementos hermanos.
+  document.querySelectorAll<HTMLElement>('.home-section-head').forEach((el) => {
+    el.classList.add('reveal');
+  });
+
+  document.querySelectorAll<HTMLElement>('.home-trust-item').forEach((el, i) => {
+    el.classList.add('reveal');
+    el.style.setProperty('--d', `${Math.min(i, 5) * 80}ms`);
+  });
 
   const reveals = document.querySelectorAll<HTMLElement>('.reveal:not(.is-visible)');
   if (!reveals.length) return;

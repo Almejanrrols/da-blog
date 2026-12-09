@@ -57,7 +57,7 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
         <a
           href={`/programas/${program.id}`}
           class="card"
-          style={`animation-delay: ${Math.min(index * 35, 140)}ms`}
+          style={`animation-delay: ${Math.min(index * 45, 160)}ms`}
           data-category={program.data.category}
           data-search={`${program.data.title} ${program.data.description} ${program.data.category}`.toLowerCase()}
         >
@@ -137,18 +137,21 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
     function playResults() {
       running.forEach((animation) => animation.cancel());
       running = [];
-      if (reduceMotion() || typeof grid.animate !== 'function') return;
+      if (typeof grid.animate !== 'function') return;
 
+      const reduce = reduceMotion();
       const visible = cards.filter((card) => card.style.display !== 'none');
       visible.forEach((card, index) => {
         const animation = card.animate(
-          [
-            { opacity: 0, transform: 'translateY(6px)' },
-            { opacity: 1, transform: 'translateY(0)' },
-          ],
+          reduce
+            ? [{ opacity: 0 }, { opacity: 1 }]
+            : [
+                { opacity: 0, transform: 'translateY(10px)' },
+                { opacity: 1, transform: 'translateY(0)' },
+              ],
           {
-            duration: 200,
-            delay: Math.min(index * 18, 90),
+            duration: reduce ? 180 : 240,
+            delay: Math.min(index * 25, 120),
             easing: easeOut,
             fill: 'backwards',
           }

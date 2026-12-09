@@ -71,7 +71,7 @@ Una sección tiene **dos partes**: el texto que aparece en el menú superior y l
 
 Todo esto se controla desde **Configuración del sitio** en Pages CMS:
 
-- **Marca en cabecera**: Por defecto `Almejanrrols` (texto de la cabecera, en la tipografía del sistema).
+- **Marca en cabecera**: Por defecto `Almejanrrols` (texto de la cabecera, en **Inter**).
 - **Tamaño del texto de cabecera** y **Tamaño del texto de las secciones**: Ajustan el tamaño en píxeles de la marca y del menú.
 - **Título del sitio** y **Descripción del sitio (SEO)**: Título de la pestaña del navegador y descripción para buscadores.
 - **Título de la portada** y **Subtítulo de la portada**: El encabezado principal de la página de inicio.
@@ -85,6 +85,6 @@ Todo esto se controla desde **Configuración del sitio** en Pages CMS:
 
 ## 5. Tipografías del sitio
 
-El sitio usa por defecto la **tipografía del sistema** (SF Pro en Apple, Segoe UI en Windows), que ya incluye un ajuste óptico y una legibilidad excelentes. No descarga ninguna fuente externa, por lo que carga más rápido.
+El sitio usa **Inter** como tipografía principal en toda la interfaz (menú, textos, botones y títulos), cargada desde **Google Fonts** con `display=swap`. Es la opción por defecto y la que mejor equilibra legibilidad y personalidad.
 
-Si quieres un toque distinto, puedes cambiar en **Configuración del sitio** → **Tipografía de los títulos de las entradas** a `Anton`, `Space Grotesk`, `Outfit` o `JetBrains Mono`. En ese caso, la fuente se carga automáticamente desde Google Fonts. El resto de la interfaz (menú, textos, botones) mantiene siempre la fuente del sistema.
+Si quieres un toque distinto solo en los títulos de las entradas, puedes cambiar en **Configuración del sitio** → **Tipografía de los títulos de las entradas** a `Sistema (Apple SF Pro)`, `Anton`, `Space Grotesk`, `Outfit` o `JetBrains Mono`. `Sistema` usa la fuente del dispositivo; el resto se carga automáticamente desde Google Fonts. El resto de la interfaz mantiene siempre **Inter**.

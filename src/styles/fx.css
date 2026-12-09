@@ -1,6 +1,7 @@
 /* ==========================================================================
-   Movimiento y materiales — capa final sobre global.css
-   Solo transform y opacity en animaciones; el resto es respuesta inmediata.
+   Movimiento — capa final sobre global.css
+   Solo transform y opacity en las animaciones; el resto es respuesta inmediata.
+   Con movimiento reducido se conservan los fundidos, sin desplazamientos.
    ========================================================================== */
 
 /* La cabecera se materializa al cargar */
@@ -11,47 +12,63 @@
 @keyframes fx-fade-down {
   from {
     opacity: 0;
-    transform: translateY(-8px);
+    transform: translateY(-10px);
   }
 }
 
-/* Entrada escalonada de la portada: un solo gesto, no una coreografía */
+/* Entradas de contenido */
 @keyframes fx-enter {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(16px);
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .home-hero > * {
-    animation: fx-enter 0.28s var(--ease-out) backwards;
-  }
-
-  .home-hero .home-eyebrow {
-    animation-delay: 0ms;
-  }
-
-  .home-hero h1 {
-    animation-delay: 45ms;
-  }
-
-  .home-hero .home-subtitle {
-    animation-delay: 90ms;
-  }
-
-  .home-hero .home-actions {
-    animation-delay: 135ms;
-  }
-
-  .home-stats {
-    animation: fx-enter 0.3s var(--ease-out) 170ms backwards;
+@keyframes fx-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
   }
 }
 
-/* Las tarjetas entran en cascada; el retardo viene del HTML */
+@keyframes fx-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Portada: un solo gesto escalonado, de arriba abajo */
+.home-hero > * {
+  animation: fx-enter 0.5s var(--ease-out) backwards;
+}
+
+.home-hero .home-eyebrow {
+  animation-delay: 0ms;
+}
+
+.home-hero h1 {
+  animation-delay: 70ms;
+}
+
+.home-hero .home-subtitle {
+  animation-delay: 140ms;
+}
+
+.home-hero .home-actions {
+  animation-delay: 210ms;
+}
+
+.home-stats {
+  animation: fx-enter 0.5s var(--ease-out) 280ms backwards;
+}
+
+/* Ficha destacada y tarjetas */
+.spotlight {
+  animation: fx-enter 0.55s var(--ease-out) 120ms backwards;
+}
+
 .card {
-  animation: fx-card-in 0.36s var(--ease-out) backwards;
+  animation: fx-card-in 0.5s var(--ease-out) backwards;
 }
 
 /* Tras la entrada inicial, el filtrado controla el movimiento por JS */
@@ -59,24 +76,15 @@
   animation: none;
 }
 
-@keyframes fx-card-in {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
+/* Descargas de la ficha, en orden */
+.download-item {
+  animation: fx-enter 0.42s var(--ease-out) backwards;
+  animation-delay: min(calc(var(--i, 0) * 55ms), 330ms);
 }
 
 /* Cuando no hay resultados, el aviso aparece en lugar de teletransportarse */
 .empty-state:not([hidden]) {
-  animation: fx-enter 0.25s var(--ease-out) backwards;
-}
-
-/* Las descargas entran en orden; el retardo llega desde el HTML */
-@media (prefers-reduced-motion: no-preference) {
-  .download-item {
-    animation: fx-enter 0.3s var(--ease-out) backwards;
-    animation-delay: calc(var(--i, 0) * 45ms);
-  }
+  animation: fx-enter 0.35s var(--ease-out) backwards;
 }
 
 /* Las imágenes aparecen con fundido cuando terminan de cargar */
@@ -88,12 +96,12 @@
   background: var(--surface-subtle);
 }
 
-/* Aparición por bloques del texto largo */
+/* Aparición por bloques al hacer scroll (texto, cabeceras, notas) */
 .reveal {
   opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.5s var(--ease-out) var(--d, 0ms),
-    transform 0.5s var(--ease-out) var(--d, 0ms);
+  transform: translateY(16px);
+  transition: opacity 0.55s var(--ease-out) var(--d, 0ms),
+    transform 0.55s var(--ease-out) var(--d, 0ms);
 }
 
 .reveal.is-visible {
@@ -114,7 +122,7 @@
 @keyframes fx-page-in {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(10px);
   }
 }
 
@@ -216,42 +224,41 @@
    Preferencias del sistema
    ========================================================================== */
 
+/* Movimiento reducido: los mismos tiempos y escalonado, solo opacidad. */
 @media (prefers-reduced-motion: reduce) {
-  .site-header,
-  .card,
-  .home-hero > *,
-  .home-stats,
-  .empty-state:not([hidden]) {
-    animation: none;
+  html {
+    scroll-behavior: auto;
   }
 
-  main {
-    animation: none !important;
+  .site-header,
+  .home-hero > *,
+  .home-stats,
+  .spotlight,
+  .card,
+  .download-item,
+  .empty-state:not([hidden]) {
+    animation-name: fx-fade;
   }
 
   .reveal {
-    opacity: 1;
     transform: none;
-    transition: none;
+    transition: opacity 0.4s var(--ease-out) var(--d, 0ms);
   }
 
-  .card,
-  .card-thumb,
-  .spotlight-media img,
   .fx-top,
-  .fx-top-ico .ico,
-  .dl-arrow,
-  .link-arrow span,
-  .spotlight-cta span,
-  .back-link .ico-back {
-    transition: none;
+  .fx-top.is-on {
+    transform: none;
+    transition: opacity 0.25s var(--ease-out), background-color 0.2s var(--ease-out),
+      border-color 0.2s var(--ease-out);
   }
 
+  .fx-top:active,
   .fx-top:hover,
   .fx-top.is-on:hover {
     transform: none;
   }
 
+  /* El feedback de color y opacidad se mantiene; el movimiento, no. */
   .card:hover,
   .card:active,
   .card:hover .card-thumb,
@@ -260,7 +267,8 @@
   .link-arrow:hover span,
   .back-link:hover .ico-back,
   .back-link:active .ico-back,
-  .btn-download:hover .dl-arrow {
+  .btn-download:hover .dl-arrow,
+  .fx-top-ico .ico {
     transform: none;
   }
 
