@@ -126,8 +126,8 @@ const pubDateLabel = data.pubDate.toLocaleDateString('es-ES', { day: 'numeric', 
           <p class="section-note">Enlaces verificados</p>
         </div>
         <div class="download-list">
-          {data.downloads.map((item) => (
-            <div class="download-item">
+          {data.downloads.map((item, index) => (
+            <div class="download-item" style={`--i: ${index}`}>
               <div class="download-info">
                 <strong>{item.label}</strong>
                 <div class="download-meta">

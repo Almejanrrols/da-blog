@@ -15,15 +15,67 @@
   }
 }
 
+/* Entrada escalonada de la portada: un solo gesto, no una coreografía */
+@keyframes fx-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-hero > * {
+    animation: fx-enter 0.28s var(--ease-out) backwards;
+  }
+
+  .home-hero .home-eyebrow {
+    animation-delay: 0ms;
+  }
+
+  .home-hero h1 {
+    animation-delay: 45ms;
+  }
+
+  .home-hero .home-subtitle {
+    animation-delay: 90ms;
+  }
+
+  .home-hero .home-actions {
+    animation-delay: 135ms;
+  }
+
+  .home-stats {
+    animation: fx-enter 0.3s var(--ease-out) 170ms backwards;
+  }
+}
+
 /* Las tarjetas entran en cascada; el retardo viene del HTML */
 .card {
-  animation: fx-card-in 0.5s var(--ease-out) backwards;
+  animation: fx-card-in 0.36s var(--ease-out) backwards;
+}
+
+/* Tras la entrada inicial, el filtrado controla el movimiento por JS */
+.program-grid.is-settled .card {
+  animation: none;
 }
 
 @keyframes fx-card-in {
   from {
     opacity: 0;
     transform: translateY(12px);
+  }
+}
+
+/* Cuando no hay resultados, el aviso aparece en lugar de teletransportarse */
+.empty-state:not([hidden]) {
+  animation: fx-enter 0.25s var(--ease-out) backwards;
+}
+
+/* Las descargas entran en orden; el retardo llega desde el HTML */
+@media (prefers-reduced-motion: no-preference) {
+  .download-item {
+    animation: fx-enter 0.3s var(--ease-out) backwards;
+    animation-delay: calc(var(--i, 0) * 45ms);
   }
 }
 
@@ -36,7 +88,7 @@
   background: var(--surface-subtle);
 }
 
-/* Aparición por bloques (texto, fichas, descargas) */
+/* Aparición por bloques del texto largo */
 .reveal {
   opacity: 0;
   transform: translateY(10px);
@@ -107,6 +159,12 @@
   border-color: rgba(255, 255, 255, 0.22);
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .fx-top.is-on:hover {
+    transform: translateY(-2px);
+  }
+}
+
 .fx-top:active {
   transform: scale(0.94);
 }
@@ -160,8 +218,15 @@
 
 @media (prefers-reduced-motion: reduce) {
   .site-header,
-  .card {
+  .card,
+  .home-hero > *,
+  .home-stats,
+  .empty-state:not([hidden]) {
     animation: none;
+  }
+
+  main {
+    animation: none !important;
   }
 
   .reveal {
@@ -177,12 +242,33 @@
   .fx-top-ico .ico,
   .dl-arrow,
   .link-arrow span,
-  .spotlight-cta span {
+  .spotlight-cta span,
+  .back-link .ico-back {
     transition: none;
   }
 
-  .fx-top:hover {
+  .fx-top:hover,
+  .fx-top.is-on:hover {
     transform: none;
+  }
+
+  .card:hover,
+  .card:active,
+  .card:hover .card-thumb,
+  .spotlight:hover .spotlight-media img,
+  .spotlight:hover .spotlight-cta span,
+  .link-arrow:hover span,
+  .back-link:hover .ico-back,
+  .back-link:active .ico-back,
+  .btn-download:hover .dl-arrow {
+    transform: none;
+  }
+
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0.001s !important;
+    animation-delay: 0s !important;
   }
 }
 

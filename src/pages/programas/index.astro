@@ -57,7 +57,7 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
         <a
           href={`/programas/${program.id}`}
           class="card"
-          style={`animation-delay: ${Math.min(index * 45, 300)}ms`}
+          style={`animation-delay: ${Math.min(index * 35, 140)}ms`}
           data-category={program.data.category}
           data-search={`${program.data.title} ${program.data.description} ${program.data.category}`.toLowerCase()}
         >
@@ -110,18 +110,54 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
 
 <script>
   document.addEventListener('astro:page-load', () => {
-    const pills = document.querySelectorAll('#category-filters .pill');
+    const grid = document.getElementById('program-grid');
+    const pills = Array.from(document.querySelectorAll<HTMLElement>('#category-filters .pill'));
     const searchInput = document.getElementById('search-input') as HTMLInputElement | null;
-    const cards = document.querySelectorAll('#program-grid .card') as NodeListOf<HTMLElement>;
+    const cards = Array.from(
+      document.querySelectorAll<HTMLElement>('#program-grid .card')
+    );
     const resultsCount = document.getElementById('results-count');
     const emptyState = document.getElementById('empty-state');
     const resetBtn = document.getElementById('reset-filters');
 
-    if (!cards.length) return;
+    if (!grid || !cards.length) return;
 
+    const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const easeOut =
+      getComputedStyle(document.documentElement).getPropertyValue('--ease-out').trim() ||
+      'cubic-bezier(0.22, 0.61, 0.36, 1)';
     let activeCategory = 'all';
+    let running: Animation[] = [];
 
-    function applyFilters() {
+    // La entrada inicial la hace el CSS. Después, el filtrado toma el control
+    // para que las tarjetas no repitan un escalonado largo en cada clic.
+    const settle = () => grid.classList.add('is-settled');
+    const settleTimer = window.setTimeout(settle, 900);
+
+    function playResults() {
+      running.forEach((animation) => animation.cancel());
+      running = [];
+      if (reduceMotion() || typeof grid.animate !== 'function') return;
+
+      const visible = cards.filter((card) => card.style.display !== 'none');
+      visible.forEach((card, index) => {
+        const animation = card.animate(
+          [
+            { opacity: 0, transform: 'translateY(6px)' },
+            { opacity: 1, transform: 'translateY(0)' },
+          ],
+          {
+            duration: 200,
+            delay: Math.min(index * 18, 90),
+            easing: easeOut,
+            fill: 'backwards',
+          }
+        );
+        running.push(animation);
+      });
+    }
+
+    function applyFilters(animate = false) {
       const query = (searchInput?.value ?? '').trim().toLowerCase();
       let visible = 0;
 
@@ -141,26 +177,35 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
       if (emptyState) {
         emptyState.hidden = visible > 0;
       }
+      if (animate) playResults();
     }
 
     pills.forEach((pill) => {
       pill.addEventListener('click', () => {
         pills.forEach((p) => p.classList.remove('active'));
         pill.classList.add('active');
-        activeCategory = (pill as HTMLElement).dataset.category ?? 'all';
-        applyFilters();
+        activeCategory = pill.dataset.category ?? 'all';
+        window.clearTimeout(settleTimer);
+        settle();
+        applyFilters(true);
       });
     });
 
-    searchInput?.addEventListener('input', applyFilters);
+    searchInput?.addEventListener('input', () => {
+      window.clearTimeout(settleTimer);
+      settle();
+      applyFilters(false);
+    });
 
     resetBtn?.addEventListener('click', () => {
       activeCategory = 'all';
       if (searchInput) searchInput.value = '';
       pills.forEach((p) => {
-        p.classList.toggle('active', (p as HTMLElement).dataset.category === 'all');
+        p.classList.toggle('active', p.dataset.category === 'all');
       });
-      applyFilters();
+      window.clearTimeout(settleTimer);
+      settle();
+      applyFilters(true);
     });
   });
 </script>

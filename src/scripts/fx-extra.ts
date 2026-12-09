@@ -48,10 +48,6 @@ document.addEventListener('click', (event) => {
 
 /* ---------- Aparición de bloques ---------- */
 function setupReveals() {
-  document.querySelectorAll<HTMLElement>('.download-item').forEach((el, i) => {
-    el.style.setProperty('--i', String(i));
-  });
-
   const prose = document.querySelector<HTMLElement>('article.prose');
   if (prose) {
     [...prose.children].forEach((child, i) => {
