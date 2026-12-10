@@ -87,37 +87,22 @@ const pubDateLabel = data.pubDate.toLocaleDateString('es-ES', { day: 'numeric', 
       <aside class="meta-panel" aria-label="Datos del programa">
         <p class="meta-panel-title">Información</p>
         <dl class="meta-list">
-          <div class="meta-row">
+          <div class="meta-tile">
             <dt>Versión</dt>
             <dd>{data.version}</dd>
           </div>
-          {data.fileSize && (
-            <div class="meta-row">
-              <dt>Tamaño</dt>
-              <dd>{data.fileSize}</dd>
-            </div>
-          )}
-          {data.developer && (
-            <div class="meta-row">
-              <dt>Desarrollador</dt>
-              <dd>{data.developer}</dd>
-            </div>
-          )}
-          <div class="meta-row">
+          <div class="meta-tile">
+            <dt>Tamaño</dt>
+            <dd>{data.fileSize ?? '—'}</dd>
+          </div>
+          <div class="meta-tile">
+            <dt>Desarrollador</dt>
+            <dd>{data.developer ?? '—'}</dd>
+          </div>
+          <div class="meta-tile">
             <dt>Publicado</dt>
             <dd>{pubDateLabel}</dd>
           </div>
-          {data.officialUrl && (
-            <div class="meta-row">
-              <dt>Sitio oficial</dt>
-              <dd>
-                <a href={data.officialUrl} target="_blank" rel="noopener noreferrer">
-                  Visitar web
-                  <Icon name="external-link" class="ico-ext" />
-                </a>
-              </dd>
-            </div>
-          )}
         </dl>
       </aside>
     </section>
