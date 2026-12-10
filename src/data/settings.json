@@ -1,8 +1,8 @@
 {
   "brandName": "Almejanrrols",
   "brandFontSize": 18,
+  "brandFont": "Inter",
   "navFontSize": 14,
-  "pageTitleFont": "Inter",
   "entryTitleFont": "Inter",
   "favicon": "/uploads/favicon.ico",
   "siteTitle": "Almejanrrols",

@@ -139,9 +139,10 @@ html {
 }
 
 .brand {
+  font-family: var(--brand-font, inherit);
   font-size: var(--brand-size, 18px);
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-weight: var(--brand-weight, 600);
+  letter-spacing: var(--brand-tracking, -0.02em);
   line-height: 1;
   color: var(--text);
   transition: opacity 0.2s var(--ease-out);
@@ -270,11 +271,10 @@ main {
 .home-hero h1 {
   max-width: 18ch;
   margin: 0 auto;
-  font-family: var(--page-title-font, inherit);
   font-size: clamp(2.5rem, 6.4vw, 4.5rem);
-  font-weight: var(--page-title-weight, 600);
-  letter-spacing: var(--page-title-tracking, -0.04em);
-  line-height: var(--page-title-leading, 1.03);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.03;
   color: var(--text);
   text-wrap: balance;
 }
@@ -646,11 +646,10 @@ main {
 .page-intro h1,
 .page-title {
   margin: 0 0 0.625rem;
-  font-family: var(--page-title-font, inherit);
   font-size: clamp(2.25rem, 5.2vw, 3.5rem);
-  font-weight: var(--page-title-weight, 600);
-  letter-spacing: var(--page-title-tracking, -0.04em);
-  line-height: var(--page-title-leading, 1.04);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.04;
   color: var(--text);
 }
 

@@ -71,8 +71,9 @@ Una sección tiene **dos partes**: el texto que aparece en el menú superior y l
 
 Todo esto se controla desde **Configuración del sitio** en Pages CMS:
 
-- **Marca en cabecera**: Por defecto `Almejanrrols` (texto de la cabecera, en **Inter**).
+- **Marca en cabecera**: Por defecto `Almejanrrols` (texto de la cabecera).
 - **Tamaño del texto de cabecera** y **Tamaño del texto de las secciones**: Ajustan el tamaño en píxeles de la marca y del menú.
+- **Tipografía del título de la cabecera**: Elige entre `Inter` (limpia y neutra) y `Anton` (titular condensado con más impacto). La fuente se carga automáticamente desde Google Fonts.
 - **Título del sitio** y **Descripción del sitio (SEO)**: Título de la pestaña del navegador y descripción para buscadores.
 - **Título de la portada** y **Subtítulo de la portada**: El encabezado principal de la página de inicio.
 - **Texto del pie de página**: Texto pequeño a la izquierda del footer.
@@ -87,7 +88,7 @@ Todo esto se controla desde **Configuración del sitio** en Pages CMS:
 
 El sitio usa **Inter** como tipografía principal en toda la interfaz (menú, textos, botones y títulos), cargada desde **Google Fonts** con `display=swap`. Es la opción por defecto y la que mejor equilibra legibilidad y personalidad.
 
-El **título de la página** (el encabezado grande de la portada, del catálogo y de cada página de contenido) se puede cambiar en **Configuración del sitio** → **Tipografía del título de la página** entre:
+El **título de la cabecera** (el nombre de la marca, arriba a la izquierda) se puede cambiar en **Configuración del sitio** → **Tipografía del título de la cabecera** entre:
 
 - **Inter**: limpia y neutra, la opción por defecto.
 - **Anton**: titular condensado, con más impacto visual.
