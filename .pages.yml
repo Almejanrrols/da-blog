@@ -165,6 +165,15 @@ content:
         label: Tamaño del texto de las secciones (px)
         type: number
         default: 14
+      - name: pageTitleFont
+        label: Tipografía del título de la página
+        type: select
+        default: "Inter"
+        description: "Inter es limpia y neutra; Anton es un titular condensado de cartel."
+        options:
+          values:
+            - "Inter"
+            - "Anton"
       - name: entryTitleFont
         label: Tipografía de los títulos de las entradas
         type: select

@@ -87,6 +87,13 @@ Todo esto se controla desde **Configuración del sitio** en Pages CMS:
 
 El sitio usa **Inter** como tipografía principal en toda la interfaz (menú, textos, botones y títulos), cargada desde **Google Fonts** con `display=swap`. Es la opción por defecto y la que mejor equilibra legibilidad y personalidad.
 
+El **título de la página** (el encabezado grande de la portada, del catálogo y de cada página de contenido) se puede cambiar en **Configuración del sitio** → **Tipografía del título de la página** entre:
+
+- **Inter**: limpia y neutra, la opción por defecto.
+- **Anton**: titular condensado, con más impacto visual.
+
+La fuente elegida se carga automáticamente desde Google Fonts.
+
 Si quieres un toque distinto solo en los títulos de las entradas, puedes cambiar en **Configuración del sitio** → **Tipografía de los títulos de las entradas** a `Sistema (Apple SF Pro)`, `Anton`, `Space Grotesk`, `Outfit` o `JetBrains Mono`. `Sistema` usa la fuente del dispositivo; el resto se carga automáticamente desde Google Fonts. El resto de la interfaz mantiene siempre **Inter**.
 
 ## 6. Iconografía

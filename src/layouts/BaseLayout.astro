@@ -26,7 +26,7 @@ const brandSize = Number(settings.brandFontSize) || 18;
 const navSize = Number(settings.navFontSize) || 14;
 
 // Inter es la tipografía base de todo el sitio y se carga desde Google Fonts.
-// La tipografía de los títulos de las entradas se puede cambiar desde el CMS.
+// El CMS puede cambiar la tipografía del título de la página y de las entradas.
 const interHref =
   'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap';
 
@@ -43,15 +43,35 @@ const fontMap: Record<string, string> = {
 const entryTitleFont =
   fontMap[settings.entryTitleFont] ?? fontMap['Inter'];
 
+// Tipografía de los títulos de página (portada, índices y páginas de contenido).
+// Solo Inter y Anton, para mantener una decisión editorial acotada desde el CMS.
+const pageTitleFontMap: Record<string, string> = {
+  Inter: "'Inter', sans-serif",
+  Anton: "'Anton', sans-serif",
+};
+
+const pageTitleFont =
+  pageTitleFontMap[settings.pageTitleFont] ?? pageTitleFontMap['Inter'];
+const pageTitleIsDisplay = settings.pageTitleFont === 'Anton';
+const pageTitleWeight = pageTitleIsDisplay ? 400 : 600;
+const pageTitleTracking = pageTitleIsDisplay ? '0.005em' : '-0.04em';
+const pageTitleLeading = pageTitleIsDisplay ? 1.08 : 1.04;
+
 const extraFonts: Record<string, string> = {
   Anton: 'Anton',
   'Space Grotesk': 'Space+Grotesk:wght@500;600',
   Outfit: 'Outfit:wght@500;600',
   'JetBrains Mono': 'JetBrains+Mono:wght@500',
 };
-const pickedFont = extraFonts[settings.entryTitleFont];
-const fontsHref = pickedFont
-  ? `https://fonts.googleapis.com/css2?family=${pickedFont}&display=swap`
+const fontRequests = new Set(
+  [settings.entryTitleFont, settings.pageTitleFont]
+    .map((font) => extraFonts[font])
+    .filter((font): font is string => Boolean(font))
+);
+const fontsHref = fontRequests.size
+  ? `https://fonts.googleapis.com/css2?${Array.from(fontRequests)
+      .map((font) => `family=${font}`)
+      .join('&')}&display=swap`
   : null;
 
 // Transición de página sobria: fundido breve y un desplazamiento mínimo.
@@ -70,7 +90,7 @@ const pageTransition = { forwards: pageAnim, backwards: pageAnim };
 <!doctype html>
 <html
   lang="es"
-  style={`--brand-size: ${brandSize}px; --nav-size: ${navSize}px; --entry-title-font: ${entryTitleFont};`}
+  style={`--brand-size: ${brandSize}px; --nav-size: ${navSize}px; --entry-title-font: ${entryTitleFont}; --page-title-font: ${pageTitleFont}; --page-title-weight: ${pageTitleWeight}; --page-title-tracking: ${pageTitleTracking}; --page-title-leading: ${pageTitleLeading};`}
 >
   <head>
     <meta charset="UTF-8" />
