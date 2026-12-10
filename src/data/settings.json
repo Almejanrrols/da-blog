@@ -1,8 +1,8 @@
 {
   "brandName": "Almejanrrols",
   "brandFontSize": 18,
-  "brandFont": "Inter",
-  "brandUppercase": false,
+  "brandFont": "Anton",
+  "brandUppercase": true,
   "navFontSize": 14,
   "entryTitleFont": "Inter",
   "favicon": "/uploads/favicon.ico",
