@@ -170,6 +170,11 @@ content:
           values:
             - "Inter"
             - "Anton"
+      - name: brandUppercase
+        label: Título de la cabecera en MAYÚSCULAS
+        type: boolean
+        default: false
+        description: "Actívalo para mostrar la marca completamente en mayúsculas."
       - name: navFontSize
         label: Tamaño del texto de las secciones (px)
         type: number

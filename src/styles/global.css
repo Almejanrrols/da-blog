@@ -143,6 +143,7 @@ html {
   font-size: var(--brand-size, 18px);
   font-weight: var(--brand-weight, 600);
   letter-spacing: var(--brand-tracking, -0.02em);
+  text-transform: var(--brand-transform, none);
   line-height: 1;
   color: var(--text);
   transition: opacity 0.2s var(--ease-out);

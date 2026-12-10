@@ -74,6 +74,7 @@ Todo esto se controla desde **Configuración del sitio** en Pages CMS:
 - **Marca en cabecera**: Por defecto `Almejanrrols` (texto de la cabecera).
 - **Tamaño del texto de cabecera** y **Tamaño del texto de las secciones**: Ajustan el tamaño en píxeles de la marca y del menú.
 - **Tipografía del título de la cabecera**: Elige entre `Inter` (limpia y neutra) y `Anton` (titular condensado con más impacto). La fuente se carga automáticamente desde Google Fonts.
+- **Título de la cabecera en MAYÚSCULAS**: Actívalo para mostrar la marca completamente en mayúsculas, o desactívalo para respetar las minúsculas tal como la escribes.
 - **Título del sitio** y **Descripción del sitio (SEO)**: Título de la pestaña del navegador y descripción para buscadores.
 - **Título de la portada** y **Subtítulo de la portada**: El encabezado principal de la página de inicio.
 - **Texto del pie de página**: Texto pequeño a la izquierda del footer.
@@ -93,7 +94,7 @@ El **título de la cabecera** (el nombre de la marca, arriba a la izquierda) se 
 - **Inter**: limpia y neutra, la opción por defecto.
 - **Anton**: titular condensado, con más impacto visual.
 
-La fuente elegida se carga automáticamente desde Google Fonts.
+La fuente elegida se carga automáticamente desde Google Fonts. Además, con **Título de la cabecera en MAYÚSCULAS** puedes alternar entre mostrar la marca en mayúsculas o tal como la escribes; el espaciado entre letras se ajusta automáticamente para cada caso.
 
 Si quieres un toque distinto solo en los títulos de las entradas, puedes cambiar en **Configuración del sitio** → **Tipografía de los títulos de las entradas** a `Sistema (Apple SF Pro)`, `Anton`, `Space Grotesk`, `Outfit` o `JetBrains Mono`. `Sistema` usa la fuente del dispositivo; el resto se carga automáticamente desde Google Fonts. El resto de la interfaz mantiene siempre **Inter**.
 

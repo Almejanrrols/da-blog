@@ -2,6 +2,7 @@
   "brandName": "Almejanrrols",
   "brandFontSize": 18,
   "brandFont": "Inter",
+  "brandUppercase": false,
   "navFontSize": 14,
   "entryTitleFont": "Inter",
   "favicon": "/uploads/favicon.ico",

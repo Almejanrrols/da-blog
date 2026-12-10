@@ -52,8 +52,16 @@ const brandFontMap: Record<string, string> = {
 
 const brandFont = brandFontMap[settings.brandFont] ?? brandFontMap['Inter'];
 const brandIsDisplay = settings.brandFont === 'Anton';
+const brandUppercase = settings.brandUppercase === true;
 const brandWeight = brandIsDisplay ? 400 : 600;
-const brandTracking = brandIsDisplay ? '0.01em' : '-0.02em';
+const brandTransform = brandUppercase ? 'uppercase' : 'none';
+const brandTracking = brandUppercase
+  ? brandIsDisplay
+    ? '0.02em'
+    : '0.06em'
+  : brandIsDisplay
+    ? '0.01em'
+    : '-0.02em';
 
 const extraFonts: Record<string, string> = {
   Anton: 'Anton',
@@ -88,7 +96,7 @@ const pageTransition = { forwards: pageAnim, backwards: pageAnim };
 <!doctype html>
 <html
   lang="es"
-  style={`--brand-size: ${brandSize}px; --brand-font: ${brandFont}; --brand-weight: ${brandWeight}; --brand-tracking: ${brandTracking}; --nav-size: ${navSize}px; --entry-title-font: ${entryTitleFont};`}
+  style={`--brand-size: ${brandSize}px; --brand-font: ${brandFont}; --brand-weight: ${brandWeight}; --brand-tracking: ${brandTracking}; --brand-transform: ${brandTransform}; --nav-size: ${navSize}px; --entry-title-font: ${entryTitleFont};`}
 >
   <head>
     <meta charset="UTF-8" />
