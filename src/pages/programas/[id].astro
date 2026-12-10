@@ -52,7 +52,7 @@ const pubDateLabel = data.pubDate.toLocaleDateString('es-ES', { day: 'numeric', 
   title={`${data.title} v${data.version} — ${settings.siteTitle}`}
   description={data.description}
 >
-  <a href="/programas" class="back-link"><Icon name="back" class="ico-back" /><span>Programas</span></a>
+  <a href="/programas" class="back-link"><Icon name="chevron-left" class="ico-back" /><span>Programas</span></a>
 
   <article class="program-article">
     <header class="program-header">
@@ -111,7 +111,10 @@ const pubDateLabel = data.pubDate.toLocaleDateString('es-ES', { day: 'numeric', 
             <div class="meta-row">
               <dt>Sitio oficial</dt>
               <dd>
-                <a href={data.officialUrl} target="_blank" rel="noopener noreferrer">Visitar web</a>
+                <a href={data.officialUrl} target="_blank" rel="noopener noreferrer">
+                  Visitar web
+                  <Icon name="external-link" class="ico-ext" />
+                </a>
               </dd>
             </div>
           )}

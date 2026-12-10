@@ -20,7 +20,7 @@ const { Content } = await render(page);
   title={`${page.data.title} — ${settings.siteTitle}`}
   description={page.data.description ?? settings.siteDescription}
 >
-  <a href="/" class="back-link"><Icon name="back" class="ico-back" /><span>Atrás</span></a>
+  <a href="/" class="back-link"><Icon name="chevron-left" class="ico-back" /><span>Atrás</span></a>
   <article class="prose page-prose">
     <h1 class="page-title">{page.data.title}</h1>
     <Content />

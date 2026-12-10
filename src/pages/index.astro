@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
 import settings from '../data/settings.json';
 
 const allPrograms = await getCollection('programs', ({ data }) => !data.draft);
@@ -35,7 +36,7 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
     <p class="home-subtitle">{settings.heroSubtitle}</p>
     <div class="home-actions">
       <a href="/programas" class="btn-primary">Ver programas</a>
-      <a href="/acerca-de" class="link-arrow">Cómo funciona <span aria-hidden="true">→</span></a>
+      <a href="/acerca-de" class="link-arrow">Cómo funciona <Icon name="arrow-right" class="ico-arrow" /></a>
     </div>
   </section>
 
@@ -60,7 +61,7 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
         <p class="home-section-kicker">Lo más reciente</p>
         <h2 id="recientes-title" class="home-section-title">Agregados recientemente</h2>
       </div>
-      <a href="/programas" class="home-section-link">Ver todo el catálogo</a>
+      <a href="/programas" class="home-section-link">Ver todo el catálogo <Icon name="arrow-right" class="ico-arrow" /></a>
     </div>
 
     {
@@ -88,7 +89,7 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
               {spotlight.data.title}
             </h3>
             <p class="spotlight-desc">{spotlight.data.description}</p>
-            <span class="spotlight-cta">Ver programa <span aria-hidden="true">→</span></span>
+            <span class="spotlight-cta">Ver programa <Icon name="arrow-right" class="ico-arrow" /></span>
           </div>
         </a>
       )

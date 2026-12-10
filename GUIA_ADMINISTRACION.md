@@ -88,3 +88,12 @@ Todo esto se controla desde **Configuración del sitio** en Pages CMS:
 El sitio usa **Inter** como tipografía principal en toda la interfaz (menú, textos, botones y títulos), cargada desde **Google Fonts** con `display=swap`. Es la opción por defecto y la que mejor equilibra legibilidad y personalidad.
 
 Si quieres un toque distinto solo en los títulos de las entradas, puedes cambiar en **Configuración del sitio** → **Tipografía de los títulos de las entradas** a `Sistema (Apple SF Pro)`, `Anton`, `Space Grotesk`, `Outfit` o `JetBrains Mono`. `Sistema` usa la fuente del dispositivo; el resto se carga automáticamente desde Google Fonts. El resto de la interfaz mantiene siempre **Inter**.
+
+## 6. Iconografía
+
+Todos los iconos de la interfaz son de **Tabler Icons** (licencia MIT) y se guardan como SVG en `public/icons/`. Se muestran con `src/components/Icon.astro` mediante una máscara CSS: heredan el color del texto y se ajustan por contexto con las clases `.ico-*`.
+
+- Trazo uniforme de 1,5 px sobre un lienzo de 24 × 24.
+- Iconos de contorno para la interfaz. Los estados seleccionados se resuelven con superficie y color, no con iconos rellenos.
+- No se añaden otras librerías ni se usan emojis como iconos.
+- El aviso de licencia de Tabler se conserva en `public/icons/LICENSE`.

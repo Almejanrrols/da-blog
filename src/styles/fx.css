@@ -211,8 +211,8 @@
 }
 
 .fx-top-ico .ico {
-  width: 16px;
-  height: 16px;
+  width: var(--icon-md);
+  height: var(--icon-md);
   transition: transform 0.25s var(--ease-out);
 }
 
@@ -263,8 +263,10 @@
   .card:active,
   .card:hover .card-thumb,
   .spotlight:hover .spotlight-media img,
-  .spotlight:hover .spotlight-cta span,
-  .link-arrow:hover span,
+  .spotlight:hover .spotlight-cta .ico-arrow,
+  .link-arrow:hover .ico-arrow,
+  .home-section-link:hover .ico-arrow,
+  .meta-row dd a:hover .ico-ext,
   .back-link:hover .ico-back,
   .back-link:active .ico-back,
   .btn-download:hover .dl-arrow,

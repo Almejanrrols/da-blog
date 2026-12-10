@@ -13,7 +13,7 @@ Cada programa está documentado:
 
 Todo el contenido de este sitio se gestiona de forma estática mediante **Pages CMS** y se compila con **Astro**.
 
-Los iconos usados en esta página han sido proporcionados por **Tabler Icons**.
+Los iconos usados en esta página han sido proporcionados por **Tabler Icons**, bajo licencia MIT.
 
 Esta página está alojada en **Cloudflare Pages**, con su repositorio en **GitHub**.
 

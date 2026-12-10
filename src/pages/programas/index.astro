@@ -44,6 +44,15 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
         placeholder="Buscar programa"
         aria-label="Buscar programa"
       />
+      <button
+        type="button"
+        class="search-clear"
+        id="search-clear"
+        aria-label="Borrar búsqueda"
+        hidden
+      >
+        <Icon name="x" />
+      </button>
     </div>
   </section>
 
@@ -100,7 +109,7 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
   </section>
 
   <div class="empty-state" id="empty-state" hidden>
-    <Icon name="search" class="ico-xl" />
+    <Icon name="search-off" class="ico-xl" />
     <p>No hay programas que coincidan con tu búsqueda.</p>
     <button class="pill active" type="button" id="reset-filters">
       Ver todos los programas
@@ -119,15 +128,21 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
     const resultsCount = document.getElementById('results-count');
     const emptyState = document.getElementById('empty-state');
     const resetBtn = document.getElementById('reset-filters');
+    const clearBtn = document.getElementById('search-clear') as HTMLButtonElement | null;
 
     if (!grid || !cards.length) return;
 
     const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
     const easeOut =
       getComputedStyle(document.documentElement).getPropertyValue('--ease-out').trim() ||
-      'cubic-bezier(0.22, 0.61, 0.36, 1)';
+      'cubic-bezier(0.23, 1, 0.32, 1)';
     let activeCategory = 'all';
     let running: Animation[] = [];
+
+    const syncClear = () => {
+      if (clearBtn) clearBtn.hidden = !(searchInput?.value.length);
+    };
+    syncClear();
 
     // La entrada inicial la hace el CSS. Después, el filtrado toma el control
     // para que las tarjetas no repitan un escalonado largo en cada clic.
@@ -198,11 +213,23 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
       window.clearTimeout(settleTimer);
       settle();
       applyFilters(false);
+      syncClear();
+    });
+
+    clearBtn?.addEventListener('click', () => {
+      if (!searchInput) return;
+      searchInput.value = '';
+      searchInput.focus();
+      syncClear();
+      window.clearTimeout(settleTimer);
+      settle();
+      applyFilters(true);
     });
 
     resetBtn?.addEventListener('click', () => {
       activeCategory = 'all';
       if (searchInput) searchInput.value = '';
+      syncClear();
       pills.forEach((p) => {
         p.classList.toggle('active', p.dataset.category === 'all');
       });
