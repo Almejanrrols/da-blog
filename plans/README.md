@@ -8,19 +8,33 @@ cada uno incluye el código actual, el estado final exacto y la comprobación.
 | 001 | Filtrar sin reiniciar la entrada de las tarjetas | HIGH | Frecuencia / Interrumpibilidad | TODO |
 | 002 | La cabecera se materializa solo al cargar el documento | MEDIUM | Cohesión | TODO |
 | 003 | Transición de página con una sola curva y fundido reducido | MEDIUM | Easing / Accesibilidad | TODO |
+| 004 | Las portadas compartidas aterrizan sin popping | HIGH | Física / Cohesión | DONE |
+
+> **004 ya está aplicado** en el árbol de trabajo. El `npm run build` y el
+> feel-check quedan pendientes: este entorno no tiene Node instalado.
 
 ## Orden recomendado
 
-1. **001** — es el cambio más visible y el que más veces se percibe.
-2. **002** — arregla una repetición en cada navegación.
-3. **003** — pule el cruce entre páginas y el modo de movimiento reducido.
+1. **004** — es el popping que se ve en cada navegación con portada.
+2. **001** — es el cambio más visible después: el filtrado no reinicia la entrada.
+3. **002** — arregla una repetición en cada navegación.
+4. **003** — pule el cruce entre páginas y el modo de movimiento reducido.
 
 ## Dependencias
 
-Ninguna: los tres planes tocan archivos distintos (001 → `programas/index.astro`,
-002 → `fx.css` + `BaseLayout.astro` + `fx-extra.ts`, 003 → `BaseLayout.astro` +
-`fx.css`). 002 y 003 comparten `fx.css` y `BaseLayout.astro` en zonas separadas;
-se pueden aplicar en cualquier orden.
+001 toca solo `programas/index.astro`. 002, 003 y 004 comparten `fx.css`, y
+002/003/004 tocan `BaseLayout.astro` o `fx-extra.ts` en zonas separadas; se
+pueden aplicar en cualquier orden con una excepción: **004 debe aplicarse antes
+que 003**. 003 copia el comentario de `pageAnim` que habla de un desplazamiento
+mínimo y 004 lo sustituye por uno de solo fundido; si 003 va después, vuelve a
+dejar el comentario antiguo. 003 no cambia el keyframe `fx-page-in`, así que no
+reintroduce el `translateY` que 004 retira.
+
+Detalle importante: **004 sustituye la expectativa de 003** de que la página
+nueva entra con un desplazamiento de 10 px. El morph de las portadas necesita
+que el marco de destino esté quieto; 004 deja `fx-page-in` con opacidad sola.
+Al aplicar 003 después de 004, el keyframe ya no tendrá `translateY(10px)`: no
+lo repongas (003 pide no tocarlo, no recrearlo).
 
 ## Fuera del alcance
 

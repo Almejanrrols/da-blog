@@ -80,7 +80,8 @@ const fontsHref = fontRequests.size
       .join('&')}&display=swap`
   : null;
 
-// Transición de página sobria: fundido breve y un desplazamiento mínimo.
+// Transición de página sobria: solo fundido. El desplazamiento movía el marco
+// de destino por separado de la portada compartida.
 const pageAnim = {
   old: { name: 'fx-page-out', duration: '0.16s', easing: 'ease-out', fillMode: 'both' },
   new: {

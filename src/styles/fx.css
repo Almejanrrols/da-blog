@@ -87,6 +87,17 @@
   animation: fx-enter 0.35s var(--ease-out) backwards;
 }
 
+/* Las páginas que llegan por el router no repiten la entrada escalonada: la
+   captura del estado nuevo debe ser la definitiva y el cruce de vistas ya
+   hace de entrada. Al recargar (F5) la clase no existe y todo anima. */
+html.is-navigated .home-hero > *,
+html.is-navigated .home-stats,
+html.is-navigated .spotlight,
+html.is-navigated .card,
+html.is-navigated .download-item {
+  animation: none;
+}
+
 /* Las imágenes aparecen con fundido cuando terminan de cargar */
 .fx-wait {
   opacity: 0;
@@ -122,8 +133,64 @@
 @keyframes fx-page-in {
   from {
     opacity: 0;
-    transform: translateY(10px);
   }
+}
+
+/* Portadas compartidas: la captura es el marco recortado, así que el morph
+   conserva esquinas y borde. El origen se queda opaco debajo; el destino, que
+   trae el encuadre final, entra al final, cuando el morph ya casi no se mueve.
+   `mix-blend-mode: normal` desactiva el plus-lighter del navegador: el destino
+   se funde sobre el origen opaco sin sumar brillo ni dejar ver el fondo. */
+@keyframes fx-cover-in {
+  0%,
+  60% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+::view-transition-group(*.program-cover) {
+  animation-duration: 0.32s;
+  animation-timing-function: var(--ease-out);
+}
+
+::view-transition-old(*.program-cover),
+::view-transition-new(*.program-cover) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(*.program-cover) {
+  animation: none;
+  opacity: 1;
+}
+
+::view-transition-new(*.program-cover) {
+  animation: fx-cover-in 0.32s var(--ease-out) both;
+}
+
+/* Portada sin pareja: no hay morph que esperar, así que entra o sale con el
+   resto de la página en lugar de quedarse invisible hasta el último tramo. */
+::view-transition-old(*.program-cover):only-child {
+  animation: fx-page-out 0.16s var(--ease-out) both;
+}
+
+::view-transition-new(*.program-cover):only-child {
+  animation: fx-fade 0.32s var(--ease-out) both;
+}
+
+/* Antes de capturar el origen, el zoom de hover se neutraliza: si no, la
+   captura sale ampliada y la de destino no, y el encuadre cambia en el aire.
+   Solo se congela la imagen, no la elevación de la tarjeta. */
+html.is-navigating .card:hover .card-thumb,
+html.is-navigating .spotlight:hover .spotlight-media img {
+  transform: none;
+  transition: none;
 }
 
 /* ==========================================================================

@@ -71,7 +71,10 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
           data-search={`${program.data.title} ${program.data.description} ${program.data.category}`.toLowerCase()}
         >
           {program.data.cover && (
-            <div class="card-thumb-wrap">
+            <div
+              class="card-thumb-wrap"
+              style={`view-transition-name: program-cover-${program.id}`}
+            >
               <img
                 src={program.data.cover}
                 alt={program.data.title}
@@ -80,7 +83,6 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
                 decoding="async"
                 width="640"
                 height="360"
-                transition:name={`program-cover-${program.id}`}
               />
             </div>
           )}

@@ -445,6 +445,7 @@ main {
   position: relative;
   min-height: 100%;
   overflow: hidden;
+  border-radius: calc(22px - 1px) 0 0 calc(22px - 1px);
   background: var(--surface-subtle);
 }
 
@@ -552,6 +553,7 @@ main {
   position: relative;
   aspect-ratio: 16 / 9;
   overflow: hidden;
+  border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
   background: var(--surface-subtle);
 }
 
@@ -924,6 +926,14 @@ main {
   height: 100%;
   object-fit: cover;
   transition: opacity 0.4s var(--ease-out);
+}
+
+/* Marco compartido entre páginas: el nombre de transición vive en el elemento
+   recortado y esta clase permite estilar todas las capturas a la vez. */
+.spotlight-media,
+.card-thumb-wrap,
+.cover-wrap {
+  view-transition-class: program-cover;
 }
 
 .meta-panel {
@@ -1343,6 +1353,7 @@ main {
   .spotlight-media {
     aspect-ratio: 16 / 9;
     min-height: 0;
+    border-radius: calc(22px - 1px) calc(22px - 1px) 0 0;
   }
 
   .spotlight-body {

@@ -106,6 +106,21 @@ function setupImages() {
     });
 }
 
+/* ---------- Navegación entre páginas ---------- */
+// Marca la navegación desde antes de que se capture el estado de origen: la
+// captura de la portada sale sin el zoom de hover y coincide con la de llegada.
+document.addEventListener('astro:before-preparation', () => {
+  document.documentElement.classList.add('is-navigating');
+});
+
+// Las páginas a las que se llega por el router no repiten la entrada de
+// contenido: la captura del estado nuevo debe ser la definitiva. Una carga
+// directa (F5) no lleva la clase en <html> y conserva sus animaciones.
+document.addEventListener('astro:after-swap', () => {
+  document.documentElement.classList.add('is-navigated');
+  document.documentElement.classList.remove('is-navigating');
+});
+
 /* ---------- Cada página nueva ---------- */
 document.addEventListener('astro:page-load', () => {
   setActiveNav();

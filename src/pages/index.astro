@@ -68,7 +68,10 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
       spotlight && (
         <a href={`/programas/${spotlight.id}`} class="spotlight">
           {spotlight.data.cover && (
-            <div class="spotlight-media">
+            <div
+              class="spotlight-media"
+              style={`view-transition-name: program-cover-${spotlight.id}`}
+            >
               <img
                 src={spotlight.data.cover}
                 alt={spotlight.data.title}
@@ -76,7 +79,6 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
                 decoding="async"
                 width="1280"
                 height="720"
-                transition:name={`program-cover-${spotlight.id}`}
               />
             </div>
           )}
@@ -104,7 +106,10 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
             style={`animation-delay: ${Math.min(index * 45, 160)}ms`}
           >
             {program.data.cover && (
-              <div class="card-thumb-wrap">
+              <div
+                class="card-thumb-wrap"
+                style={`view-transition-name: program-cover-${program.id}`}
+              >
                 <img
                   src={program.data.cover}
                   alt={program.data.title}
@@ -113,7 +118,6 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
                   decoding="async"
                   width="640"
                   height="360"
-                  transition:name={`program-cover-${program.id}`}
                 />
               </div>
             )}

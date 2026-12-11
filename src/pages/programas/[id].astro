@@ -69,7 +69,7 @@ const pubDateLabel = data.pubDate.toLocaleDateString('es-ES', { day: 'numeric', 
 
     <section class:list={['media-info', { 'media-info--no-cover': !data.cover }]}>
       {data.cover && (
-        <div class="cover-wrap">
+        <div class="cover-wrap" style={`view-transition-name: program-cover-${program.id}`}>
           <img
             src={data.cover}
             alt={data.title}
@@ -79,7 +79,6 @@ const pubDateLabel = data.pubDate.toLocaleDateString('es-ES', { day: 'numeric', 
             fetchpriority="high"
             width="1280"
             height="720"
-            transition:name={`program-cover-${program.id}`}
           />
         </div>
       )}
