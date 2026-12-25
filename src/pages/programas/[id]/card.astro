@@ -1,0 +1,83 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Icon from '../../../components/Icon.astro';
+import settings from '../../../data/settings.json';
+import '../../../styles/card.css';
+
+export async function getStaticPaths() {
+  const programs = await getCollection('programs', ({ data }) => !data.draft);
+  return programs.map((program) => ({
+    params: { id: program.id },
+    props: { program },
+  }));
+}
+
+const { program } = Astro.props;
+const { data } = program;
+
+const pubDateLabel = data.pubDate.toLocaleDateString('es-ES', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+});
+
+const stats = [
+  { label: 'Versión', value: data.version },
+  { label: 'Publicado', value: pubDateLabel },
+  { label: 'Desarrollador', value: data.developer ?? '—' },
+  { label: 'Peso', value: data.fileSize ?? '—' },
+];
+---
+
+<BaseLayout
+  title={`${data.title} — ${settings.siteTitle}`}
+  description={data.description}
+  bare
+  noindex
+>
+  <article class="program-card" aria-labelledby="card-title">
+    <header class="card-head">
+      <p class="card-eyebrow">{data.category}</p>
+      <h1 id="card-title" class="card-title">{data.title}</h1>
+    </header>
+
+    <dl class="card-bento">
+      {
+        stats.map((stat, index) => (
+          <div class="bento-tile" style={`--i: ${index}`}>
+            <dt>{stat.label}</dt>
+            <dd>{stat.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    {
+      data.downloads.length > 0 && (
+        <section class="card-downloads" aria-labelledby="card-downloads-title">
+          <h2 id="card-downloads-title" class="card-downloads-title">
+            Descargas
+          </h2>
+          <div class="card-downloads-list">
+            {data.downloads.map((item) => (
+              <a
+                href={item.url}
+                class="btn-download card-dl"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Descargar ${item.label}${item.platform ? ` para ${item.platform}` : ''}`}
+              >
+                <span class="card-dl-label">
+                  {item.label}
+                  {item.platform && <span class="card-dl-platform">{item.platform}</span>}
+                </span>
+                <Icon name="download" class="dl-arrow" />
+              </a>
+            ))}
+          </div>
+        </section>
+      )
+    }
+  </article>
+</BaseLayout>

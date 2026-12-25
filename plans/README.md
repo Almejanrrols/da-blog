@@ -1,6 +1,6 @@
 # Planes de animación
 
-Auditoría de movimiento iniciada sobre el commit `2518e18`; los planes 001-006
+Auditoría de movimiento iniciada sobre el commit `2518e18`; los planes 001-007
 están aplicados en el árbol de trabajo. Cada plan es autocontenido: incluye el
 código que había, el estado final exacto y la comprobación.
 
@@ -12,6 +12,7 @@ código que había, el estado final exacto y la comprobación.
 | 004 | Las portadas compartidas aterrizan sin popping | HIGH | Física / Cohesión | DONE |
 | 005 | Feedback de pulsación y hover coherentes | MEDIUM | Feedback / Accesibilidad / Cohesión | DONE |
 | 006 | El botón de limpiar búsqueda aparece desde el borde | LOW | Oportunidad / Espacial | DONE |
+| 007 | Tarjeta oculta de programa (`/programas/<id>/card`) | FEATURE | Página nueva / Entrada de grupo | DONE |
 
 > **Todo aplicado, build y feel-check pendientes**: este entorno no tiene Node
 > instalado, así que `npm run build` y las comprobaciones en navegador quedan
@@ -27,6 +28,8 @@ código que había, el estado final exacto y la comprobación.
 5. **005** — pulsación visible en puntero fino, hover del icono gateado,
    movimiento reducido sin escalas y `.reveal` asentado tras navegar.
 6. **006** — aparición y salida suaves del botón × del buscador.
+7. **007** — tarjeta oculta de programa con bento y descargas, sin enlaces de
+   entrada desde el sitio.
 
 ## Dependencias
 

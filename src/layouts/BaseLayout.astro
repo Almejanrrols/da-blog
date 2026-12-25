@@ -8,11 +8,17 @@ import settings from '../data/settings.json';
 interface Props {
   title?: string;
   description?: string;
+  /** Página sin cabecera, pie ni botón «Volver arriba» (p. ej. la tarjeta). */
+  bare?: boolean;
+  /** Evita que la página aparezca en buscadores. */
+  noindex?: boolean;
 }
 
 const {
   title = settings.siteTitle,
   description = settings.siteDescription,
+  bare = false,
+  noindex = false,
 } = Astro.props;
 
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
@@ -100,6 +106,7 @@ const pageTransition = { forwards: pageAnim, backwards: pageAnim };
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#000000" />
     <title>{title}</title>
     <link rel="icon" href={settings.favicon || '/favicon.ico'} />
@@ -117,62 +124,76 @@ const pageTransition = { forwards: pageAnim, backwards: pageAnim };
     <ClientRouter />
   </head>
   <body>
-    <header class="site-header is-entering" transition:persist>
-      <div class="container header-inner">
-        <a href="/" class="brand">{settings.brandName ?? 'Almejanrrols'}</a>
-        <nav class="nav-links" aria-label="Secciones">
-          {
-            navLinks.map((link) => {
-              const normalized = link.url.replace(/\/+$/, '') || '/';
-              const isActive =
-                normalized === '/'
-                  ? currentPath === '/'
-                  : currentPath === normalized || currentPath.startsWith(normalized + '/');
-              return (
-                <a
-                  href={link.url}
-                  class:list={['nav-item', { active: isActive }]}
-                  aria-current={isActive ? 'page' : undefined}
-                >
-                  {link.label}
-                </a>
-              );
-            })
-          }
-        </nav>
-      </div>
-    </header>
+    {
+      !bare && (
+        <header class="site-header is-entering" transition:persist>
+          <div class="container header-inner">
+            <a href="/" class="brand">{settings.brandName ?? 'Almejanrrols'}</a>
+            <nav class="nav-links" aria-label="Secciones">
+              {navLinks.map((link) => {
+                const normalized = link.url.replace(/\/+$/, '') || '/';
+                const isActive =
+                  normalized === '/'
+                    ? currentPath === '/'
+                    : currentPath === normalized || currentPath.startsWith(normalized + '/');
+                return (
+                  <a
+                    href={link.url}
+                    class:list={['nav-item', { active: isActive }]}
+                    aria-current={isActive ? 'page' : undefined}
+                  >
+                    {link.label}
+                  </a>
+                );
+              })}
+            </nav>
+          </div>
+        </header>
+      )
+    }
 
-    <main transition:animate={pageTransition}>
-      <div class="container">
+    <main class={bare ? 'card-main' : undefined} transition:animate={pageTransition}>
+      {bare ? (
         <slot />
-      </div>
+      ) : (
+        <div class="container">
+          <slot />
+        </div>
+      )}
     </main>
 
-    <footer class="site-footer" transition:persist>
-      <div class="container footer-inner">
-        <span class="footer-copy">{settings.footerText}</span>
-        {
-          footerLinks.length > 0 && (
-            <nav class="footer-links" aria-label="Enlaces externos">
-              {footerLinks.map((item) => (
-                <a href={item.url} target="_blank" rel="noopener noreferrer">
-                  {item.label}
-                </a>
-              ))}
-            </nav>
-          )
-        }
-      </div>
-    </footer>
+    {
+      !bare && (
+        <footer class="site-footer" transition:persist>
+          <div class="container footer-inner">
+            <span class="footer-copy">{settings.footerText}</span>
+            {footerLinks.length > 0 && (
+              <nav class="footer-links" aria-label="Enlaces externos">
+                {footerLinks.map((item) => (
+                  <a href={item.url} target="_blank" rel="noopener noreferrer">
+                    {item.label}
+                  </a>
+                ))}
+              </nav>
+            )}
+          </div>
+        </footer>
+      )
+    }
 
-    <button type="button" class="fx-top" aria-label="Volver arriba" transition:persist>
-      <svg class="fx-ring" viewBox="0 0 52 52" aria-hidden="true">
-        <circle class="trk" cx="26" cy="26" r="23"></circle>
-        <circle class="bar" cx="26" cy="26" r="23"></circle>
-      </svg>
-      <span class="fx-top-ico"><Icon name="arrow-up" /></span>
-    </button>
+    {
+      !bare && (
+        <button type="button" class="fx-top" aria-label="Volver arriba" transition:persist>
+          <svg class="fx-ring" viewBox="0 0 52 52" aria-hidden="true">
+            <circle class="trk" cx="26" cy="26" r="23" />
+            <circle class="bar" cx="26" cy="26" r="23" />
+          </svg>
+          <span class="fx-top-ico">
+            <Icon name="arrow-up" />
+          </span>
+        </button>
+      )
+    }
 
     <script>
       import '../scripts/fx-extra.ts';
