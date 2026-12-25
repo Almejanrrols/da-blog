@@ -1,5 +1,5 @@
 ---
-title: Photoshop CC 2026
+title: Photoshop 2026
 description: Programa profesional de edición de imágenes.
 version: "2026"
 category: Diseño y Multimedia
