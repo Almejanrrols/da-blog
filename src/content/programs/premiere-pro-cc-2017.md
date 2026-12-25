@@ -1,5 +1,5 @@
 ---
-title: Premiere Pro CC 2017
+title: Premiere Pro 2017
 description: Programa profesional de edición de video.
 version: "2017"
 category: Diseño y Multimedia
