@@ -4,8 +4,8 @@
    Con movimiento reducido se conservan los fundidos, sin desplazamientos.
    ========================================================================== */
 
-/* La cabecera se materializa al cargar */
-.site-header {
+/* La cabecera se materializa solo en la carga inicial del documento */
+.site-header.is-entering {
   animation: fx-fade-down 0.5s var(--ease-out) backwards;
 }
 
@@ -136,6 +136,20 @@ html.is-navigated .download-item {
   }
 }
 
+/* Con movimiento reducido el cruce entre páginas sigue existiendo, pero solo
+   como fundido: sin desplazamiento ni morph de las portadas. */
+@keyframes fx-page-out-quiet {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes fx-page-in-quiet {
+  from {
+    opacity: 0;
+  }
+}
+
 /* Portadas compartidas: la captura es el marco recortado, así que el morph
    conserva esquinas y borde. El origen se queda opaco debajo; el destino, que
    trae el encuadre final, entra al final, cuando el morph ya casi no se mueve.
@@ -238,9 +252,14 @@ html.is-navigating .spotlight:hover .spotlight-media img {
   .fx-top.is-on:hover {
     transform: translateY(-2px);
   }
+
+  .fx-top:hover .fx-top-ico .ico {
+    transform: translateY(-1px);
+  }
 }
 
-.fx-top:active {
+/* La pulsación gana al hover: el botón se hunde mientras se mantiene pulsado */
+.fx-top.is-on:active {
   transform: scale(0.94);
 }
 
@@ -283,10 +302,6 @@ html.is-navigating .spotlight:hover .spotlight-media img {
   transition: transform 0.25s var(--ease-out);
 }
 
-.fx-top:hover .fx-top-ico .ico {
-  transform: translateY(-1px);
-}
-
 /* ==========================================================================
    Preferencias del sistema
    ========================================================================== */
@@ -297,7 +312,7 @@ html.is-navigating .spotlight:hover .spotlight-media img {
     scroll-behavior: auto;
   }
 
-  .site-header,
+  .site-header.is-entering,
   .home-hero > *,
   .home-stats,
   .spotlight,
@@ -319,7 +334,7 @@ html.is-navigating .spotlight:hover .spotlight-media img {
       border-color 0.2s var(--ease-out);
   }
 
-  .fx-top:active,
+  .fx-top.is-on:active,
   .fx-top:hover,
   .fx-top.is-on:hover {
     transform: none;
@@ -328,6 +343,7 @@ html.is-navigating .spotlight:hover .spotlight-media img {
   /* El feedback de color y opacidad se mantiene; el movimiento, no. */
   .card:hover,
   .card:active,
+  .card:hover:active,
   .card:hover .card-thumb,
   .spotlight:hover .spotlight-media img,
   .spotlight:hover .spotlight-cta .ico-arrow,
@@ -335,15 +351,38 @@ html.is-navigating .spotlight:hover .spotlight-media img {
   .home-section-link:hover .ico-arrow,
   .back-link:hover .ico-back,
   .back-link:active .ico-back,
+  .btn-primary:active,
+  .btn-secondary:active,
+  .pill:active,
+  .search-clear,
+  .search-clear:not([hidden]),
+  .search-clear[hidden],
+  .search-clear:active,
+  .btn-download:active,
   .btn-download:hover .dl-arrow,
-  .fx-top-ico .ico {
+  .fx-top-ico .ico,
+  .fx-top:hover .fx-top-ico .ico {
     transform: none;
   }
 
-  ::view-transition-old(*),
-  ::view-transition-new(*),
+  /* Sin desplazamiento ni morph: solo un cruce de opacidad, que es la
+     respuesta que ayuda a entender el cambio de página. */
   ::view-transition-group(*) {
     animation-duration: 0.001s !important;
+    animation-delay: 0s !important;
+  }
+
+  ::view-transition-old(*) {
+    animation-name: fx-page-out-quiet !important;
+    animation-duration: 0.16s !important;
+    animation-timing-function: linear !important;
+    animation-delay: 0s !important;
+  }
+
+  ::view-transition-new(*) {
+    animation-name: fx-page-in-quiet !important;
+    animation-duration: 0.2s !important;
+    animation-timing-function: linear !important;
     animation-delay: 0s !important;
   }
 }

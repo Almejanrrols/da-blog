@@ -156,25 +156,14 @@ const categories = Array.from(new Set(programs.map((p) => p.data.category))).sor
       running = [];
       if (typeof grid.animate !== 'function') return;
 
-      const reduce = reduceMotion();
-      const visible = cards.filter((card) => card.style.display !== 'none');
-      visible.forEach((card, index) => {
-        const animation = card.animate(
-          reduce
-            ? [{ opacity: 0 }, { opacity: 1 }]
-            : [
-                { opacity: 0, transform: 'translateY(10px)' },
-                { opacity: 1, transform: 'translateY(0)' },
-              ],
-          {
-            duration: reduce ? 180 : 240,
-            delay: Math.min(index * 25, 120),
-            easing: easeOut,
-            fill: 'backwards',
-          }
-        );
-        running.push(animation);
-      });
+      // Un único fundido para todo el resultado: ninguna tarjeta se oculta
+      // ni reinicia su entrada, así que filtrar rápido no hace parpadear.
+      running.push(
+        grid.animate([{ opacity: 0.5 }, { opacity: 1 }], {
+          duration: reduceMotion() ? 120 : 180,
+          easing: easeOut,
+        })
+      );
     }
 
     function applyFilters(animate = false) {

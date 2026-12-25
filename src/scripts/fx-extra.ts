@@ -4,6 +4,17 @@ const norm = (p: string) => p.replace(/\/+$/, '') || '/';
 const C = 144.5; // circunferencia del anillo (2π·23)
 const prefersReduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* ---------- Entrada de la cabecera (solo carga inicial) ---------- */
+// Es transition:persist: Astro la reinserta al navegar y eso reinicia sus
+// animaciones CSS. Al quitar la clase tras el primer gesto, navegar deja la
+// cabecera quieta.
+const header = document.querySelector<HTMLElement>('.site-header');
+if (header?.classList.contains('is-entering')) {
+  const settleHeader = () => header.classList.remove('is-entering');
+  header.addEventListener('animationend', settleHeader, { once: true });
+  window.setTimeout(settleHeader, 700);
+}
+
 /* ---------- Pestaña activa del menú ---------- */
 function setActiveNav() {
   const path = norm(location.pathname);
@@ -72,7 +83,14 @@ function setupReveals() {
   const reveals = document.querySelectorAll<HTMLElement>('.reveal:not(.is-visible)');
   if (!reveals.length) return;
 
-  if (!('IntersectionObserver' in window) || prefersReduced()) {
+  // Las páginas que llegan por el router ya hicieron su entrada con el cruce
+  // de vistas: sus bloques se muestran asentados, sin repetir el escalonado.
+  const settleNow =
+    !('IntersectionObserver' in window) ||
+    prefersReduced() ||
+    document.documentElement.classList.contains('is-navigated');
+
+  if (settleNow) {
     reveals.forEach((el) => el.classList.add('is-visible'));
     return;
   }

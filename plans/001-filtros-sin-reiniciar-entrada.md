@@ -1,6 +1,6 @@
 # 001 — Filtrar sin reiniciar la entrada de las tarjetas
 
-- **Status**: TODO
+- **Status**: DONE (aplicado en el árbol de trabajo; build/feel-check pendientes por falta de Node)
 - **Commit**: 2518e18
 - **Severity**: HIGH
 - **Category**: Propósito y frecuencia / Interrumpibilidad

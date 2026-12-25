@@ -1,6 +1,6 @@
 # 003 — Transición de página con una sola curva y un fundido en movimiento reducido
 
-- **Status**: TODO
+- **Status**: DONE (aplicado en el árbol de trabajo; build/feel-check pendientes por falta de Node)
 - **Commit**: 2518e18
 - **Severity**: MEDIUM
 - **Category**: Easing y duración / Accesibilidad
@@ -55,7 +55,9 @@ página vieja no reaparezca al terminar su animación antes que la nueva.
 `src/layouts/BaseLayout.astro` — objetivo:
 
 ```js
-// Transición de página sobria: fundido breve y un desplazamiento mínimo.
+// Transición de página sobria: solo fundido. El desplazamiento movía el marco
+// de destino por separado de la portada compartida. Salida y entrada comparten
+// la curva fuerte del sistema en vez del ease-out débil del navegador.
 const easeOut = 'cubic-bezier(0.23, 1, 0.32, 1)';
 const pageAnim = {
   old: { name: 'fx-page-out', duration: '0.18s', easing: easeOut, fillMode: 'both' },

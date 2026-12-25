@@ -81,15 +81,12 @@ const fontsHref = fontRequests.size
   : null;
 
 // Transición de página sobria: solo fundido. El desplazamiento movía el marco
-// de destino por separado de la portada compartida.
+// de destino por separado de la portada compartida. Salida y entrada comparten
+// la curva fuerte del sistema en vez del ease-out débil del navegador.
+const easeOut = 'cubic-bezier(0.23, 1, 0.32, 1)';
 const pageAnim = {
-  old: { name: 'fx-page-out', duration: '0.16s', easing: 'ease-out', fillMode: 'both' },
-  new: {
-    name: 'fx-page-in',
-    duration: '0.32s',
-    easing: 'cubic-bezier(0.23, 1, 0.32, 1)',
-    fillMode: 'both',
-  },
+  old: { name: 'fx-page-out', duration: '0.18s', easing: easeOut, fillMode: 'both' },
+  new: { name: 'fx-page-in', duration: '0.3s', easing: easeOut, fillMode: 'both' },
 };
 const pageTransition = { forwards: pageAnim, backwards: pageAnim };
 ---
@@ -120,7 +117,7 @@ const pageTransition = { forwards: pageAnim, backwards: pageAnim };
     <ClientRouter />
   </head>
   <body>
-    <header class="site-header" transition:persist>
+    <header class="site-header is-entering" transition:persist>
       <div class="container header-inner">
         <a href="/" class="brand">{settings.brandName ?? 'Almejanrrols'}</a>
         <nav class="nav-links" aria-label="Secciones">

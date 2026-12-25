@@ -1,6 +1,6 @@
 # 002 — La cabecera se materializa solo al cargar el documento
 
-- **Status**: TODO
+- **Status**: DONE (aplicado en el árbol de trabajo; build/feel-check pendientes por falta de Node)
 - **Commit**: 2518e18
 - **Severity**: MEDIUM
 - **Category**: Cohesión / Propósito
