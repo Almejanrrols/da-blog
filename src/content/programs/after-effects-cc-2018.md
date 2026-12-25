@@ -1,5 +1,5 @@
 ---
-title: After Effects CC 2018
+title: After Effects 2018
 description: Programa profesional para motion graphics, efectos avanzados de video y más.
 version: "2018"
 category: Diseño y Multimedia
