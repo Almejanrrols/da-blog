@@ -16,6 +16,7 @@ featured: false
 draft: false
 downloads:
   - label: Instalador original + Parche
-    url: https://bit.ly/4fnyiu9
+    provider: MediaFire
     platform: Windows
+    url: https://bit.ly/4fnyiu9
 ---

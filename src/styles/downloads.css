@@ -1,0 +1,251 @@
+/* ==========================================================================
+   Descargas — piezas compartidas por la ficha y la tarjeta
+   Un solo componente para cualquier plataforma de alojamiento (MediaFire,
+   Mega, Drive…). La marca del proveedor aporta el color; el resto, neutros.
+   ========================================================================== */
+
+.dl-box--entry {
+  margin-bottom: 2.5rem;
+}
+
+.dl-head {
+  margin-bottom: 0.85rem;
+}
+
+.dl-head--card {
+  margin-bottom: 0.55rem;
+}
+
+.dl-head--card .dl-heading {
+  margin: 0;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.dl-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.dl-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex: 1 1 260px;
+  min-width: 0;
+  max-width: 520px;
+  padding: 0.6rem 0.65rem 0.6rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out),
+    transform 0.12s var(--ease-out);
+}
+
+.dl-item:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.dl-item:active {
+  transform: scale(0.992);
+}
+
+.dl-item:focus-visible {
+  border-radius: var(--radius-sm);
+  outline-offset: 2px;
+}
+
+/* En la tarjeta la pieza recede dentro del panel para no competir con el bento */
+.dl-box--card .dl-item {
+  flex-basis: 220px;
+  background: var(--surface-subtle);
+}
+
+.dl-box--card .dl-item:hover {
+  background: var(--surface-hover);
+}
+
+/* Marca del alojamiento: monograma teñido, sin logos externos */
+.dl-brand {
+  --dl-accent: var(--text-secondary);
+  --dl-tint: rgba(255, 255, 255, 0.08);
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--dl-tint);
+  border-radius: 10px;
+  background: var(--dl-tint);
+  color: var(--dl-accent);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1;
+}
+
+.dl-brand .ico {
+  width: var(--icon-md);
+  height: var(--icon-md);
+}
+
+.dl-brand[data-provider='mediafire'] {
+  --dl-accent: #6cb8ff;
+  --dl-tint: rgba(41, 151, 255, 0.16);
+}
+
+.dl-brand[data-provider='mega'] {
+  --dl-accent: #ff8585;
+  --dl-tint: rgba(255, 77, 77, 0.15);
+}
+
+.dl-brand[data-provider='google-drive'] {
+  --dl-accent: #69d996;
+  --dl-tint: rgba(52, 199, 123, 0.15);
+}
+
+.dl-brand[data-provider='dropbox'] {
+  --dl-accent: #7ab3ff;
+  --dl-tint: rgba(61, 126, 255, 0.16);
+}
+
+.dl-brand[data-provider='onedrive'] {
+  --dl-accent: #73b9ff;
+  --dl-tint: rgba(0, 120, 212, 0.18);
+}
+
+.dl-brand[data-provider='directo'] {
+  --dl-accent: #d1d1d6;
+  --dl-tint: rgba(255, 255, 255, 0.08);
+}
+
+.dl-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.dl-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem 0.4rem;
+  min-width: 0;
+}
+
+.dl-provider {
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.dl-platform {
+  padding: 0.05rem 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.625rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.dl-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.dl-box--card .dl-label {
+  font-size: 0.8125rem;
+}
+
+.dl-checksum {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  line-height: 1.35;
+  color: var(--text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Acción: píldora discreta que se vuelve azul sólida al apuntar o enfocar */
+.dl-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  flex: none;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 0.6rem;
+  border-radius: 980px;
+  background: rgba(41, 151, 255, 0.14);
+  color: #6cb8ff;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color 0.18s var(--ease-out), color 0.18s var(--ease-out);
+}
+
+.dl-box--card .dl-action {
+  width: 30px;
+  padding: 0;
+}
+
+.dl-box--card .dl-action-text {
+  display: none;
+}
+
+.dl-action .dl-arrow {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+  transition: transform 0.22s var(--ease-out);
+}
+
+.dl-item:focus-visible .dl-action {
+  background: var(--btn-bg);
+  color: #ffffff;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dl-item:hover .dl-action {
+    background: var(--btn-bg);
+    color: #ffffff;
+  }
+
+  .dl-item:hover .dl-arrow {
+    transform: translateY(2px);
+  }
+}
+
+@media (max-width: 480px) {
+  .dl-action {
+    width: 30px;
+    padding: 0;
+  }
+
+  .dl-action-text {
+    display: none;
+  }
+}

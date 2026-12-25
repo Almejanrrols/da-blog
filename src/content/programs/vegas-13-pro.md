@@ -16,6 +16,7 @@ featured: false
 draft: false
 downloads:
   - label: Instalador original + Keygen
-    url: https://bit.ly/4pE2rIR
+    provider: MediaFire
     platform: Windows
+    url: https://bit.ly/4pE2rIR
 ---

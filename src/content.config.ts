@@ -42,9 +42,15 @@ const programs = defineCollection({
     downloads: z
       .array(
         z.object({
-          label: z.string(),
-          url: z.string(),
-          platform: z.string().optional(),
+          label: z.string().trim().min(1, 'La etiqueta de descarga es obligatoria'),
+          provider: z.string().trim().min(1, 'La plataforma de descarga es obligatoria'),
+          platform: z.string().trim().min(1, 'El sistema o formato es obligatorio'),
+          url: z
+            .string()
+            .url('El enlace de descarga debe ser una URL válida')
+            .refine((url) => /^https?:\/\//i.test(url), {
+              message: 'El enlace de descarga debe empezar por http:// o https://',
+            }),
           checksum: z.string().optional(),
         })
       )

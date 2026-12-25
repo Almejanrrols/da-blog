@@ -33,8 +33,9 @@ Esta guía explica cómo administrar todo el contenido de tu sitio web sin tocar
    - **Borrador (oculto)**: Si lo activas, el archivo se guarda en GitHub pero **no se publica** en la web hasta que lo desactives.
 4. **Enlaces de descarga**:
    - Haz clic en **Add item** dentro de `Enlaces de descarga`.
-   - Rellena **Etiqueta** (ej. `Instalador Windows 64-bit`), **URL de descarga** (enlace directo o página oficial de descarga), **Plataforma** y opcionalmente el **SHA-256**.
-   - Puedes añadir tantos enlaces como necesites (Windows, macOS, Portable, Mirror, etc.).
+   - Rellena **Etiqueta** (ej. `Instalador Windows 64-bit`), **Plataforma de descarga** (MediaFire, Mega, Google Drive, Dropbox, OneDrive, Directo u Otro), **Sistema o formato** (Windows, macOS, Linux, Android, Portable u Otro) y **Enlace de descarga** (el enlace corto, p. ej. `bit.ly`, que redirige al archivo en esa plataforma). La etiqueta, la plataforma de descarga, el sistema y el enlace son obligatorios.
+   - Opcionalmente añade el **SHA-256**.
+   - Puedes añadir tantos enlaces como necesites; la ficha y la tarjeta muestran cada uno con la marca de su plataforma y el botón de descarga.
 5. **Reseña e instrucciones**: Escribe el texto largo del post con formato (títulos, listas, negritas, bloques de código).
 6. Pulsa **Save** arriba a la derecha.
 

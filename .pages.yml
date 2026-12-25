@@ -103,19 +103,31 @@ content:
         list:
           collapsible:
             collapsed: false
-            summary: "{label} ({platform})"
+            summary: "{provider} · {platform} — {label}"
         fields:
           - name: label
             label: Etiqueta (ej. Instalador Windows 64-bit)
             type: string
             required: true
-          - name: url
-            label: URL de descarga
-            type: string
-            required: true
-          - name: platform
-            label: Plataforma
+          - name: provider
+            label: Plataforma de descarga
             type: select
+            required: true
+            description: "Dónde está alojado el archivo. El enlace corto lleva a esta plataforma."
+            options:
+              values:
+                - MediaFire
+                - Mega
+                - Google Drive
+                - Dropbox
+                - OneDrive
+                - Directo
+                - Otro
+          - name: platform
+            label: Sistema o formato
+            type: select
+            required: true
+            description: "Sistema operativo o formato del archivo (Windows, Portable, etc.)."
             options:
               values:
                 - Windows
@@ -124,6 +136,11 @@ content:
                 - Android
                 - Portable
                 - Otro
+          - name: url
+            label: Enlace de descarga (acortador)
+            type: string
+            required: true
+            description: "Enlace corto (p. ej. bit.ly) que redirige al archivo alojado en la plataforma elegida."
           - name: checksum
             label: SHA-256 (opcional)
             type: string

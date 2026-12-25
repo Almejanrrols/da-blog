@@ -77,7 +77,7 @@
 }
 
 /* Descargas de la ficha, en orden */
-.download-item {
+.dl-box--entry .dl-item {
   animation: fx-enter 0.42s var(--ease-out) backwards;
   animation-delay: min(calc(var(--i, 0) * 55ms), 330ms);
 }
@@ -94,7 +94,7 @@ html.is-navigated .home-hero > *,
 html.is-navigated .home-stats,
 html.is-navigated .spotlight,
 html.is-navigated .card,
-html.is-navigated .download-item {
+html.is-navigated .dl-box--entry .dl-item {
   animation: none;
 }
 
@@ -317,7 +317,7 @@ html.is-navigating .spotlight:hover .spotlight-media img {
   .home-stats,
   .spotlight,
   .card,
-  .download-item,
+  .dl-box--entry .dl-item,
   .empty-state:not([hidden]) {
     animation-name: fx-fade;
   }
@@ -358,8 +358,8 @@ html.is-navigating .spotlight:hover .spotlight-media img {
   .search-clear:not([hidden]),
   .search-clear[hidden],
   .search-clear:active,
-  .btn-download:active,
-  .btn-download:hover .dl-arrow,
+  .dl-item:active,
+  .dl-item:hover .dl-arrow,
   .fx-top-ico .ico,
   .fx-top:hover .fx-top-ico .ico {
     transform: none;

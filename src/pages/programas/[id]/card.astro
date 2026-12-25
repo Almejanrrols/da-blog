@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import Icon from '../../../components/Icon.astro';
+import DownloadList from '../../../components/DownloadList.astro';
 import settings from '../../../data/settings.json';
 import '../../../styles/card.css';
 
@@ -53,31 +53,6 @@ const stats = [
       }
     </dl>
 
-    {
-      data.downloads.length > 0 && (
-        <section class="card-downloads" aria-labelledby="card-downloads-title">
-          <h2 id="card-downloads-title" class="card-downloads-title">
-            Descargas
-          </h2>
-          <div class="card-downloads-list">
-            {data.downloads.map((item) => (
-              <a
-                href={item.url}
-                class="btn-download card-dl"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Descargar ${item.label}${item.platform ? ` para ${item.platform}` : ''}`}
-              >
-                <span class="card-dl-label">
-                  {item.label}
-                  {item.platform && <span class="card-dl-platform">{item.platform}</span>}
-                </span>
-                <Icon name="download" class="dl-arrow" />
-              </a>
-            ))}
-          </div>
-        </section>
-      )
-    }
+    {data.downloads.length > 0 && <DownloadList downloads={data.downloads} variant="card" />}
   </article>
 </BaseLayout>

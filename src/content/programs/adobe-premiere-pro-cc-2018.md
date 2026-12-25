@@ -16,6 +16,7 @@ featured: true
 draft: false
 downloads:
   - label: Portable
-    url: https://bit.ly/APreProCC2018
+    provider: MediaFire
     platform: Windows
+    url: https://bit.ly/APreProCC2018
 ---

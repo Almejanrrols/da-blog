@@ -1,0 +1,93 @@
+---
+import Icon from './Icon.astro';
+
+interface DownloadItem {
+  label: string;
+  url: string;
+  platform: string;
+  provider: string;
+  checksum?: string;
+}
+
+interface Props {
+  downloads: DownloadItem[];
+  variant?: 'entry' | 'card';
+}
+
+const { downloads, variant = 'entry' } = Astro.props;
+
+// Monogramas para las plataformas habituales; cualquier valor nuevo de Pages
+// CMS recibe sus iniciales y un color neutro sin tocar código.
+const PROVIDER_MARKS: Record<string, string> = {
+  mediafire: 'MF',
+  mega: 'MG',
+  'google-drive': 'GD',
+  dropbox: 'DB',
+  onedrive: 'OD',
+  directo: '',
+};
+
+function getProvider(raw: string) {
+  const label = raw.trim() || 'Directo';
+  const slug =
+    label
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '') || 'directo';
+  const mark =
+    slug in PROVIDER_MARKS
+      ? PROVIDER_MARKS[slug]
+      : label.replace(/[^A-Za-z0-9]/g, '').slice(0, 2).toUpperCase() || 'DL';
+  return { label, slug, mark };
+}
+---
+
+<section class:list={['dl-box', `dl-box--${variant}`]} aria-label="Descargas">
+  <div class:list={['dl-head', variant === 'entry' && 'section-head', variant === 'card' && 'dl-head--card']}>
+    <h2 class:list={[variant === 'card' && 'dl-heading']}>Descargas</h2>
+    {variant === 'entry' && <p class="section-note">Enlaces verificados</p>}
+  </div>
+
+  <div class="dl-list">
+    {
+      downloads.map((item, index) => {
+        const provider = getProvider(item.provider);
+        const meta = [provider.label, item.platform].filter(Boolean).join(' · ');
+        return (
+          <a
+            href={item.url}
+            class="dl-item"
+            style={`--i: ${index}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Descargar ${item.label} desde ${meta}`}
+          >
+            <span class="dl-brand" data-provider={provider.slug} aria-hidden="true">
+              {provider.mark ? provider.mark : <Icon name="download" />}
+            </span>
+
+            <span class="dl-main">
+              <span class="dl-meta">
+                <span class="dl-provider">{provider.label}</span>
+                {item.platform && <span class="dl-platform">{item.platform}</span>}
+              </span>
+              <span class="dl-label">{item.label}</span>
+              {item.checksum && (
+                <code class="dl-checksum" title={item.checksum}>
+                  SHA-256: {item.checksum}
+                </code>
+              )}
+            </span>
+
+            <span class="dl-action" aria-hidden="true">
+              <span class="dl-action-text">Descargar</span>
+              <Icon name="download" class="dl-arrow" />
+            </span>
+          </a>
+        );
+      })
+    }
+  </div>
+</section>

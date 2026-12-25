@@ -1064,96 +1064,6 @@ main {
   color: var(--text-muted);
 }
 
-.downloads-box {
-  margin-bottom: 2.5rem;
-}
-
-.download-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.download-item {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem 1rem;
-  padding: 0.875rem 1rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
-}
-
-.download-item:hover {
-  background: var(--surface-hover);
-  border-color: var(--border-strong);
-}
-
-.download-info {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  min-width: 0;
-}
-
-.download-info strong {
-  font-size: 0.9375rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-}
-
-.download-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.25rem 0.75rem;
-}
-
-.download-platform {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-}
-
-.checksum {
-  overflow-wrap: anywhere;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  color: var(--text-muted);
-}
-
-.btn-download {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  padding: 0.5rem 1rem;
-  border-radius: 980px;
-  background: var(--btn-bg);
-  color: #ffffff;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: -0.005em;
-  white-space: nowrap;
-  transition: background-color 0.18s var(--ease-out), transform 0.12s var(--ease-out);
-}
-
-.btn-download:hover {
-  background: var(--btn-hover);
-  color: #ffffff;
-}
-
-.btn-download:active {
-  transform: scale(0.97);
-}
-
-.btn-download .dl-arrow {
-  width: var(--icon-sm);
-  height: var(--icon-sm);
-  transition: transform 0.22s var(--ease-out);
-}
-
 /* ==========================================================================
    Texto largo
    ========================================================================== */
@@ -1336,10 +1246,6 @@ main {
   .back-link:hover .ico-back {
     transform: translateX(-4px);
   }
-
-  .btn-download:hover .dl-arrow {
-    transform: translateY(2px);
-  }
 }
 
 /* Pulsación inmediata: el movimiento de vuelta puede ser más lento */
@@ -1439,10 +1345,6 @@ main {
   .program-header h1 {
     font-size: clamp(2rem, 9vw, 2.75rem);
   }
-
-  .download-item {
-    align-items: flex-start;
-  }
 }
 
 @media (max-width: 480px) {
@@ -1454,11 +1356,6 @@ main {
   .btn-primary,
   .btn-secondary {
     width: 100%;
-  }
-
-  .download-item .btn-download {
-    width: 100%;
-    justify-content: center;
   }
 }
 

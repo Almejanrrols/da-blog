@@ -16,6 +16,7 @@ featured: false
 draft: false
 downloads:
   - label: Instalador original crackeado
-    url: https://bit.ly/4pxSrQ2
+    provider: MediaFire
     platform: Windows
+    url: https://bit.ly/4pxSrQ2
 ---
