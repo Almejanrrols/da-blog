@@ -12,7 +12,7 @@ videoUrl: https://www.youtube.com/watch?v=tG1Rnn23iv8
 pubDate: 2026-12-26
 updatedDate: 2026-12-26
 featured: false
-draft: true
+draft: false
 downloads:
   - label: Instalador original crackeado
     provider: MediaFire
